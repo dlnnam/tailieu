@@ -1,4 +1,3 @@
-
 ---
 layout: page
 title: Ghi chép
@@ -6,14 +5,8 @@ permalink: /notes/
 description: Tất cả các ghi chép về Đại số giao hoán, mới nhất ở trên cùng.
 ---
 
-<p class="status" data-status aria-live="polite"></p>
-
-<div class="entries" data-notes data-per-page="{{ site.posts_per_page }}">
+<div class="entries">
   {% for post in site.posts %}
     {% include post-card.html post=post %}
   {% endfor %}
 </div>
-
-<p class="empty" data-empty hidden>Chưa có bài viết nào.</p>
-
-<nav class="pager" data-pager aria-label="Phân trang"></nav>
