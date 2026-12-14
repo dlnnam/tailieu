@@ -1,0 +1,47 @@
+# ===== Thông tin chung =====
+title: Commutative Algebra Notes
+tagline: "Exploring Commutative Algebra, One Note at a Time."
+description: >-
+  Ghi chép hằng tuần về Đại số giao hoán: đối đồng điều địa phương,
+  vành Cohen–Macaulay, vành Buchsbaum và Đại số đồng điều.
+lang: vi
+timezone: Asia/Ho_Chi_Minh
+
+# TODO: sửa hai dòng dưới cho đúng repository của bạn.
+#  - Repo dạng <user>.github.io : url = https://<user>.github.io, baseurl = ""
+#  - Repo dự án (vd. ca-notes)  : url = https://<user>.github.io, baseurl = "/ca-notes"
+url: "https://duonglengocnam2001.github.io"
+baseurl: "/tailieu"
+
+github_username: duonglengocnam2001
+
+# ===== Bài viết =====
+permalink: /notes/:title/
+words_per_minute: 200
+posts_per_page: 10        # số bài mỗi trang ở /notes/
+related_posts_count: 3
+
+# ===== Xử lý Markdown =====
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: null
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+sass:
+  style: compressed
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

@@ -1,0 +1,43 @@
+.post, .page { max-width: var(--measure); margin: 0 auto; }
+.post-header { padding-top: 2.5rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; }
+.post-title { margin: 0 0 0.6rem; }
+.post-meta { font: 0.9rem/1.7 var(--sans); color: var(--muted); margin: 0 0 0.4rem; }
+.post-tags { margin: 0 0 1rem; }
+.abstract { background: var(--mark); border-left: 3px solid var(--navy); padding: 0.8rem 1rem; margin: 1rem 0 1.5rem; font-size: 1rem; line-height: 1.6; }
+
+.prose img { max-width: 100%; height: auto; }
+.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.95rem; }
+.prose th, .prose td { border: 1px solid var(--rule); padding: 0.4rem 0.7rem; }
+.prose blockquote { margin: 1.2rem 0; padding: 0.1rem 1.1rem; border-left: 3px solid var(--rule); color: var(--muted); }
+.prose h2 { margin-top: 2.4rem; }
+.prose ul, .prose ol { padding-left: 1.4rem; }
+
+/* Môi trường định lý: <div class="env env-theorem" markdown="1"> ... </div> */
+.post-content { counter-reset: thm; }
+.env { margin: 1.4rem 0; padding: 0.2rem 1rem 0.1rem; border-left: 3px solid var(--navy); }
+.env::before { display: block; margin: 0.5rem 0 0.2rem; font-weight: 700; color: var(--navy); }
+.env-theorem, .env-lemma, .env-proposition, .env-corollary { background: var(--mark); }
+.env-theorem, .env-lemma, .env-proposition, .env-corollary, .env-definition { counter-increment: thm; }
+.env-theorem::before { content: "Định lý " counter(thm) "."; }
+.env-lemma::before { content: "Bổ đề " counter(thm) "."; }
+.env-proposition::before { content: "Mệnh đề " counter(thm) "."; }
+.env-corollary::before { content: "Hệ quả " counter(thm) "."; }
+.env-definition::before { content: "Định nghĩa " counter(thm) "."; }
+.env-example::before { content: "Ví dụ."; font-style: italic; font-weight: 600; }
+.env-remark::before { content: "Nhận xét."; font-style: italic; font-weight: 600; }
+.env-proof::before { content: "Chứng minh."; font-style: italic; font-weight: 600; }
+.env-theorem > p, .env-lemma > p, .env-proposition > p { font-style: italic; }
+.env-example, .env-remark, .env-proof { border-left-color: var(--rule); }
+.env-proof > :last-child { overflow: hidden; }
+.env-proof > :last-child::after { content: "\220E"; float: right; color: var(--muted); }
+
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 2.5rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); font: 0.9rem var(--sans); }
+.share-label { color: var(--muted); margin-right: 0.3rem; }
+.share a, .share button { font: 0.85rem var(--sans); color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 4px; padding: 0.3rem 0.7rem; text-decoration: none; cursor: pointer; }
+.share a:hover, .share button:hover { border-color: var(--navy); }
+.references { border-top: 1px solid var(--rule); margin-top: 2.5rem; font-size: 0.98rem; }
+.references h2 { font-size: 1.2rem; }
+.related { margin-top: 2rem; }
+.related h2 { font-size: 1.2rem; }
+.related li { padding: 0.3rem 0; }
+.related time { font: 0.85rem var(--sans); color: var(--muted); margin-left: 0.6rem; }

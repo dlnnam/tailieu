@@ -1,0 +1,19 @@
+# TODO: điền thông tin thật của bạn.
+name: "Họ và tên của bạn"
+role: "Giảng viên / Nghiên cứu sinh"
+affiliation: "Đơn vị công tác"
+email: "you@example.com"
+short_bio: "Viết ghi chép hằng tuần về Đại số giao hoán."
+bio: >-
+  Giới thiệu ngắn về bản thân, quá trình học tập và công việc giảng dạy.
+interests:
+  - "Đại số giao hoán"
+  - "Đối đồng điều địa phương"
+  - "Vành Cohen–Macaulay và Buchsbaum"
+teaching:
+  - "Đại số giao hoán"
+  - "Đại số đồng điều"
+background:
+  - "Cử nhân Toán học – Trường/Năm"
+  - "Thạc sĩ – Trường/Năm"
+  - "Tiến sĩ – Trường/Năm"

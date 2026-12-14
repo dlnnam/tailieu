@@ -1,0 +1,4 @@
+- { title: "Trang chủ", url: "/" }
+- { title: "Ghi chép", url: "/notes/" }
+- { title: "Chuyên mục", url: "/categories/" }
+- { title: "Giới thiệu", url: "/about/" }

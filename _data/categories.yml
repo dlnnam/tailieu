@@ -1,0 +1,13 @@
+# Thêm chuyên mục mới: thêm một mục vào đây, rồi dùng đúng tên đó ở `category:` của bài viết.
+- name: "Commutative Algebra"
+  description: "Nền tảng của lý thuyết vành và module giao hoán."
+- name: "Local Cohomology"
+  description: "Đối đồng điều địa phương và các ứng dụng."
+- name: "Cohen-Macaulay Theory"
+  description: "Vành, module Cohen–Macaulay và các mở rộng."
+- name: "Buchsbaum Rings"
+  description: "Vành và module Buchsbaum."
+- name: "Homological Algebra"
+  description: "Công cụ đồng điều: Ext, Tor, dãy khớp, phức."
+- name: "Research Notes"
+  description: "Suy nghĩ, câu hỏi mở và ghi chép trong quá trình nghiên cứu."

@@ -1,0 +1,10 @@
+/* Công thức không bao giờ làm tràn màn hình: cuộn ngang bên trong khung riêng. */
+.math-display, div.kdmath { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.katex { font-size: 1.05em; }
+.katex-display {
+  display: flex; justify-content: safe center;
+  max-width: 100%; margin: 1rem 0;
+  overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0;
+}
+.katex-display > .katex { flex: none; white-space: nowrap; max-width: none; }
+.hero-math .katex-display { margin: 0; }
