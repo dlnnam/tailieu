@@ -26,15 +26,3 @@
     ignoredClasses: ['no-math']
   });
 })();
-/* Thu nhỏ cỡ chữ công thức KaTeX (mặc định của KaTeX là 1.21em nên rất to) */
-.katex {
-  font-size: 1.05em !important; /* Hoặc 1em nếu muốn bằng hệt cỡ chữ thường */
-}
-
-/* Công thức khối (display math) có thể để nhỉnh hơn một chút và chống tràn ngang */
-.katex-display {
-  font-size: 1.08em !important;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 0.25rem 0;
-}
