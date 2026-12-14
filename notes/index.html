@@ -1,31 +1,17 @@
+
 ---
 layout: page
 title: Ghi chép
 permalink: /notes/
 description: Tất cả các ghi chép về Đại số giao hoán, mới nhất ở trên cùng.
 ---
-{% assign cats = site.posts | map: "category" | uniq | sort %}
-{% assign tag_list = site.tags | sort %}
-<form class="filters" data-filters role="search">
-  <div class="filter-row">
-    <label class="sr-only" for="q">Tìm kiếm</label>
-    <input id="q" type="search" name="q" placeholder="Tìm theo tiêu đề, nội dung tóm tắt, tag" autocomplete="off">
-    <label class="sr-only" for="cat">Chuyên mục</label>
-    <select id="cat" name="category">
-      <option value="">Tất cả chuyên mục</option>
-      {% for c in cats %}<option value="{{ c | escape }}">{{ c }}</option>{% endfor %}
-    </select>
-  </div>
-  {% if tag_list.size > 0 %}
-  <div class="chips" aria-label="Lọc theo tag">
-    {% for t in tag_list %}<button type="button" class="tag" data-tag="{{ t[0] | escape }}" aria-pressed="false">{{ t[0] }} <span class="count">{{ t[1].size }}</span></button>{% endfor %}
-  </div>
-  {% endif %}
-</form>
 
 <p class="status" data-status aria-live="polite"></p>
+
 <div class="entries" data-notes data-per-page="{{ site.posts_per_page }}">
-  {% for post in site.posts %}{% include post-card.html post=post %}{% endfor %}
+  {% for post in site.posts %}
+    {% include post-card.html post=post %}
+  {% endfor %}
 </div>
-<p class="empty" data-empty hidden>Không có bài viết phù hợp. Thử bỏ bớt bộ lọc hoặc đổi từ khoá.</p>
+
 <nav class="pager" data-pager aria-label="Phân trang"></nav>
