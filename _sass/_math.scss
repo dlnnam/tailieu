@@ -1,17 +1,18 @@
 
 /* =========================================
-   KATEX - THỐNG NHẤT KÍCH THƯỚC CÔNG THỨC
+   KATEX - THỐNG NHẤT KÍCH THƯỚC TOÁN HỌC
    ========================================= */
 
-/* Tất cả công thức có cùng kích thước */
-.katex {
-  font-size: 1em !important;
+/* Kích thước thống nhất với chữ nội dung */
+.katex,
+.katex-display,
+.katex-display > .katex {
+  font-size: 1.125rem !important;
 }
 
-/* Công thức đứng riêng */
+/* Khung công thức display */
 .katex-display {
   display: block !important;
-  font-size: 1em !important;
   max-width: 100%;
   margin: 1rem 0;
   text-align: center;
@@ -20,14 +21,14 @@
   padding: 0.3rem 0;
 }
 
-/* Nội dung công thức đứng riêng */
+/* Giữ nguyên công thức trên một dòng */
 .katex-display > .katex {
-  font-size: 1em !important;
+  display: inline-block;
   white-space: nowrap;
   max-width: none;
 }
 
-/* Khung công thức dài */
+/* Chống tràn màn hình */
 .math-display,
 div.kdmath {
   display: block;
@@ -36,7 +37,16 @@ div.kdmath {
   overflow-y: hidden;
 }
 
-/* Công thức trong phần giới thiệu */
+/* Công thức trong hero */
 .hero-math .katex-display {
   margin: 0;
+}
+
+/* Trên điện thoại: đồng bộ với cỡ chữ body */
+@media (max-width: 40rem) {
+  .katex,
+  .katex-display,
+  .katex-display > .katex {
+    font-size: 1.0625rem !important;
+  }
 }
