@@ -1,10 +1,42 @@
-/* Công thức không bao giờ làm tràn màn hình: cuộn ngang bên trong khung riêng. */
-.math-display, div.kdmath { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
-.katex { font-size: .5em; }
-.katex-display {
-  display: flex; justify-content: safe center;
-  max-width: 100%; margin: 1rem 0;
-  overflow-x: auto; overflow-y: hidden; padding: 0.2rem 0;
+
+/* =========================================
+   KATEX - HIỂN THỊ CÔNG THỨC TOÁN
+   ========================================= */
+
+/* Khung chứa công thức: không làm tràn trang */
+.math-display,
+div.kdmath {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
-.katex-display > .katex { flex: none; white-space: nowrap; max-width: none; }
-.hero-math .katex-display { margin: 0; }
+
+/* Kích thước công thức inline */
+.katex {
+  font-size: 0.9em;
+}
+
+/* Công thức display: căn giữa, cho phép cuộn ngang */
+.katex-display {
+  display: flex;
+  justify-content: safe center;
+  max-width: 100%;
+  margin: 1rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2rem 0;
+}
+
+/* Điều chỉnh kích thước công thức display */
+.katex-display > .katex {
+  font-size: 0.85em;
+  flex: none;
+  white-space: nowrap;
+  max-width: none;
+}
+
+/* Công thức trong khu vực giới thiệu đầu trang */
+.hero-math .katex-display {
+  margin: 0;
+}
