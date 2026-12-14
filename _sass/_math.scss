@@ -1,34 +1,33 @@
 
-/* =====================================
-   KATEX - FIX KÍCH THƯỚC CÔNG THỨC
-   ===================================== */
+/* =========================================
+   KATEX - THỐNG NHẤT KÍCH THƯỚC CÔNG THỨC
+   ========================================= */
 
-/* 1. Công thức inline */
+/* Tất cả công thức có cùng kích thước */
 .katex {
-  font-size: 0.9em !important;
+  font-size: 1em !important;
 }
 
-/* 2. Khung công thức display */
+/* Công thức đứng riêng */
 .katex-display {
   display: block !important;
-  font-size: 0.85em !important;
+  font-size: 1em !important;
   max-width: 100%;
-  margin: 1rem 0 !important;
+  margin: 1rem 0;
   text-align: center;
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.3rem 0;
 }
 
-/* 3. Nội dung công thức display */
+/* Nội dung công thức đứng riêng */
 .katex-display > .katex {
-  display: inline-block !important;
   font-size: 1em !important;
   white-space: nowrap;
   max-width: none;
 }
 
-/* 4. Không để công thức làm tràn trang */
+/* Khung công thức dài */
 .math-display,
 div.kdmath {
   display: block;
@@ -37,7 +36,7 @@ div.kdmath {
   overflow-y: hidden;
 }
 
-/* 5. Công thức trong hero */
+/* Công thức trong phần giới thiệu */
 .hero-math .katex-display {
-  margin: 0 !important;
+  margin: 0;
 }
