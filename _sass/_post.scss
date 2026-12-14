@@ -1,5 +1,18 @@
-.post, .page { max-width: var(--measure); margin: 0 auto; }
-.post-header { padding-top: 2.5rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; }
+.wrap {
+    width: 94%;
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    box-sizing: border-box;
+}
+
+.post, .page {
+    width: 100%;
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    box-sizing: border-box;
+}.post-header { padding-top: 2.5rem; border-bottom: 1px solid var(--rule); margin-bottom: 1.5rem; }
 .post-title { margin: 0 0 0.6rem; }
 .post-meta { font: 0.9rem/1.7 var(--sans); color: var(--muted); margin: 0 0 0.4rem; }
 .post-tags { margin: 0 0 1rem; }
