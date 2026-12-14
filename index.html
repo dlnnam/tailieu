@@ -1,0 +1,63 @@
+---
+layout: home
+title: Commutative Algebra Notes
+---
+<section class="hero">
+  <div class="hero-text">
+    <h1>{{ site.tagline }}</h1>
+    <p class="lead">Mỗi tuần một ghi chép về Đại số giao hoán: định nghĩa, chứng minh, ví dụ và những suy nghĩ trong quá trình nghiên cứu. Nội dung chủ yếu bằng tiếng Việt, giữ nguyên thuật ngữ tiếng Anh.</p>
+    <p><a class="button" href="{{ '/notes/' | relative_url }}">Đọc các ghi chép</a></p>
+  </div>
+  <div class="hero-math" aria-hidden="true">
+    <span class="math-display">$$0 \longrightarrow A \longrightarrow B \longrightarrow C \longrightarrow 0$$</span>
+  </div>
+</section>
+
+<section class="block">
+  <div class="block-head">
+    <h2>Bài mới</h2>
+    <a href="{{ '/notes/' | relative_url }}">Tất cả bài viết</a>
+  </div>
+  {% if site.posts.size > 0 %}
+  <div class="entries">
+    {% for post in site.posts limit: 5 %}{% include post-card.html post=post %}{% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">Chưa có bài viết nào. Thêm file Markdown vào thư mục <code>_posts/</code> để bắt đầu.</p>
+  {% endif %}
+</section>
+
+{% assign featured = site.posts | where_exp: "p", "p.featured == true" %}
+{% if featured.size > 0 %}
+<section class="block">
+  <div class="block-head"><h2>Bài nổi bật</h2></div>
+  <div class="featured">
+    {% for post in featured limit: 3 %}
+    <article class="featured-item">
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+      <p>{{ post.excerpt | strip_html | strip }}</p>
+      <p class="entry-meta">{{ post.category }}, {{ post.date | date: "%d/%m/%Y" }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="block">
+  <div class="block-head">
+    <h2>Chuyên mục</h2>
+    <a href="{{ '/categories/' | relative_url }}">Xem chi tiết</a>
+  </div>
+  <ul class="plain-list category-list">
+    {% for c in site.data.categories %}
+    {% assign n = site.posts | where: "category", c.name | size %}
+    <li><a href="{{ '/notes/' | relative_url }}?category={{ c.name | url_encode }}">{{ c.name }}</a> <span class="count">{{ n }} bài</span></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="block author-block">
+  <div class="block-head"><h2>Về tác giả</h2><a href="{{ '/about/' | relative_url }}">Giới thiệu đầy đủ</a></div>
+  <p><strong>{{ site.data.author.name }}</strong>, {{ site.data.author.role }}, {{ site.data.author.affiliation }}.</p>
+  <p>{{ site.data.author.short_bio }}</p>
+</section>
