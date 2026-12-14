@@ -1,13 +1,28 @@
+
 {%- assign p = include.post -%}
-{%- capture hay -%}{{ p.title }} {{ p.excerpt | strip_html }} {{ p.category }} {{ p.tags | join: ' ' }}{%- endcapture -%}
-<article class="entry" data-search="{{ hay | strip_newlines | escape }}" data-category="{{ p.category | escape }}" data-tags="{{ p.tags | join: '|' | escape }}">
-  <time class="entry-date" datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%d/%m/%Y" }}</time>
+
+<article class="entry">
+  <time class="entry-date"
+        datetime="{{ p.date | date_to_xmlschema }}">
+    {{ p.date | date: "%d/%m/%Y" }}
+  </time>
+
   <div class="entry-body">
-    <h3 class="entry-title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
-    {% if p.excerpt %}<p class="entry-excerpt">{{ p.excerpt | strip_html | strip }}</p>{% endif %}
+    <h3 class="entry-title">
+      <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+    </h3>
+
+    {% if p.excerpt %}
+      <p class="entry-excerpt">
+        {{ p.excerpt | strip_html | strip }}
+      </p>
+    {% endif %}
+
     <p class="entry-meta">
-      <a href="{{ '/notes/' | relative_url }}?category={{ p.category | url_encode }}">{{ p.category }}</a>
-      {%- for t in p.tags %} <a class="tag" href="{{ '/notes/' | relative_url }}?tag={{ t | url_encode }}">{{ t }}</a>{% endfor %}
+      <span>{{ p.category }}</span>
+      {%- for t in p.tags %}
+        <span class="tag">{{ t }}</span>
+      {% endfor %}
     </p>
   </div>
 </article>
