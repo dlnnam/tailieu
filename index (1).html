@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commutative Algebra Notes</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--bg:#faf8f2;--alt:#efede6;--ink:#1b2438;--muted:#586174;--rule:#d9dce4;--navy:#14264b;--link:#1f3a7a;--mark:#e6ecf9;--serif:Georgia,"Iowan Old Style",Charter,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+[data-theme=dark]{--bg:#0d1424;--alt:#151e33;--ink:#e3e6ee;--muted:#9ba5bb;--rule:#29344f;--navy:#aebff0;--link:#9fb5f2;--mark:#1b2948}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.7 var(--serif);overflow-wrap:break-word}
+a{color:var(--link)}
+[hidden]{display:none!important}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+header{border-bottom:2px solid var(--navy);font-family:var(--sans)}
+.bar{display:flex;align-items:center;gap:1rem;padding:.9rem 0}
+.brand{font:700 1.25rem var(--serif);color:var(--navy);text-decoration:none;margin-right:auto}
+button{font:.9rem var(--sans);background:none;color:var(--ink);border:1px solid var(--rule);border-radius:4px;padding:.3rem .7rem;cursor:pointer}
+button[aria-pressed=true],button[aria-current]{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+input{font:.95rem var(--sans);width:100%;padding:.5rem .7rem;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}
+h1,h2,h3{color:var(--navy);line-height:1.25;margin:1.6rem 0 .6rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center;padding:3rem 0 2rem;border-bottom:1px solid var(--rule)}
+.hero h1{margin:0 0 1rem;max-width:18ch}
+.lead{color:var(--muted)}
+.entry{display:grid;grid-template-columns:6.5rem 1fr;gap:.2rem 1.5rem;padding:1.1rem 0;border-bottom:1px solid var(--rule)}
+.date{font:.88rem/1.9 var(--sans);color:var(--muted)}
+.entry h3{margin:0 0 .25rem;font-size:1.25rem}
+.entry h3 a{color:var(--navy);text-decoration:none}
+.entry h3 a:hover{text-decoration:underline}
+.entry p{margin:0 0 .4rem;color:var(--muted);font-size:1rem;line-height:1.55}
+.tag{display:inline-block;font:.8rem var(--sans);color:var(--muted);background:var(--alt);border:1px solid var(--rule);border-radius:999px;padding:.05rem .6rem;margin:.1rem .3rem .1rem 0}
+.chips{margin:.7rem 0}
+.status,.empty{font:.88rem var(--sans);color:var(--muted)}
+.pager{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:1.5rem 0}
+.abstract{background:var(--mark);border-left:3px solid var(--navy);padding:.8rem 1rem;font-size:1rem}
+.post{max-width:43rem;margin:0 auto;padding-bottom:2rem}
+.post-content{counter-reset:thm}
+.meta{font:.9rem var(--sans);color:var(--muted)}
+.post-content img{max-width:100%;height:auto}
+.post-content table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:.95rem}
+.post-content th,.post-content td{border:1px solid var(--rule);padding:.4rem .7rem}
+.post-content pre{background:var(--alt);padding:1rem;overflow-x:auto;border-radius:4px}
+.post-content code{background:var(--alt);padding:.1em .3em;border-radius:3px;font-size:.88em}
+.post-content pre code{background:none;padding:0}
+.post-content blockquote{margin:1.2rem 0;padding:.1rem 1.1rem;border-left:3px solid var(--rule);color:var(--muted)}
+.env{margin:1.4rem 0;padding:.2rem 1rem .1rem;border-left:3px solid var(--navy)}
+.env::before{display:block;margin:.5rem 0 .2rem;font-weight:700;color:var(--navy)}
+.env-theorem,.env-lemma,.env-proposition,.env-corollary{background:var(--mark)}
+.env-theorem,.env-lemma,.env-proposition,.env-corollary,.env-definition{counter-increment:thm}
+.env-theorem::before{content:"Định lý " counter(thm) "."}
+.env-lemma::before{content:"Bổ đề " counter(thm) "."}
+.env-proposition::before{content:"Mệnh đề " counter(thm) "."}
+.env-corollary::before{content:"Hệ quả " counter(thm) "."}
+.env-definition::before{content:"Định nghĩa " counter(thm) "."}
+.env-example::before{content:"Ví dụ.";font-style:italic}
+.env-remark::before{content:"Nhận xét.";font-style:italic}
+.env-proof::before{content:"Chứng minh.";font-style:italic}
+.env-theorem>p,.env-lemma>p,.env-proposition>p{font-style:italic}
+.env-example,.env-remark,.env-proof{border-left-color:var(--rule)}
+.env-proof>:last-child::after{content:"\220E";float:right;color:var(--muted)}
+.katex-display{display:flex;justify-content:safe center;max-width:100%;overflow-x:auto;overflow-y:hidden;margin:1rem 0;padding:.2rem 0}
+.katex-display>.katex{flex:none;white-space:nowrap}
+.share{margin:2rem 0 1rem;padding-top:1rem;border-top:1px solid var(--rule);font-family:var(--sans)}
+.about{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);background:var(--alt);font:.9rem var(--sans);color:var(--muted);padding:1.2rem 0;margin-top:2rem}
+@media(max-width:40rem){.hero{grid-template-columns:1fr}.entry{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#/" id="brand"></a>
+  <button type="button" id="theme" aria-label="Đổi giao diện sáng/tối">Sáng/Tối</button>
+</div></header>
+<main class="wrap" id="app"><p class="status">Đang tải...</p></main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+/* ====== CẤU HÌNH: sửa phần này cho bạn ====== */
+const CFG = {
+  owner: 'duonglengocnam2001',      // tên GitHub
+  repo: 'tailieu',                  // tên repo
+  folder: 'posts',                  // thư mục chứa bài viết
+  perPage: 10,
+  title: 'Commutative Algebra Notes',
+  tagline: 'Exploring Commutative Algebra, One Note at a Time.',
+  intro: 'Mỗi tuần một ghi chép về Đại số giao hoán: định nghĩa, chứng minh, ví dụ và những suy nghĩ trong quá trình nghiên cứu.',
+  author: 'Họ và tên của bạn',
+  bio: 'Giới thiệu ngắn về bạn: đơn vị, lĩnh vực giảng dạy, hướng nghiên cứu.',
+  email: ''
+};
+/* ====== HẾT CẤU HÌNH ====== */
+
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const norm = s => (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+const fmt = d => d.split('-').reverse().join('/');
+const MACROS = {'\\Hom':'\\operatorname{Hom}','\\Ext':'\\operatorname{Ext}','\\Tor':'\\operatorname{Tor}','\\Spec':'\\operatorname{Spec}','\\Proj':'\\operatorname{Proj}','\\Ass':'\\operatorname{Ass}','\\Supp':'\\operatorname{Supp}','\\Ann':'\\operatorname{Ann}','\\Soc':'\\operatorname{Soc}','\\depth':'\\operatorname{depth}','\\ht':'\\operatorname{ht}','\\grade':'\\operatorname{grade}','\\coker':'\\operatorname{coker}','\\pd':'\\operatorname{pd}','\\R':'\\mathbb{R}','\\Z':'\\mathbb{Z}','\\N':'\\mathbb{N}','\\Q':'\\mathbb{Q}','\\C':'\\mathbb{C}'};
+const ENVS = ['equation','equation*','align','align*','gather','gather*','CD'];
+const DELIMS = [{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false},{left:'$',right:'$',display:false}]
+  .concat(ENVS.map(e => ({left:'\\begin{'+e+'}',right:'\\end{'+e+'}',display:true})));
+
+// Tách phần đầu file (--- ... ---) và đọc metadata
+function parse(text, name) {
+  let meta = {}, body = text.replace(/^\uFEFF/, '');
+  const m = body.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?/);
+  if (m) {
+    body = body.slice(m[0].length);
+    m[1].split(/\r?\n/).forEach(l => { const k = l.match(/^(\w+):\s*(.*)$/); if (k) meta[k[1]] = k[2].trim(); });
+  }
+  const unq = s => (s||'').replace(/^(["'])([\s\S]*)\1$/, '$2');
+  let tags = [];
+  if (meta.tags) { try { tags = JSON.parse(meta.tags); } catch (e) { tags = meta.tags.replace(/^\[|\]$/g,'').split(',').map(s => unq(s.trim())).filter(Boolean); } }
+  const fm = name.match(/^(\d{4}-\d{2}-\d{2})-(.+)\.md$/);
+  return { slug: fm[2], date: fm[1], title: unq(meta.title) || fm[2], excerpt: unq(meta.excerpt), tags: tags, body: body, words: body.split(/\s+/).length };
+}
+
+// Bảo vệ công thức khỏi Markdown: thay bằng token, sau đó trả lại
+function protect(src) {
+  const st = [];
+  const re = /(```[\s\S]*?```|`[^`\n]+`)|(\$\$[\s\S]+?\$\$)|(\\begin\{([a-zA-Z]+\*?)\}[\s\S]+?\\end\{\4\})|((?<!\\)\$(?!\s)(?:[^$\\\n]|\\.)+?(?<!\s)\$(?!\d))/g;
+  const out = src.replace(re, (m, code) => { if (code) return m; st.push(m); return 'MATHSPAN' + (st.length - 1) + 'X'; });
+  return { out: out, st: st };
+}
+function toHtml(md) {
+  const p = protect(md);
+  return marked.parse(p.out, { gfm: true }).replace(/MATHSPAN(\d+)X/g, (m, i) => esc(p.st[+i]));
+}
+
+if (typeof document !== 'undefined' && document.getElementById('app')) {
+  const app = document.getElementById('app');
+  let POSTS = [], state = { q: '', tag: '', page: 1 };
+
+  const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+
+  async function loadPosts() {
+    try { const c = sessionStorage.getItem('posts_v1'); if (c) return JSON.parse(c); } catch (e) {}
+    const r = await fetch('https://api.github.com/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + CFG.folder);
+    if (r.status === 404) return [];
+    if (!r.ok) throw new Error('GitHub trả về mã lỗi ' + r.status);
+    const files = (await r.json()).filter(f => /^\d{4}-\d{2}-\d{2}-.+\.md$/.test(f.name));
+    let posts = await Promise.all(files.map(async f => parse(await (await fetch(f.download_url)).text(), f.name)));
+    posts = posts.filter(p => p.date <= today()).sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
+    try { sessionStorage.setItem('posts_v1', JSON.stringify(posts)); } catch (e) {}
+    return posts;
+  }
+
+  function math(el) { if (window.renderMathInElement) renderMathInElement(el, { delimiters: DELIMS, macros: MACROS, throwOnError: false }); }
+
+  function entryHtml(p) {
+    return '<article class="entry"><span class="date">' + fmt(p.date) + '</span><div><h3><a href="#/p/' + encodeURIComponent(p.slug) + '">' + esc(p.title) + '</a></h3>' +
+      (p.excerpt ? '<p>' + esc(p.excerpt) + '</p>' : '') + '<div>' + p.tags.map(t => '<span class="tag">' + esc(t) + '</span>').join('') + '</div></div></article>';
+  }
+
+  function renderList() {
+    const terms = norm(state.q).split(/\s+/).filter(Boolean), tagN = norm(state.tag);
+    const hits = POSTS.filter(p => {
+      const hay = norm(p.title + ' ' + p.excerpt + ' ' + p.tags.join(' '));
+      return terms.every(t => hay.indexOf(t) > -1) && (!tagN || p.tags.map(norm).indexOf(tagN) > -1);
+    });
+    const pages = Math.max(1, Math.ceil(hits.length / CFG.perPage));
+    state.page = Math.min(Math.max(1, state.page), pages);
+    const start = (state.page - 1) * CFG.perPage;
+    document.getElementById('list').innerHTML = hits.slice(start, start + CFG.perPage).map(entryHtml).join('') ||
+      '<p class="empty">Không có bài viết phù hợp. Thử đổi từ khoá hoặc bỏ lọc tag.</p>';
+    document.getElementById('status').textContent = hits.length ? 'Hiển thị ' + (start+1) + '–' + Math.min(start + CFG.perPage, hits.length) + ' trong ' + hits.length + ' bài' : '';
+    document.querySelectorAll('[data-tag]').forEach(b => b.setAttribute('aria-pressed', tagN && norm(b.dataset.tag) === tagN ? 'true' : 'false'));
+    let pg = '';
+    if (pages > 1) for (let i = 1; i <= pages; i++) pg += '<button type="button" data-page="' + i + '"' + (i === state.page ? ' aria-current="page"' : '') + '>' + i + '</button>';
+    document.getElementById('pager').innerHTML = pg;
+    math(document.getElementById('list'));
+  }
+
+  function renderHome() {
+    document.title = CFG.title;
+    const tags = Array.from(new Set(POSTS.reduce((a, p) => a.concat(p.tags), []))).sort();
+    app.innerHTML =
+      '<section class="hero"><div><h1>' + esc(CFG.tagline) + '</h1><p class="lead">' + esc(CFG.intro) + '</p></div>' +
+      '<div>$$0 \\longrightarrow A \\longrightarrow B \\longrightarrow C \\longrightarrow 0$$</div></section>' +
+      '<h2>Bài mới</h2>' +
+      (POSTS.length ? '<input id="q" type="search" placeholder="Tìm theo tiêu đề, tóm tắt, tag" autocomplete="off" aria-label="Tìm bài viết">' +
+        '<div class="chips">' + tags.map(t => '<button type="button" class="tag" data-tag="' + esc(t) + '" aria-pressed="false">' + esc(t) + '</button>').join('') + '</div>' +
+        '<p class="status" id="status" aria-live="polite"></p><div id="list"></div><div class="pager" id="pager"></div>'
+        : '<p class="empty">Chưa có bài viết nào. Thêm file <code>YYYY-MM-DD-ten-bai.md</code> vào thư mục <code>' + esc(CFG.folder) + '/</code> của repo.</p>') +
+      '<section class="about"><h2>Về tác giả</h2><p><strong>' + esc(CFG.author) + '</strong></p><p>' + esc(CFG.bio) + '</p>' +
+      (CFG.email ? '<p><a href="mailto:' + esc(CFG.email) + '">' + esc(CFG.email) + '</a></p>' : '') + '</section>';
+    math(app);
+    if (POSTS.length) {
+      document.getElementById('q').value = state.q;
+      document.getElementById('q').addEventListener('input', e => { state.q = e.target.value; state.page = 1; renderList(); });
+      renderList();
+    }
+  }
+
+  function renderPost(slug) {
+    const p = POSTS.find(x => x.slug === slug);
+    if (!p) { app.innerHTML = '<p class="empty">Không tìm thấy bài viết. <a href="#/">Về trang chủ</a></p>'; return; }
+    document.title = p.title + ' | ' + CFG.title;
+    app.innerHTML = '<article class="post"><p class="meta" style="margin-top:1.5rem"><a href="#/">&larr; Tất cả bài viết</a></p>' +
+      '<h1>' + esc(p.title) + '</h1><p class="meta">' + fmt(p.date) + ' &middot; ' + Math.max(1, Math.ceil(p.words / 200)) + ' phút đọc</p>' +
+      '<p>' + p.tags.map(t => '<span class="tag">' + esc(t) + '</span>').join('') + '</p>' +
+      (p.excerpt ? '<div class="abstract"><strong>Tóm tắt.</strong> ' + esc(p.excerpt) + '</div>' : '') +
+      '<div class="post-content">' + toHtml(p.body) + '</div>' +
+      '<div class="share"><button type="button" id="copy">Sao chép liên kết</button></div></article>';
+    math(app);
+    window.scrollTo(0, 0);
+    document.getElementById('copy').addEventListener('click', e => {
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(() => { e.target.textContent = 'Đã sao chép'; });
+    });
+  }
+
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h.indexOf('/p/') === 0) renderPost(h.slice(3)); else renderHome();
+  }
+
+  document.getElementById('brand').textContent = CFG.title;
+  document.getElementById('foot').textContent = '© ' + new Date().getFullYear() + ' ' + CFG.author + '. ' + CFG.tagline;
+  document.getElementById('theme').addEventListener('click', () => {
+    const r = document.documentElement, n = r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', n); try { localStorage.setItem('theme', n); } catch (e) {}
+  });
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-tag]'), pg = e.target.closest('[data-page]');
+    if (t) { state.tag = norm(state.tag) === norm(t.dataset.tag) ? '' : t.dataset.tag; state.page = 1; renderList(); }
+    if (pg) { state.page = +pg.dataset.page; renderList(); window.scrollTo(0, 0); }
+  });
+  window.addEventListener('hashchange', route);
+  loadPosts().then(p => { POSTS = p; route(); })
+    .catch(err => { app.innerHTML = '<p class="empty">Không tải được danh sách bài viết (' + esc(String(err.message)) + '). Hãy tải lại trang sau ít phút.</p>'; });
+}
+</script>
+</body>
+</html>
