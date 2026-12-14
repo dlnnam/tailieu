@@ -1,5 +1,14 @@
-.wrap { max-width: 56rem; margin: 0 auto; padding: 0 1.25rem; }
-main.wrap { padding-bottom: 4rem; }
+.wrap {
+    width: 94%;
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    box-sizing: border-box;
+}
+
+main.wrap {
+    padding-bottom: 4rem;
+}
 
 .site-header { border-bottom: 2px solid var(--navy); background: var(--bg); }
 .header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.4rem; padding-top: 0.9rem; padding-bottom: 0.9rem; font-family: var(--sans); }
