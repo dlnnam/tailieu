@@ -4,7 +4,7 @@ date: 2026-12-15
 category: "Commutative Algebra"
 tags: ["commutative algebra"]
 excerpt: "Module nội xạ và chiều nội xạ, các đặc trưng tương đương của module nội xạ, tính chia được, đối ngẫu hàm tử Hom và giải nội xạ."
-featured: false
+featured: true
 ---
 
 ## Module nội xạ và chiều nội xạ
@@ -23,7 +23,7 @@ Cho $R$ là một vành và $I$ là một $R$-module. Các phát biểu sau là 
 
 1. $I$ là nội xạ;
 2. với mỗi đơn cấu $f:N\to M$ các $R$-module và đồng cấu $g:N\to I$, tồn tại đồng cấu $h:M\to I$ sao cho $g=h\circ f$;
-3. cho các $R$-module $N\subseteq M$ và đồng cấu $g:N\to I$, tồn tại đồng cấu $h:M\to I$ sao cho $h|_N=g$, tức đồng cấu $g$ có thể mở rộng bởi $h$;
+3. cho các $R$-module $N\subseteq M$ và đồng cấu $g:N\to I$, tồn tại đồng cấu $h:M\to I$ sao cho $h\mid_N=g$, tức đồng cấu $g$ có thể mở rộng bởi $h$;
 4. với mọi ideal $J\subseteq R$, mọi đồng cấu $J\to I$ có thể mở rộng bởi $R$, hay $\text{\rm Ext}^1_R(R/J,I)=0$;
 5. cho $M$ là $R$-module sao cho $I\subseteq M$, khi đó $I$ là hạng tử trực tiếp của $M$;
 6. $\text{\rm Ext}^1_R(M,I)=0$ với mọi $R$-module $M$;
@@ -36,7 +36,7 @@ Cho $R$ là một vành và $I$ là một $R$-module. Các phát biểu sau là 
 Cho $R$ là vành Noether.
 
 1. Nếu $I$ là $R$-module nội xạ và $S$ là tập đóng nhân của $R$, khi đó $I_S$ là $R_S$-module nội xạ.
-2. Nếu $\{I_i\}_{i\in\mathfrak{I}}$ là họ các $R$-module nội xạ, khi đó tổng trực tiếp $I=\displaystyle\bigoplus\limits_{i\in\mathfrak{I}}I_i$ là $R$-module nội xạ.
+2. Nếu $\{I_i\}_{i\in\mathfrak{I}}$ là họ các $R$-module nội xạ, khi đó tổng trực tiếp $I=\bigoplus\limits_{i\in\mathfrak{I}}I_i$ là $R$-module nội xạ.
 
 </div>
 
@@ -73,7 +73,7 @@ Cho $R$ là vành và $I$ là $R$-module.
 <details class="env env-proof" data-collapsible-proof markdown="1">
 <summary>Chứng minh <span class="proof-hint"></span></summary>
 
-1. Với $r\in R$ là phần tử $M$-chính quy và $m\in I$, xét đồng cấu $f:(r)\to I,ar\to am$. Vì $I$ là module nội xạ, do đó đồng cấu $f$ có thể mở rộng lên $R$, tức tồn tại $g:R\to I$ xao cho $g|_{(r)}=f$. Đặt $g(1)=m'$, khi đó
+1. Với $r\in R$ là phần tử $M$-chính quy và $m\in I$, xét đồng cấu $f:(r)\to I,ar\to am$. Vì $I$ là module nội xạ, do đó đồng cấu $f$ có thể mở rộng lên $R$, tức tồn tại $g:R\to I$ xao cho $g\mid_{(r)}=f$. Đặt $g(1)=m'$, khi đó
 
 $$
 m=f(r)=g(r)=rg(1)=rm'.
@@ -87,7 +87,7 @@ $$
 g(r)=rg(1)=rm'=m,
 $$
 
-hay $g|_J=f$. Cuối cùng, nếu $J=0$ thì đồng cấu không luôn mở rộng được. Vậy $I$ là nội xạ.
+hay $g\mid_J=f$. Cuối cùng, nếu $J=0$ thì đồng cấu không luôn mở rộng được. Vậy $I$ là nội xạ.
 
 </details>
 
@@ -118,7 +118,7 @@ $$
 \overline{\varphi}(a)(t)=\overline{h}(at)=h(at)=\varphi(at)(1_S)=\varphi(a)(t)
 $$
 
-điều này kéo theo $\overline{\varphi}|_J=\varphi$. Vậy $\text{\rm Hom}_R(S,I)$ là một $S$-module nội xạ.
+điều này kéo theo $\overline{\varphi}\mid_J=\varphi$. Vậy $\text{\rm Hom}_R(S,I)$ là một $S$-module nội xạ.
 
 </details>
 
