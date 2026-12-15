@@ -108,7 +108,7 @@ details.env-proof > :last-child::after {
     border-color: var(--navy);
 }
 
-/* Bố cục bài viết + Mục lục (TOC) */
+/* Bố cục bài viết + Mục lục tự động (TOC) */
 .post-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
