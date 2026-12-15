@@ -37,6 +37,135 @@
 .env-proof > :last-child { overflow: hidden; }
 .env-proof > :last-child::after { content: "\220E"; float: right; color: var(--muted); }
 
+/* Chứng minh thu gọn: <details class="env env-proof" markdown="1"> */
+details.env-proof {
+    padding-top: 0.35rem;
+    padding-bottom: 0.45rem;
+}
+details.env-proof::before {
+    display: none;
+}
+details.env-proof > summary {
+    list-style: none;
+    cursor: pointer;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--ink);
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.25rem 0 0.4rem;
+}
+details.env-proof > summary::-webkit-details-marker {
+    display: none;
+}
+details.env-proof > summary::before {
+    content: "▸";
+    font-style: normal;
+    font-weight: 700;
+    color: var(--navy);
+    transition: transform 0.16s ease;
+}
+details.env-proof[open] > summary::before {
+    transform: rotate(90deg);
+}
+details.env-proof > summary .proof-hint {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+details.env-proof[open] > summary .proof-hint {
+    display: none;
+}
+details.env-proof > :last-child {
+    overflow: hidden;
+    margin-bottom: 0;
+}
+details.env-proof > :last-child::after {
+    content: "\220E";
+    float: right;
+    color: var(--muted);
+}
+
+/* Nút mở / thu gọn toàn bộ chứng minh */
+.proof-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 1rem;
+}
+.proof-toggle-all {
+    font: 0.85rem var(--sans);
+    color: var(--ink);
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.3rem 0.7rem;
+    cursor: pointer;
+}
+.proof-toggle-all:hover {
+    border-color: var(--navy);
+}
+
+/* Bố cục bài viết + Mục lục (TOC) */
+.post-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+}
+@media (min-width: 1024px) {
+    .post-layout.has-toc {
+        grid-template-columns: 235px minmax(0, 1fr);
+        align-items: start;
+    }
+}
+.post-toc {
+    background: var(--mark);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--navy);
+    padding: 0.85rem 1rem;
+    font: 0.9rem/1.5 var(--sans);
+}
+@media (min-width: 1024px) {
+    .post-toc {
+        position: sticky;
+        top: 2rem;
+        max-height: calc(100vh - 4rem);
+        overflow-y: auto;
+    }
+}
+.post-toc-title {
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+}
+.post-toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.post-toc li {
+    margin: 0.25rem 0;
+}
+.post-toc li.toc-h3 {
+    padding-left: 0.9rem;
+    font-size: 0.85rem;
+}
+.post-toc a {
+    color: var(--ink);
+    text-decoration: none;
+}
+.post-toc a:hover,
+.post-toc a.is-active {
+    color: var(--navy);
+    text-decoration: underline;
+}
+.post-content h2[id],
+.post-content h3[id] {
+    scroll-margin-top: 2rem;
+}
+
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 2.5rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); font: 0.9rem var(--sans); }
 .share-label { color: var(--muted); margin-right: 0.3rem; }
 .share a, .share button { font: 0.85rem var(--sans); color: var(--ink); background: none; border: 1px solid var(--rule); border-radius: 4px; padding: 0.3rem 0.7rem; text-decoration: none; cursor: pointer; }
