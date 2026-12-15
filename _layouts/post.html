@@ -1,31 +1,42 @@
 ---
 layout: default
 ---
-<article class="post" itemscope itemtype="https://schema.org/BlogPosting">
+<article class="post">
   <header class="post-header">
-    <h1 class="post-title" itemprop="headline">{{ page.title }}</h1>
+    <h1 class="post-title">{{ page.title }}</h1>
     <p class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%d/%m/%Y" }}</time>
-      {%- if page.last_modified_at %}; cập nhật <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">{{ page.last_modified_at | date: "%d/%m/%Y" }}</time>{% endif %}
-      &nbsp;·&nbsp;{% include reading-time.html content=content %}
-      &nbsp;·&nbsp;<a href="{{ '/notes/' | relative_url }}?category={{ page.category | url_encode }}">{{ page.category }}</a>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d/%m/%Y" }}</time>
+      {% include reading-time.html content=content %}
     </p>
-    {% if page.tags.size > 0 %}
-    <p class="post-tags">{% for t in page.tags %}<a class="tag" href="{{ '/notes/' | relative_url }}?tag={{ t | url_encode }}">{{ t }}</a>{% endfor %}</p>
-    {% endif %}
-    {% if page.excerpt %}
-    <div class="abstract"><strong>Tóm tắt.</strong> {{ page.excerpt | strip_html | strip }}</div>
+    {% if page.tags and page.tags.size > 0 %}
+      <div class="post-tags">
+        {% for tag in page.tags %}
+          <span class="tag">{{ tag }}</span>
+        {% endfor %}
+      </div>
     {% endif %}
   </header>
 
-  <div class="prose post-content" itemprop="articleBody">{{ content }}</div>
-
-  {% if page.references.size > 0 %}
-  <section class="references">
-    <h2>Tài liệu tham khảo</h2>
-    <ol>{% for ref in page.references %}<li>{{ ref | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}</ol>
-  </section>
+  {% if page.abstract %}
+    <div class="abstract">{{ page.abstract }}</div>
   {% endif %}
+
+  <div class="post-layout" data-post-layout>
+    <aside class="post-toc" data-post-toc hidden aria-label="Mục lục">
+      <div class="post-toc-title">Mục lục</div>
+      <nav data-toc-nav></nav>
+    </aside>
+
+    <div class="post-content prose" data-post-content>
+      <div class="proof-toolbar" data-proof-toolbar hidden>
+        <button type="button" class="proof-toggle-all" data-toggle-all-proofs>
+          Mở tất cả chứng minh
+        </button>
+      </div>
+
+      {{ content }}
+    </div>
+  </div>
 
   {% include share-buttons.html %}
   {% include related-posts.html %}
