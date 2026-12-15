@@ -1,140 +1,106 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const layout = document.querySelector("[data-post-layout]");
+  const content = document.querySelector("[data-post-content]");
+  const toc = document.querySelector("[data-post-toc]");
+  const tocNav = document.querySelector("[data-toc-nav]");
 
-(function () {
-  var root = document.documentElement;
+  const typesetEl = (el) => {
+    if (window.MathJax && typeof window.MathJax.typesetPromise === "function") {
+      window.MathJax.typesetPromise([el]).catch(() => {});
+    } else if (typeof window.renderMathInElement === "function") {
+      window.renderMathInElement(el);
+    }
+  };
 
-  // Light / dark
-  var tbtn = document.querySelector('[data-theme-toggle]');
-  if (tbtn) {
-    tbtn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark'
-        ? 'light'
-        : 'dark';
+  // 1. Mục lục tự động (h2, h3) + đánh dấu mục đang đọc
+  if (layout && content && toc && tocNav) {
+    const headings = Array.from(content.querySelectorAll("h2, h3")).filter(
+      (h) => !h.closest(".references, .related")
+    );
 
-      root.setAttribute('data-theme', next);
+    if (headings.length >= 2) {
+      const slugify = (str) =>
+        str
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d")
+          .replace(/[^a-z0-9\s-]/g, "")
+          .trim()
+          .replace(/\s+/g, "-")
+          .replace(/-+/g, "-");
 
-      try {
-        localStorage.setItem('theme', next);
-      } catch (e) {}
-    });
+      const usedIds = new Set();
+      const ul = document.createElement("ul");
+      const linkMap = new Map();
+
+      headings.forEach((h, i) => {
+        if (!h.id) {
+          const base = slugify(h.textContent || "") || `muc-${i + 1}`;
+          let id = base;
+          let n = 2;
+          while (usedIds.has(id) || document.getElementById(id)) {
+            id = `${base}-${n++}`;
+          }
+          h.id = id;
+        }
+        usedIds.add(h.id);
+
+        const li = document.createElement("li");
+        li.className = h.tagName === "H3" ? "toc-h3" : "toc-h2";
+
+        const a = document.createElement("a");
+        a.href = `#${h.id}`;
+        a.textContent = (h.textContent || "").trim();
+
+        li.appendChild(a);
+        ul.appendChild(li);
+        linkMap.set(h.id, a);
+      });
+
+      tocNav.appendChild(ul);
+      toc.hidden = false;
+      layout.classList.add("has-toc");
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                linkMap.forEach((link) => link.classList.remove("is-active"));
+                const activeLink = linkMap.get(entry.target.id);
+                if (activeLink) activeLink.classList.add("is-active");
+              }
+            });
+          },
+          { rootMargin: "-15% 0px -70% 0px" }
+        );
+        headings.forEach((h) => observer.observe(h));
+      }
+    }
   }
 
-  // Sao chép liên kết
-  document.querySelectorAll('[data-copy-link]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (!navigator.clipboard) return;
+  // 2. Chứng minh thu gọn + re-typeset công thức khi mở
+  const proofs = Array.from(content ? content.querySelectorAll("details.env-proof") : []);
+  const toolbar = document.querySelector("[data-proof-toolbar]");
+  const toggleBtn = document.querySelector("[data-toggle-all-proofs]");
 
-      var original = b.textContent;
-
-      navigator.clipboard.writeText(location.href).then(function () {
-        b.textContent = 'Đã sao chép';
-
-        window.setTimeout(function () {
-          b.textContent = original;
-        }, 1800);
-      }).catch(function () {});
+  proofs.forEach((detailsEl) => {
+    detailsEl.addEventListener("toggle", () => {
+      if (detailsEl.open) typesetEl(detailsEl);
     });
   });
 
-  // Danh sách ghi chép: chỉ phân trang
-  var list = document.querySelector('[data-notes]');
-  if (!list) return;
-
-  var pager = document.querySelector('[data-pager]');
-  var statusEl = document.querySelector('[data-status]');
-  var emptyEl = document.querySelector('[data-empty]');
-
-  var items = Array.prototype.slice.call(
-    list.querySelectorAll('.entry')
-  );
-
-  var perPage =
-    parseInt(list.getAttribute('data-per-page'), 10) || 10;
-
-  var params = new URLSearchParams(window.location.search);
-  var page = parseInt(params.get('page'), 10) || 1;
-
-  function render() {
-    var pages = Math.max(1, Math.ceil(items.length / perPage));
-
-    page = Math.min(Math.max(1, page), pages);
-
-    var start = (page - 1) * perPage;
-
-    items.forEach(function (item) {
-      item.hidden = true;
+  if (toolbar && toggleBtn && proofs.length > 0) {
+    toolbar.hidden = false;
+    toggleBtn.addEventListener("click", () => {
+      const shouldOpenAll = proofs.some((d) => !d.open);
+      proofs.forEach((d) => {
+        d.open = shouldOpenAll;
+      });
+      toggleBtn.textContent = shouldOpenAll
+        ? "Thu gọn tất cả chứng minh"
+        : "Mở tất cả chứng minh";
     });
-
-    items.slice(start, start + perPage).forEach(function (item) {
-      item.hidden = false;
-    });
-
-    if (emptyEl) {
-      emptyEl.hidden = items.length > 0;
-    }
-
-    if (statusEl) {
-      statusEl.textContent = items.length
-        ? 'Hiển thị ' + (start + 1) + '–' +
-          Math.min(start + perPage, items.length) +
-          ' trong ' + items.length + ' bài'
-        : 'Chưa có bài viết nào.';
-    }
-
-    if (!pager) return;
-
-    pager.innerHTML = '';
-
-    if (pages > 1) {
-      function addButton(label, targetPage, current, disabled) {
-        var button = document.createElement('button');
-
-        button.type = 'button';
-        button.textContent = label;
-
-        if (current) {
-          button.setAttribute('aria-current', 'page');
-        }
-
-        if (disabled) {
-          button.disabled = true;
-        }
-
-        button.addEventListener('click', function () {
-          page = targetPage;
-          render();
-
-          window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-          });
-        });
-
-        pager.appendChild(button);
-      }
-
-      addButton('Trước', page - 1, false, page === 1);
-
-      for (var i = 1; i <= pages; i++) {
-        addButton(String(i), i, i === page, false);
-      }
-
-      addButton('Sau', page + 1, false, page === pages);
-    }
-
-    var query = new URLSearchParams();
-
-    if (page > 1) {
-      query.set('page', page);
-    }
-
-    var suffix = query.toString();
-
-    window.history.replaceState(
-      null,
-      '',
-      window.location.pathname + (suffix ? '?' + suffix : '')
-    );
   }
-
-  render();
-})();
+});
