@@ -43,7 +43,7 @@ details.env-proof {
     padding-bottom: 0.45rem;
 }
 details.env-proof > summary .proof-hint {
-    display: none;
+  display: none !important;
 }
 details.env-proof::before {
     display: none;
