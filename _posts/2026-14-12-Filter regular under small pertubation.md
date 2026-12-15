@@ -69,7 +69,7 @@ $$
 
 </div>
 
-<details class="env env-proof" markdown="1">
+<details class="env env-proof" data-collapsible-proof markdown="1">
 <summary>Chứng minh <span class="proof-hint">(bấm để mở)</span></summary>
 
 Đặt $J = \bigcap_{n \geq 0} I^n$. Áp dụng Bổ đề Artin–Rees, tồn tại số nguyên dương $k$ sao cho với mọi $n \geq k$ thì
@@ -102,7 +102,7 @@ Cho $(R,\mathfrak{m})$ là vành Noether địa phương và $f$ là phần tử
 
 </div>
 
-<details class="env env-proof" markdown="1">
+<details class="env env-proof" data-collapsible-proof markdown="1">
 <summary>Chứng minh <span class="proof-hint">(bấm để mở)</span></summary>
 
 Vì $f$ là phần tử lọc chính quy nên $f \notin \mathfrak{p}$ với mọi $\mathfrak{p} \in \operatorname{Ass} R \setminus \{\mathfrak{m}\}$. Với mỗi $\mathfrak{m} \neq \mathfrak{p} \in \operatorname{Ass} R$, theo Định lý giao Krull, ta có
@@ -131,7 +131,7 @@ $$
 
 </div>
 
-<details class="env env-proof" markdown="1">
+<details class="env env-proof" data-collapsible-proof markdown="1">
 <summary>Chứng minh <span class="proof-hint">(bấm để mở)</span></summary>
 
 Nhắc lại rằng với $J$ là ideal của $R$, vành phân bậc liên kết được xác định bởi
@@ -202,7 +202,7 @@ $$
 
 </div>
 
-<details class="env env-proof" markdown="1">
+<details class="env env-proof" data-collapsible-proof markdown="1">
 <summary>Chứng minh <span class="proof-hint">(bấm để mở)</span></summary>
 
 Với định nghĩa $N$, rõ ràng $(f)+J = (f+\epsilon)+J$ với mọi $\epsilon \in \mathfrak{m}^N$ và $f \cdot \epsilon = 0$. Đặt $I = (f)+J$, với mỗi $n \geq 1$, ta có
