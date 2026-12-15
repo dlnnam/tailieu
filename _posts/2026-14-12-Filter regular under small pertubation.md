@@ -6,9 +6,9 @@ tags: ["commutative algebra", "filter regular sequence", "artin-rees", "hilbert 
 excerpt: "Tổng quan bài toán nhiễu trên vành Noether địa phương, bổ đề Artin–Rees, tính chất lọc chính quy qua nhiễu và điều kiện bảo toàn hàm Hilbert."
 featured: true
 references:
-  - "P. Samuel, La notion de multiplicité en algèbre et en géométrie algébrique (1956)."
-  - "N. T. Cường, N. V. Trung, P. Schenzel, Filtrations of modules and generalized Cohen-Macaulay modules (1978)."
-  - "V. Srinivas, V. Trivedi, The invariance of Hilbert functions under small deformations (1996)."
+- "P. Samuel, La notion de multiplicité en algèbre et en géométrie algébrique (1956)."
+- "N. T. Cường, N. V. Trung, P. Schenzel, Filtrations of modules and generalized Cohen-Macaulay modules (1978)."
+- "V. Srinivas, V. Trivedi, The invariance of Hilbert functions under small deformations (1996)."
 ---
 
 Trong bài này, ta luôn xét $(R,\mathfrak{m})$ là vành Noether địa phương.
@@ -36,11 +36,11 @@ Cho $(R,\mathfrak{m})$ là vành Noether địa phương, phần tử $f \in R$ 
 <div class="env env-remark" markdown="1">
 
 1. Từ Định lý tránh nguyên tố, ta có thể chọn một dãy lọc chính quy có độ dài bất kỳ.
-2. Phần tử $f$ là phần tử lọc chính quy trên $(R,\mathfrak{m})$ tương đương với $$\operatorname{Supp}(0:_R f) \subseteq \lbrace \mathfrak{m} \rbrace$$. Thật vậy, giả sử chiều thuận đúng nhưng tồn tại $\mathfrak{p} \in \operatorname{Supp}(0:f)$ với $\mathfrak{p} \neq \mathfrak{m}$.
-   * Nếu $\mathfrak{p} \in \operatorname{MinSupp}(0:f)$, vì $$\operatorname{MinSupp}(0:f) \subseteq \operatorname{Ass}_R(0:f) \subseteq \operatorname{Ass} R$$ và $\mathfrak{p} \neq \mathfrak{m}$ nên $f \notin \mathfrak{p}$, do đó $$(0:f)_{\mathfrak{p}} = 0$$ (mâu thuẫn).
-   * Nếu $\mathfrak{p} \notin \operatorname{MinSupp}(0:f)$, tồn tại $\mathfrak{q} \in \operatorname{MinSupp}(0:f)$ sao cho $\mathfrak{q} \subsetneq \mathfrak{p}$. Khi đó $$\mathfrak{q} \in \operatorname{Ass} R \setminus \lbrace \mathfrak{m} \rbrace$$ nên $f \notin \mathfrak{q}$, kéo theo $$(0:f)_{\mathfrak{q}} = 0$$, hay $\mathfrak{q} \notin \operatorname{Supp}(0:f)$ (mâu thuẫn).
+2. Phần tử $f$ là phần tử lọc chính quy trên $(R,\mathfrak{m})$ tương đương với $\operatorname{Supp}(0:_R f) \subseteq \{\mathfrak{m}\}$. Thật vậy, giả sử chiều thuận đúng nhưng tồn tại $\mathfrak{p} \in \operatorname{Supp}(0:f)$ với $\mathfrak{p} \neq \mathfrak{m}$.
+  - Nếu $\mathfrak{p} \in \operatorname{MinSupp}(0:f)$, vì $\operatorname{MinSupp}(0:f) \subseteq \operatorname{Ass}_R(0:f) \subseteq \operatorname{Ass} R$ và $\mathfrak{p} \neq \mathfrak{m}$ nên $f \notin \mathfrak{p}$, do đó $(0:f)_{\mathfrak{p}} = 0$ (mâu thuẫn).
+  - Nếu $\mathfrak{p} \notin \operatorname{MinSupp}(0:f)$, tồn tại $\mathfrak{q} \in \operatorname{MinSupp}(0:f)$ sao cho $\mathfrak{q} \subsetneq \mathfrak{p}$. Khi đó $\mathfrak{q} \in \operatorname{Ass} R \setminus \{\mathfrak{m}\}$ nên $f \notin \mathfrak{q}$, kéo theo $(0:f)_{\mathfrak{q}} = 0$, hay $\mathfrak{q} \notin \operatorname{Supp}(0:f)$ (mâu thuẫn).
 
-   Ngược lại, giả sử $$\operatorname{Supp}(0:f) \subseteq \lbrace \mathfrak{m} \rbrace$$ nhưng $f$ không là phần tử lọc chính quy, tức tồn tại $$\mathfrak{p} \in \operatorname{Ass} R \setminus \lbrace \mathfrak{m} \rbrace$$ sao cho $f \in \mathfrak{p}$. Vì $\mathfrak{p} \in \operatorname{Ass} R$ nên tồn tại $r \in R$ sao cho $\mathfrak{p} = (0:r)$. Từ $f \in \mathfrak{p}$ ta được $rf = 0$, hay $r \in (0:f)$. Địa phương hóa $(0:f)$ tại $\mathfrak{p}$, ta có $r/1 \neq 0$ trong $$(0:f)_{\mathfrak{p}}$$ (vì nếu $r/1 = 0$, tồn tại $s \notin \mathfrak{p}$ sao cho $rs = 0$, tức $s \in (0:r) = \mathfrak{p}$, mâu thuẫn). Do đó $$(0:f)_{\mathfrak{p}} \neq 0$$, suy ra $$\mathfrak{p} \in \operatorname{Supp}(0:f) \subseteq \lbrace \mathfrak{m} \rbrace$$, mâu thuẫn với $\mathfrak{p} \neq \mathfrak{m}$.
+   Ngược lại, giả sử $\operatorname{Supp}(0:f) \subseteq \{\mathfrak{m}\}$ nhưng $f$ không là phần tử lọc chính quy, tức tồn tại $\mathfrak{p} \in \operatorname{Ass} R \setminus \{\mathfrak{m}\}$ sao cho $f \in \mathfrak{p}$. Vì $\mathfrak{p} \in \operatorname{Ass} R$ nên tồn tại $r \in R$ sao cho $\mathfrak{p} = (0:r)$. Từ $f \in \mathfrak{p}$ ta được $rf = 0$, hay $r \in (0:f)$. Địa phương hóa $(0:f)$ tại $\mathfrak{p}$, ta có $r/1 \neq 0$ trong $(0:f)_{\mathfrak{p}}$ (vì nếu $r/1 = 0$, tồn tại $s \notin \mathfrak{p}$ sao cho $rs = 0$, tức $s \in (0:r) = \mathfrak{p}$, mâu thuẫn). Do đó $(0:f)_{\mathfrak{p}} \neq 0$, suy ra $\mathfrak{p} \in \operatorname{Supp}(0:f) \subseteq \{\mathfrak{m}\}$, mâu thuẫn với $\mathfrak{p} \neq \mathfrak{m}$.
 3. Phần tử $f$ là phần tử lọc chính quy trên $(R,\mathfrak{m})$ tương đương với tồn tại $n \gg 0$ sao cho $(0:f) \subseteq (0:\mathfrak{m}^n)$. Thật vậy, vì $f$ là phần tử lọc chính quy nên $\operatorname{Supp}(0:f) \subseteq \{\mathfrak{m}\}$, hay $\dim(0:f) = 0$ và $\ell(0:f) < \infty$. Điều này kéo theo tồn tại $n \gg 0$ sao cho $\mathfrak{m}^n(0:f) = 0$, tức $(0:f) \subseteq (0:\mathfrak{m}^n)$. Ngược lại, giả sử $f$ không là phần tử lọc chính quy, tức tồn tại $\mathfrak{p} \in \operatorname{Ass} R \setminus \{\mathfrak{m}\}$ sao cho $f \in \mathfrak{p}$. Vì $\mathfrak{p} \in \operatorname{Ass} R$ nên tồn tại $0 \neq r \in R$ sao cho $\mathfrak{p} = (0:r)$, điều này kéo theo $r \in (0:f) \subseteq (0:\mathfrak{m}^n)$. Vậy $\mathfrak{m}^n \subseteq (0:r) = \mathfrak{p} \subseteq \mathfrak{m}$, lấy căn các vế ta được $\mathfrak{p} = \mathfrak{m}$ (mâu thuẫn).
 
 </div>
@@ -69,7 +69,8 @@ $$
 
 </div>
 
-<div class="env env-proof" markdown="1">
+<details class="env env-proof" markdown="1">
+<summary>Chứng minh <span class="proof-hint">(bấm để mở)</span></summary>
 
 Đặt $J = \bigcap_{n \geq 0} I^n$. Áp dụng Bổ đề Artin–Rees, tồn tại số nguyên dương $k$ sao cho với mọi $n \geq k$ thì
 
@@ -79,7 +80,7 @@ $$
 
 Áp dụng Bổ đề Nakayama ta được $J = 0$.
 
-</div>
+</details>
 
 <div class="env env-definition" markdown="1">
 
@@ -101,7 +102,8 @@ Cho $(R,\mathfrak{m})$ là vành Noether địa phương và $f$ là phần tử
 
 </div>
 
-<div class="env env-proof" markdown="1">
+<details class="env env-proof" markdown="1">
+<summary>Chứng minh <span class="proof-hint">(bấm để mở)</span></summary>
 
 Vì $f$ là phần tử lọc chính quy nên $f \notin \mathfrak{p}$ với mọi $\mathfrak{p} \in \operatorname{Ass} R \setminus \{\mathfrak{m}\}$. Với mỗi $\mathfrak{m} \neq \mathfrak{p} \in \operatorname{Ass} R$, theo Định lý giao Krull, ta có
 
@@ -111,7 +113,7 @@ $$
 
 Điều này kéo theo tồn tại $n_\mathfrak{p}$ sao cho $f+\epsilon \notin \mathfrak{p}$ với mọi $\epsilon \in \mathfrak{m}^{n_\mathfrak{p}}$ (nếu trái lại, với mỗi $n$, tồn tại $\epsilon_n \in \mathfrak{m}^n$ sao cho $f+\epsilon_n \in \mathfrak{p}$, hay $f = (f+\epsilon_n) - \epsilon_n \in \mathfrak{p} + \mathfrak{m}^{n}$, do đó $f \in \bigcap_{n \geq 0}(\mathfrak{p} + \mathfrak{m}^n) = \mathfrak{p}$, mâu thuẫn). Cuối cùng, đặt $N = \max\{n_\mathfrak{p} \mid \mathfrak{p} \in \operatorname{Ass} R \setminus \{\mathfrak{m}\}\}$ ta có điều cần chứng minh.
 
-</div>
+</details>
 
 <div class="env env-lemma" markdown="1">
 
@@ -129,7 +131,8 @@ $$
 
 </div>
 
-<div class="env env-proof" markdown="1">
+<details class="env env-proof" markdown="1">
+<summary>Chứng minh <span class="proof-hint">(bấm để mở)</span></summary>
 
 Nhắc lại rằng với $J$ là ideal của $R$, vành phân bậc liên kết được xác định bởi
 
@@ -187,7 +190,7 @@ $$
 
 Bổ đề được chứng minh.
 
-</div>
+</details>
 
 <div class="env env-theorem" markdown="1">
 
@@ -199,7 +202,8 @@ $$
 
 </div>
 
-<div class="env env-proof" markdown="1">
+<details class="env env-proof" markdown="1">
+<summary>Chứng minh <span class="proof-hint">(bấm để mở)</span></summary>
 
 Với định nghĩa $N$, rõ ràng $(f)+J = (f+\epsilon)+J$ với mọi $\epsilon \in \mathfrak{m}^N$ và $f \cdot \epsilon = 0$. Đặt $I = (f)+J$, với mỗi $n \geq 1$, ta có
 
@@ -267,7 +271,7 @@ $$
 
 Vậy $\ell\left(\dfrac{R}{(f,J^n)}\right) = \ell\left(\dfrac{J^n:f}{J^n}\right) \leq \ell\left(\dfrac{J^n:(f+\epsilon)}{J^n}\right) = \ell\left(\dfrac{R}{(f+\epsilon,J^n)}\right)$ với mọi $n \geq k$ và $\epsilon \in \mathfrak{m}^N$, tức ta có điều cần chứng minh.
 
-</div>
+</details>
 
 <div class="env env-corollary" markdown="1">
 
