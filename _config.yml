@@ -45,3 +45,9 @@ exclude:
   - Gemfile.lock
   - vendor
   - node_modules
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+  toc_levels: 2..3
