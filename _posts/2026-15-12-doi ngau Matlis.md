@@ -188,3 +188,35 @@ $$\mathcal{F}=\{D~\text{module con của}~P\mid D\cap N=0\}$$
 theo bổ đề Zorn, tồn tại phần tử cực đại $D\in\mathcal{F}$. Vì $D\cap N=0$ nên ta có phép nhúng $N\hookrightarrow P/D$, ta chứng minh $P/D$ là một mở rộng cốt yếu của $N$. Thật vậy, giả sử $\overline{W}=W/D$ là module con khác $0$ của $P/D$, khi đó $D\subsetneq W$, hay $W\cap N\neq 0$, điều này kéo theo tồn tại $0\neq x\in W\cap N$ và $x\notin D$, hay $\overline{x}=x+D\neq0$ và $\overline{x}\in \overline{W}\cap N/D$. Lại từ $N$ không có mở rộng cốt yêu thật sự, ta được $N=P/D$, điều này kéo theo $P=D\oplus N$. Đặt $\gamma:P\to N$ là phép chiếu, ta được $\beta\circ\beta$ là mở rộng của $f$.
 
 </details>
+
+<div class="env env-definition" markdown="1">
+
+Cho $R$ là một vành vành $M$ là một $R-$module. Một module nội xạ $E$ thỏa mãn $M\subseteq E$ là mở rộng cốt yếu được gọi là *bao nội xạ* của $M$. Bao nội xạ được ký hiệu $E(M)$ hoặc $E_R(M)$.
+
+</div>
+
+Mệnh đề sau cho ta nguồn gốc tên gọi bao nội xạ của module.
+
+<div class="env env-proposition" markdown="1">
+
+Cho $R$ là vành và $M$ là một $R-$module.
+
+1. $M$ luôn có bao nội xạ. Hơn nữa, nếu $M\subseteq I$ và $I$ là module nội xạ, khi đó mở rộng cốt yếu tối đại của $M$ trong $I$ là bao nội xạ của $M$.
+2. Gọi $E$ là bao nội xạ của $M$ và $I$ là $R-$module nội xạ, $f:M\to I$ là đơn cấu. Khi đó tồn tại đơn cấu $g:E\to I$ sao cho biểu đồ
+
+$$\begin{tikzcd}
+	&M\arrow{r}\arrow{d}[swap]{f}&E\ar{dl}{g}\\
+	&I&
+\end{tikzcd}$$
+
+giao hoán, trong đó $M\to E$ là phép nhúng chính tắc.
+3. Nếu $E$ và $E'$ là các bao nội xạ của $M$, tồn tại đẳng cấu $\varphi:E\to E'$ sao cho biểu đồ
+
+$$\begin{tikzcd}
+	& M \arrow{dl} \arrow{dr} & \\
+	E\arrow{rr}{\varphi} &   & E'
+\end{tikzcd}$$
+
+giao hoán, trong đó $M\to E,M\to E'$ là phép nhúng chính tắc.
+
+</div>
