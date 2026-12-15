@@ -37,10 +37,10 @@ Cho $(R,\mathfrak{m})$ là vành Noether địa phương, phần tử $f \in R$ 
 
 1. Từ Định lý tránh nguyên tố, ta có thể chọn một dãy lọc chính quy có độ dài bất kỳ.
 2. Phần tử $f$ là phần tử lọc chính quy trên $(R,\mathfrak{m})$ tương đương với $\operatorname{Supp}(0:_R f) \subseteq \{\mathfrak{m}\}$. Thật vậy, giả sử chiều thuận đúng nhưng tồn tại $\mathfrak{p} \in \operatorname{Supp}(0:f)$ với $\mathfrak{p} \neq \mathfrak{m}$.
-  - Nếu $\mathfrak{p} \in \operatorname{MinSupp}(0:f)$, vì $\operatorname{MinSupp}(0:f) \subseteq \operatorname{Ass}_R(0:f) \subseteq \operatorname{Ass} R$ và $\mathfrak{p} \neq \mathfrak{m}$ nên $f \notin \mathfrak{p}$, do đó $(0:f)_{\mathfrak{p}} = 0$ (mâu thuẫn).
-  - Nếu $\mathfrak{p} \notin \operatorname{MinSupp}(0:f)$, tồn tại $\mathfrak{q} \in \operatorname{MinSupp}(0:f)$ sao cho $\mathfrak{q} \subsetneq \mathfrak{p}$. Khi đó $\mathfrak{q} \in \operatorname{Ass} R \setminus \{\mathfrak{m}\}$ nên $f \notin \mathfrak{q}$, kéo theo $(0:f)_{\mathfrak{q}} = 0$, hay $\mathfrak{q} \notin \operatorname{Supp}(0:f)$ (mâu thuẫn).
+ - Nếu $\mathfrak{p} \in \operatorname{MinSupp}(0:f)$, vì $\operatorname{MinSupp}(0:f) \subseteq \operatorname{Ass}_R(0:f) \subseteq \operatorname{Ass} R$ và $\mathfrak{p} \neq \mathfrak{m}$ nên $f \notin \mathfrak{p}$, do đó $(0:f)_{\mathfrak{p}} = 0$ (mâu thuẫn).
+- Nếu $\mathfrak{p} \notin \operatorname{MinSupp}(0:f)$, tồn tại $\mathfrak{q} \in \operatorname{MinSupp}(0:f)$ sao cho $\mathfrak{q} \subsetneq \mathfrak{p}$. Khi đó $\mathfrak{q} \in \operatorname{Ass} R \setminus \{\mathfrak{m}\}$ nên $f \notin \mathfrak{q}$, kéo theo $(0:f)_{\mathfrak{q}} = 0$, hay $\mathfrak{q} \notin \operatorname{Supp}(0:f)$ (mâu thuẫn).
 
-   Ngược lại, giả sử $\operatorname{Supp}(0:f) \subseteq \{\mathfrak{m}\}$ nhưng $f$ không là phần tử lọc chính quy, tức tồn tại $\mathfrak{p} \in \operatorname{Ass} R \setminus \{\mathfrak{m}\}$ sao cho $f \in \mathfrak{p}$. Vì $\mathfrak{p} \in \operatorname{Ass} R$ nên tồn tại $r \in R$ sao cho $\mathfrak{p} = (0:r)$. Từ $f \in \mathfrak{p}$ ta được $rf = 0$, hay $r \in (0:f)$. Địa phương hóa $(0:f)$ tại $\mathfrak{p}$, ta có $r/1 \neq 0$ trong $(0:f)_{\mathfrak{p}}$ (vì nếu $r/1 = 0$, tồn tại $s \notin \mathfrak{p}$ sao cho $rs = 0$, tức $s \in (0:r) = \mathfrak{p}$, mâu thuẫn). Do đó $(0:f)_{\mathfrak{p}} \neq 0$, suy ra $\mathfrak{p} \in \operatorname{Supp}(0:f) \subseteq \{\mathfrak{m}\}$, mâu thuẫn với $\mathfrak{p} \neq \mathfrak{m}$.
+Ngược lại, giả sử $\operatorname{Supp}(0:f) \subseteq \{\mathfrak{m}\}$ nhưng $f$ không là phần tử lọc chính quy, tức tồn tại $\mathfrak{p} \in \operatorname{Ass} R \setminus \{\mathfrak{m}\}$ sao cho $f \in \mathfrak{p}$. Vì $\mathfrak{p} \in \operatorname{Ass} R$ nên tồn tại $r \in R$ sao cho $\mathfrak{p} = (0:r)$. Từ $f \in \mathfrak{p}$ ta được $rf = 0$, hay $r \in (0:f)$. Địa phương hóa $(0:f)$ tại $\mathfrak{p}$, ta có $r/1 \neq 0$ trong $(0:f)_{\mathfrak{p}}$ (vì nếu $r/1 = 0$, tồn tại $s \notin \mathfrak{p}$ sao cho $rs = 0$, tức $s \in (0:r) = \mathfrak{p}$, mâu thuẫn). Do đó $(0:f)_{\mathfrak{p}} \neq 0$, suy ra $\mathfrak{p} \in \operatorname{Supp}(0:f) \subseteq \{\mathfrak{m}\}$, mâu thuẫn với $\mathfrak{p} \neq \mathfrak{m}$.
 3. Phần tử $f$ là phần tử lọc chính quy trên $(R,\mathfrak{m})$ tương đương với tồn tại $n \gg 0$ sao cho $(0:f) \subseteq (0:\mathfrak{m}^n)$. Thật vậy, vì $f$ là phần tử lọc chính quy nên $\operatorname{Supp}(0:f) \subseteq \{\mathfrak{m}\}$, hay $\dim(0:f) = 0$ và $\ell(0:f) < \infty$. Điều này kéo theo tồn tại $n \gg 0$ sao cho $\mathfrak{m}^n(0:f) = 0$, tức $(0:f) \subseteq (0:\mathfrak{m}^n)$. Ngược lại, giả sử $f$ không là phần tử lọc chính quy, tức tồn tại $\mathfrak{p} \in \operatorname{Ass} R \setminus \{\mathfrak{m}\}$ sao cho $f \in \mathfrak{p}$. Vì $\mathfrak{p} \in \operatorname{Ass} R$ nên tồn tại $0 \neq r \in R$ sao cho $\mathfrak{p} = (0:r)$, điều này kéo theo $r \in (0:f) \subseteq (0:\mathfrak{m}^n)$. Vậy $\mathfrak{m}^n \subseteq (0:r) = \mathfrak{p} \subseteq \mathfrak{m}$, lấy căn các vế ta được $\mathfrak{p} = \mathfrak{m}$ (mâu thuẫn).
 
 </div>
@@ -70,7 +70,7 @@ $$
 </div>
 
 <details class="env env-proof" data-collapsible-proof markdown="1">
-<summary>Chứng minh <span class="proof-hint">(bấm để mở)</span></summary>
+<summary>Chứng minh <span class="proof-hint"></span></summary>
 
 Đặt $J = \bigcap_{n \geq 0} I^n$. Áp dụng Bổ đề Artin–Rees, tồn tại số nguyên dương $k$ sao cho với mọi $n \geq k$ thì
 
@@ -103,7 +103,7 @@ Cho $(R,\mathfrak{m})$ là vành Noether địa phương và $f$ là phần tử
 </div>
 
 <details class="env env-proof" data-collapsible-proof markdown="1">
-<summary>Chứng minh <span class="proof-hint">(bấm để mở)</span></summary>
+<summary>Chứng minh <span class="proof-hint"></span></summary>
 
 Vì $f$ là phần tử lọc chính quy nên $f \notin \mathfrak{p}$ với mọi $\mathfrak{p} \in \operatorname{Ass} R \setminus \{\mathfrak{m}\}$. Với mỗi $\mathfrak{m} \neq \mathfrak{p} \in \operatorname{Ass} R$, theo Định lý giao Krull, ta có
 
@@ -132,7 +132,7 @@ $$
 </div>
 
 <details class="env env-proof" data-collapsible-proof markdown="1">
-<summary>Chứng minh <span class="proof-hint">(bấm để mở)</span></summary>
+<summary>Chứng minh <span class="proof-hint"></span></summary>
 
 Nhắc lại rằng với $J$ là ideal của $R$, vành phân bậc liên kết được xác định bởi
 
@@ -203,7 +203,7 @@ $$
 </div>
 
 <details class="env env-proof" data-collapsible-proof markdown="1">
-<summary>Chứng minh <span class="proof-hint">(bấm để mở)</span></summary>
+<summary>Chứng minh <span class="proof-hint"></span></summary>
 
 Với định nghĩa $N$, rõ ràng $(f)+J = (f+\epsilon)+J$ với mọi $\epsilon \in \mathfrak{m}^N$ và $f \cdot \epsilon = 0$. Đặt $I = (f)+J$, với mỗi $n \geq 1$, ta có
 
