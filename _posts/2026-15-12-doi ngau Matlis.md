@@ -150,5 +150,6 @@ với $I^i$ là module nội xạ với mọi $i\geq0$ được gọi là một 
 
 Cho $R$-là một vành, khi đó mọi $R$-module đều nhúng được vào một $R$-module nội xạ.
 
-## Đối ngẫu Matlis
 </div>
+## Đối ngẫu Matlis
+
