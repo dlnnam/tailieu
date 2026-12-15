@@ -151,7 +151,7 @@ với $I^i$ là module nội xạ với mọi $i\geq0$ được gọi là một 
 Cho $R$-là một vành, khi đó mọi $R$-module đều nhúng được vào một $R$-module nội xạ.
 
 </div>
-## Bao nội xạ của $R-$module
+## Bao nội xạ của $R$ module
 
 <div class="env env-definition" markdown="1">
 
