@@ -172,10 +172,13 @@ Giả sử $N$ là module nội xạ và $M$ là mở rộng cốt yếu thực 
 
 Ngược lại, giả sử $N$ không có mở rộng cốt yếu thực sự. Xét $f:U\to V$ là một đơn cấu và $g:U\to N$ là một đồng cấu, ta xây dựng đồng cấu $h:V\to N$ sao cho $g=f\circ h$. Đặt $P=\dfrac{N\oplus V}{K}$ trong đó $K=\{(g(a),-f(a))\mid a\in U\}$, xét biểu đồ giao hoán
 
-$$\begin{tikzcd}
-	&U\arrow{r}{f}\arrow{d}{g}&V\arrow{d}{\beta}\\
-	&N\arrow{r}{\alpha}&P
-\end{tikzcd}$$
+$$
+\begin{CD}
+U @>f>> V\\
+@VVgV @VV\beta V\\
+N @>\alpha>> P
+\end{CD}
+$$
 
 trong đó $\alpha:N\to P,n\mapsto(n,0)+K$, $\beta:V\to P,v\mapsto(0,v)+K$. Ta có
 
@@ -204,18 +207,24 @@ Cho $R$ là vành và $M$ là một $R-$module.
 1. $M$ luôn có bao nội xạ. Hơn nữa, nếu $M\subseteq I$ và $I$ là module nội xạ, khi đó mở rộng cốt yếu tối đại của $M$ trong $I$ là bao nội xạ của $M$.
 2. Gọi $E$ là bao nội xạ của $M$ và $I$ là $R-$module nội xạ, $f:M\to I$ là đơn cấu. Khi đó tồn tại đơn cấu $g:E\to I$ sao cho biểu đồ
 
-$$\begin{tikzcd}
-	&M\arrow{r}\arrow{d}[swap]{f}&E\ar{dl}{g}\\
-	&I&
-\end{tikzcd}$$
+$$
+\begin{CD}
+M @>>> E\\
+@VVfV @VVgV\\
+I @= I
+\end{CD}
+$$
 
 giao hoán, trong đó $M\to E$ là phép nhúng chính tắc.
 3. Nếu $E$ và $E'$ là các bao nội xạ của $M$, tồn tại đẳng cấu $\varphi:E\to E'$ sao cho biểu đồ
 
-$$\begin{tikzcd}
-	& M \arrow{dl} \arrow{dr} & \\
-	E\arrow{rr}{\varphi} &   & E'
-\end{tikzcd}$$
+$$
+\begin{CD}
+M @= M\\
+@VVV @VVV\\
+E @>\varphi>> E'
+\end{CD}
+$$
 
 giao hoán, trong đó $M\to E,M\to E'$ là phép nhúng chính tắc.
 
