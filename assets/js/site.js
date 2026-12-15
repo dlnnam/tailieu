@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
       (h) => !h.closest(".references, .related")
     );
 
-    if (headings.length >= 2) {
+    if (headings.length >= 1) {
       const slugify = (str) =>
         str
           .toLowerCase()
