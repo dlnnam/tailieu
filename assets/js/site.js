@@ -12,7 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  // 1. Mục lục tự động (h2, h3) + đánh dấu mục đang đọc
   if (layout && content && toc && tocNav) {
     const headings = Array.from(content.querySelectorAll("h2, h3")).filter(
       (h) => !h.closest(".references, .related")
@@ -61,6 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
       tocNav.appendChild(ul);
       toc.hidden = false;
       layout.classList.add("has-toc");
+      typesetEl(tocNav);
 
       if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(
@@ -80,7 +80,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // 2. Chứng minh thu gọn + re-typeset công thức khi mở
   const proofs = Array.from(content ? content.querySelectorAll("details.env-proof") : []);
   const toolbar = document.querySelector("[data-proof-toolbar]");
   const toggleBtn = document.querySelector("[data-toggle-all-proofs]");
