@@ -151,5 +151,40 @@ với $I^i$ là module nội xạ với mọi $i\geq0$ được gọi là một 
 Cho $R$-là một vành, khi đó mọi $R$-module đều nhúng được vào một $R$-module nội xạ.
 
 </div>
-## Đối ngẫu Matlis
+## Bao nội xạ của $R-$module
 
+<div class="env env-definition" markdown="1">
+
+Cho $R$ là một vành và $N$ là module con của $R-$module $M$. Khi đó, $M$ được gọi là *mở rộng cốt yếu* (*essential extension*) của $N$ nếu với mọi module con khác không $U$ của $M$, khi đó $U\cap N\neq 0$. Một mở rộng cốt yếu $M$ của $N$ được gọi là *thực sự* nếu $N\neq M$.
+
+</div>
+
+<div class="env env-proposition" markdown="1">
+
+Cho $R$ là một vành, một $R-$module $N$ là nội xạ khi và chỉ khi nó không có mở rộng cốt yếu thực sự.
+
+</div>
+
+<details class="env env-proof" data-collapsible-proof markdown="1">
+<summary>Chứng minh <span class="proof-hint"></span></summary>
+
+Giả sử $N$ là module nội xạ và $M$ là mở rộng cốt yếu thực sự của $N$, điều này kéo theo $N$ là module con thực sự của $M$. Vì $N$ là module nội xạ và $N\subseteq M$, do đó $N$ là hạng tử trực tiếp của $M$, tức tồn tại $U\neq 0$ sao cho $M=U\oplus N$, điều này mâu thuẫn với tính mở rộng cốt yếu $M$ của $N$. Vậy $M=N$.
+
+Ngược lại, giả sử $N$ không có mở rộng cốt yếu thực sự. Xét $f:U\to V$ là một đơn cấu và $g:U\to N$ là một đồng cấu, ta xây dựng đồng cấu $h:V\to N$ sao cho $g=f\circ h$. Đặt $P=\dfrac{N\oplus V}{K}$ trong đó $K=\{(g(a),-f(a))\mid a\in U\}$, xét biểu đồ giao hoán
+
+$$\begin{tikzcd}
+	&U\arrow{r}{f}\arrow{d}{g}&V\arrow{d}{\beta}\\
+	&N\arrow{r}{\alpha}&P
+\end{tikzcd}$$
+
+trong đó $\alpha:N\to P,n\mapsto(n,0)+K$, $\beta:V\to P,v\mapsto(0,v)+K$. Ta có
+
+$$\text{Ker}\alpha=\{n\in N\mid (n,0)=(g(a),-f(a)),a\in U\}=\{0\}~(\text{v ì$f$ là đơn cấu}),$$
+
+điều này kéo theo $\alpha$ là đơn cấu, hay ta đồng nhất $N$ là module con của $P$. Đặt
+
+$$\mathcal{F}=\{D~\text{module con của}~P\mid D\cap N=0\}$$
+
+theo bổ đề Zorn, tồn tại phần tử cực đại $D\in\mathcal{F}$. Vì $D\cap N=0$ nên ta có phép nhúng $N\hookrightarrow P/D$, ta chứng minh $P/D$ là một mở rộng cốt yếu của $N$. Thật vậy, giả sử $\overline{W}=W/D$ là module con khác $0$ của $P/D$, khi đó $D\subsetneq W$, hay $W\cap N\neq 0$, điều này kéo theo tồn tại $0\neq x\in W\cap N$ và $x\notin D$, hay $\overline{x}=x+D\neq0$ và $\overline{x}\in \overline{W}\cap N/D$. Lại từ $N$ không có mở rộng cốt yêu thật sự, ta được $N=P/D$, điều này kéo theo $P=D\oplus N$. Đặt $\gamma:P\to N$ là phép chiếu, ta được $\beta\circ\beta$ là mở rộng của $f$.
+
+</details>
