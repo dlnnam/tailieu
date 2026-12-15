@@ -36,7 +36,7 @@ Cho $R$ là một vành và $I$ là một $R$-module. Các phát biểu sau là 
 Cho $R$ là vành Noether.
 
 1. Nếu $I$ là $R$-module nội xạ và $S$ là tập đóng nhân của $R$, khi đó $I_S$ là $R_S$-module nội xạ.
-2. Nếu $\{I_i\}_{i\in\mathfrak{I}}$ là họ các $R$-module nội xạ, khi đó tổng trực tiếp $I=\bigoplus\limits_{i\in\mathfrak{I}}I_i$ là $R$-module nội xạ.
+2. Nếu ${I_i}_{i\in\mathfrak{I}}$ là họ các $R$-module nội xạ, khi đó tổng trực tiếp $I=\bigoplus\limits_{i\in\mathfrak{I}}I_i$ là $R$-module nội xạ.
 
 </div>
 
