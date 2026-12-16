@@ -127,80 +127,51 @@
     content: "Định nghĩa " counter(thm) ".";
 }
 
+
 /* =========================================
    KIỂU CHỮ CỦA CÁC MÔI TRƯỜNG
    ========================================= */
 
-/* Mặc định: nội dung môi trường nghiêng */
-.env {
+/* Mặc định: định lý, bổ đề, mệnh đề, hệ quả chữ nghiêng */
+.env-theorem,
+.env-lemma,
+.env-proposition,
+.env-corollary {
     font-style: italic;
 }
 
-/* Các môi trường có nội dung chữ thẳng */
+/* Định nghĩa, ví dụ, nhận xét, chứng minh chữ thẳng */
 .env-definition,
-.env-remark,
-.env-example,
-.env-proof,
-.env-proposition {
-    font-style: normal;
-}
-
-/* Trong môi trường nghiêng, thẻ em và i chuyển thành chữ đứng */
-.env em,
-.env i {
-    font-style: normal;
-}
-
-/* Trong môi trường chữ thẳng, em và i hiển thị chữ nghiêng */
-.env-definition em,
-.env-definition i,
-.env-remark em,
-.env-remark i,
-.env-example em,
-.env-example i,
-.env-proof em,
-.env-proof i,
-.env-proposition em,
-.env-proposition i {
-    font-style: italic;
-}
-
-/* Tiêu đề môi trường */
-.env-example::before {
-    content: "Ví dụ.";
-    font-style: italic;
-    font-weight: 600;
-}
-
-.env-remark::before {
-    content: "Nhận xét.";
-    font-style: italic;
-    font-weight: 600;
-}
-
-.env-proof::before {
-    content: "Chứng minh.";
-    font-style: italic;
-    font-weight: 600;
-}
-
-/* Đường viền */
 .env-example,
 .env-remark,
 .env-proof {
-    border-left-color: var(--rule);
+    font-style: normal;
 }
 
-/* Ký hiệu kết thúc chứng minh */
-.env-proof > :last-child {
-    overflow: hidden;
+/* Các thẻ em, i bên trong môi trường chữ nghiêng */
+.env-theorem em,
+.env-theorem i,
+.env-lemma em,
+.env-lemma i,
+.env-proposition em,
+.env-proposition i,
+.env-corollary em,
+.env-corollary i {
+    font-style: normal;
 }
 
-.env-proof > :last-child::after {
-    content: "\220E";
-    float: right;
-    color: var(--muted);
+/* Các thẻ em, i bên trong môi trường chữ thẳng */
+.env-definition em,
+.env-definition i,
+.env-example em,
+.env-example i,
+.env-remark em,
+.env-remark i,
+.env-proof em,
+.env-proof i {
+    font-style: italic;
 }
+
 
 /* =========================================
    CHỨNG MINH THU GỌN
