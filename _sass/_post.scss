@@ -20,8 +20,8 @@
 
 /* Môi trường định lý: <div class="env env-theorem" markdown="1"> ... </div> */
 .post-content { counter-reset: thm; }
-.env { margin: 1.4rem 0; padding: 0.2rem 1rem 0.1rem; border-left: 3px solid var(--navy); }
-.env::before { display: block; margin: 0.5rem 0 0.2rem; font-weight: 700; color: var(--navy); }
+.env { margin: 1.4rem 0; padding: 0.2rem 1rem 0.1rem; border-left: 3px solid var(--navy); font-style: italic; }
+.env::before { display: block; margin: 0.5rem 0 0.2rem; font-weight: 700; font-style: normal; color: var(--navy); }
 .env-theorem, .env-lemma, .env-proposition, .env-corollary { background: var(--mark); }
 .env-theorem, .env-lemma, .env-proposition, .env-corollary, .env-definition { counter-increment: thm; }
 .env-theorem::before { content: "Định lý " counter(thm) "."; }
@@ -29,10 +29,34 @@
 .env-proposition::before { content: "Mệnh đề " counter(thm) "."; }
 .env-corollary::before { content: "Hệ quả " counter(thm) "."; }
 .env-definition::before { content: "Định nghĩa " counter(thm) "."; }
+
+/* Định nghĩa, Nhận xét, Ví dụ, Chứng minh: chữ thẳng */
+.env-definition,
+.env-remark,
+.env-example,
+.env-proof {
+    font-style: normal;
+}
+
+/* Nhấn mạnh (*...*) trong môi trường nghiêng đứng thẳng; trong môi trường chữ thẳng nghiêng tự nhiên */
+.env em,
+.env i {
+    font-style: normal;
+}
+.env-definition em,
+.env-definition i,
+.env-remark em,
+.env-remark i,
+.env-example em,
+.env-example i,
+.env-proof em,
+.env-proof i {
+    font-style: italic;
+}
+
 .env-example::before { content: "Ví dụ."; font-style: italic; font-weight: 600; }
 .env-remark::before { content: "Nhận xét."; font-style: italic; font-weight: 600; }
 .env-proof::before { content: "Chứng minh."; font-style: italic; font-weight: 600; }
-.env-theorem > p, .env-lemma > p, .env-proposition > p { font-style: italic; }
 .env-example, .env-remark, .env-proof { border-left-color: var(--rule); }
 .env-proof > :last-child { overflow: hidden; }
 .env-proof > :last-child::after { content: "\220E"; float: right; color: var(--muted); }
@@ -41,6 +65,7 @@
 details.env-proof {
     padding-top: 0.35rem;
     padding-bottom: 0.45rem;
+    font-style: normal;
 }
 details.env-proof > summary .proof-hint {
   display: none !important;
