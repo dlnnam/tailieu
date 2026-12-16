@@ -165,7 +165,23 @@
     font-style: italic !important;
 }
 
-/* Chữ thẳng: định nghĩa, ví dụ, nhận xét, chứng minh */
+/* Các phần tử nội dung bên trong cũng nghiêng */
+.post-content .env-theorem p,
+.post-content .env-theorem li,
+.post-content .env-theorem blockquote,
+.post-content .env-lemma p,
+.post-content .env-lemma li,
+.post-content .env-lemma blockquote,
+.post-content .env-proposition p,
+.post-content .env-proposition li,
+.post-content .env-proposition blockquote,
+.post-content .env-corollary p,
+.post-content .env-corollary li,
+.post-content .env-corollary blockquote {
+    font-style: italic !important;
+}
+
+/* Chữ đứng: định nghĩa, ví dụ, nhận xét, chứng minh */
 .post-content .env-definition,
 .post-content .env-example,
 .post-content .env-remark,
@@ -173,35 +189,58 @@
     font-style: normal !important;
 }
 
-/* Các phần tử con trực tiếp kế thừa kiểu chữ của môi trường */
-.post-content .env-theorem > *,
-.post-content .env-lemma > *,
-.post-content .env-proposition > *,
-.post-content .env-corollary > * {
-    font-style: inherit;
-}
-
-.post-content .env-definition > *,
-.post-content .env-example > *,
-.post-content .env-remark > *,
-.post-content .env-proof > * {
-    font-style: inherit;
-}
-
-/* Tiêu đề luôn chữ đứng */
-.post-content .env::before {
+/* Nội dung các môi trường chữ đứng */
+.post-content .env-definition p,
+.post-content .env-definition li,
+.post-content .env-example p,
+.post-content .env-example li,
+.post-content .env-remark p,
+.post-content .env-remark li,
+.post-content .env-proof p,
+.post-content .env-proof li {
     font-style: normal !important;
 }
 
+/* Tiêu đề tất cả môi trường luôn chữ đứng */
+.post-content .env::before {
+    font-style: normal !important;
+    font-weight: 700;
+}
 
-/* =========================================
-   4. ĐƯỜNG VIỀN VÍ DỤ, NHẬN XÉT, CHỨNG MINH
-   ========================================= */
-
+/* Ví dụ, nhận xét, chứng minh có đường viền nhẹ hơn */
 .env-example,
 .env-remark,
 .env-proof {
     border-left-color: var(--rule);
+}
+
+
+/* =========================================
+   4. ĐỊNH DẠNG CHỮ NHẤN MẠNH
+   ========================================= */
+
+/* Trong môi trường chữ đứng, em và i vẫn được phép nghiêng */
+.env-definition em,
+.env-definition i,
+.env-example em,
+.env-example i,
+.env-remark em,
+.env-remark i,
+.env-proof em,
+.env-proof i {
+    font-style: italic !important;
+}
+
+/* Trong môi trường chữ nghiêng, duy trì kiểu chữ nghiêng */
+.env-theorem em,
+.env-theorem i,
+.env-lemma em,
+.env-lemma i,
+.env-proposition em,
+.env-proposition i,
+.env-corollary em,
+.env-corollary i {
+    font-style: italic !important;
 }
 
 
