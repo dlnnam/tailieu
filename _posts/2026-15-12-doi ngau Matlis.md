@@ -229,3 +229,80 @@ $$
 giao hoán, trong đó $M\to E,M\to E'$ là phép nhúng chính tắc.
 
 </div>
+<details class="env env-proof" data-collapsible-proof markdown="1">
+<summary>Chứng minh <span class="proof-hint"></span></summary>
+
+1. Gọi $I$ là module nội xạ sao cho $M$ nhúng được vào $I$. Đặt $\Gamma$ là tập các mở rộng cốt yếu của $M$ trong $I$, rõ ràng $M\subseteq\Gamma$, áp dụng bổ đề Zorn, tồn tại phần tử tối đại của $\Gamma$, ký hiệu là $E$, tức $E$ là mở rộng cốt yếu của $M$ và $E\subseteq I$. Ta chứng minh $E$ là bao nội xạ của $M$, tức chứng minh $E$ không có mở rộng cốt yếu thực sự. Giả sử $E'\supseteq E$ là một mở rộng cốt yếu của $E$, vì $I$ là module nội xạ và các đồng cấu nhúng $i:E\hookrightarrow E',E\hookrightarrow I$, tồn tại đồng cấu $\psi:E'\to I$ sao cho biểu đồ
+
+$$
+\begin{CD}
+E @>i>> E'\\
+@VVV @VV\psi V\\
+I @= I
+\end{CD}
+$$
+
+giao hoán. Giả sử $\text{Ker}\psi\neq0$, vì $\psi$ là mở rộng của phép nhúng chính tắc $i:E\hookrightarrow E'$, do đó $E\cap\text{Ker}\psi=0$ (vì $\psi\mid_E=i$ và $i$ là đơn cấu). Điều này mâu thuẫn với $E'$ là mở rộng cốt yếu của $E$. Vậy $\text{Ker}\psi=0$, hay $E'$ có thể xem là module con của $I$. Ta chứng minh $E'$ là mở rộng cốt yếu của $M$. Thật vậy, giả sử ngược lại, tồn tại $L$ là module con của $E'$ sao cho $L\cap M=0$. Điều này kéo theo $E\cap L\cap M=0$, hay $(E\cap L)\cap M=0$. Lại có $E\cap L$ là module con của $E$ nên $E\cap L=0$, do đó $L=0$ (vì $E$ là một mở rộng cốt yếu của $M$). Vậy $L=0$, hay $E'$ là mở rộng cốt yếu của $M$ và nằm trong $I$. Điều này mâu thuẫn với tính tối đại của $E$. 
+
+Vậy $E$ không có mở rộng cốt yếu thực sự, hay $E$ là module nội xạ.
+
+2. Với $E$ là bao nội xạ của $M$, tức $E$ là module nội xạ và là mở rộng cốt yếu của $M$, vì $f:M\to I$ là đồng cấu và $M\hookrightarrow I$ là đơn cấu, do đó tồn tại đồng cấu $g:E\to I$ để biểu đồ 
+
+$$
+\begin{CD}
+M @>>> E\\
+@VVfV @VVgV\\
+I @= I
+\end{CD}
+$$
+
+giao hoán. Ta chứng minh $g$ là đơn cấu, tức $\text{Ker}g=0$. Ngược lại, giả sử $\text{Ker}g\neq0$, vì $g$ là mở rộng của $f$ và $M\hookrightarrow I$ là đơn cấu nên $M\cap\text{Ker}g=0$, mâu thuẫn với $E$ là mở rộng cốt yếu của $M$. Vậy $g$ là đơn cấu.
+
+3. Áp dụng $(2)$, tồn tại đơn cấu $\varphi:E\to E'$ thỏa mãn $\varphi\mid_M$ là đơn cấu nhúng $M\hookrightarrow E'$. Lại có $\text{Im}\varphi\cong E$ là module nội xạ nằm trong $E'$, do đó $\text{Im}\varphi$ là hạng tử trực tiếp của $E'$. Lại từ $E'$ là mở rộng cốt yếu của $M$ và $M\subseteq\text{Im}\varphi$ nên $\text{Im}\varphi=E'$. Vậy $\varphi$ là đẳng cấu.
+
+</details>
+
+<div class="env env-remark" markdown="1">
+
+Như vậy, mọi $R-$module luôn có bao nội xạ và bao nội xạ là module nội xạ bé nhất thỏa mãn $M\subseteq E$ là mở rộng cốt yếu. Hơn nữa, bao nội xạ của module là duy nhất theo nghĩa sai khác một đẳng cấu.
+
+</div>
+
+<div class="env env-example" markdown="1">
+
+1. Xét $\mathbb{Q}$ như $\mathbb{Z}$ module, vì $\mathbb{Z}$ là miền ideal chính và $\mathbb{Q}$ là module chia được, do đó $\mathbb{Q}$ là $\mathbb{Z}-$module nội xạ. Hơn nữa, vì $\mathbb{Q}$ chỉ có hai module con là $(0)$ và chính nó, do đó $\mathbb{Q}$ là một mở rộng cốt yếu của $\mathbb{Z}$. Vậy $E_{\mathbb{Z}}(\mathbb{Z})=\mathbb{Q}$.
+2. Với $k$ là trường bất kỳ, xét $k$ là $k-$không gian vectơ, rõ ràng $k$ luôn là $k-$module nội xạ vì $k$ là miền ideal chính và chia được. Do đó $E_k(k)=k$.
+
+</div>
+
+Từ mệnh đề trên, ta luôn xây dựng được giải nội xạ $E^\bullet$ của $M$ 
+
+$$I^\bullet:0\to E^0(M)\to E^1(M)\to E^2(M)\to\cdots$$
+
+trong đó $E^i(M)$ là các bao nội xạ, và giải nội xạ này được gọi là *giải nội xạ tối tiểu* của $M$. Thật vậy, lấy $E^0(M)=E(M)$, ký hiệu $d^{-1}:M\to E(M)$ là phép nhúng chính tắc, đặt 
+
+$$E^1(M)=E_R(\text{Coker}d^{-1}),$$
+
+và $d^0$ là hợp thành $E(M)\to\text{Coker}d^{-1}\to E^1(M)$. Tiếp tục quá trình ta được giải nội xạ mong muốn.
+
+## Đối ngẫu Matlis
+
+<div class="env env-proposition" markdown="1">
+
+Cho $(R,\mathfrak{m},k)$ là vành Noether địa phương, $E=E_R(k)$ là bao nội xạ của $k$, $N$ là $R-$module có độ dài hữu hạn. Với mỗi $R-$module $M$, ký hiệu $M'=\text{\rm Hom}_R(M,E)$. Khi đó
+
+1. Ta luôn có
+   $$\text{\rm Ext}^i_R(k,E)\cong\begin{cases}
+   k&\text{nếu}~i=0;\\0&\text{nếu}~i>0.
+   \end{cases}$$
+2. $\ell_R(N)=\ell_R(N')$.
+3. $N\cong\text{\rm Hom}_R(\text{\rm Hom}_R(N,E),E)$, hay đồng cấu chính tắc $N\to N"$ là đẳng cấu.
+4. $\mu(N)=r(N')$ và $r(N)=\mu(N')$, với $\mu(N)$ là số phần tử sinh tối tiểu của $N$ và $r(N)$ là loại của $N$.
+5. Nếu $R$ là vành Artin, khi đó $E$ là $R-$module hữu hạn trung thành và thỏa mãn
+   1. $\ell(R)=\ell(N')$;
+   2. đồng cấu chính tắc $R\to\text{\rm End}_R(E),a\mapsto\varphi_a$ xác định bởi $\varphi_a(x)=ax$ với mọi $x\in E$ là đẳng cấu;
+   3. $r(E)=1$ và $\mu(E)=r(R)$.
+
+   Ngược lại, mọi $R-$module hữu hạn trung thành loại 1 đều đẳng cấu với $E$.
+
+</div>
