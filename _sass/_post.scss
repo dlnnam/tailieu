@@ -1,4 +1,8 @@
 
+/* =========================================
+   1. BỐ CỤC BÀI VIẾT
+   ========================================= */
+
 .post, .page {
     width: 100%;
     max-width: none;
@@ -69,8 +73,9 @@
     padding-left: 1.4rem;
 }
 
+
 /* =========================================
-   MÔI TRƯỜNG ĐỊNH LÝ
+   2. MÔI TRƯỜNG TOÁN HỌC
    ========================================= */
 
 .post-content {
@@ -81,17 +86,9 @@
     margin: 1.4rem 0;
     padding: 0.2rem 1rem 0.1rem;
     border-left: 3px solid var(--navy);
-    font-style: italic;
 }
 
-.env::before {
-    display: block;
-    margin: 0.5rem 0 0.2rem;
-    font-weight: 700;
-    font-style: normal;
-    color: var(--navy);
-}
-
+/* Nền các môi trường */
 .env-theorem,
 .env-lemma,
 .env-proposition,
@@ -99,12 +96,22 @@
     background: var(--mark);
 }
 
+/* Bộ đếm */
 .env-theorem,
 .env-lemma,
 .env-proposition,
 .env-corollary,
 .env-definition {
     counter-increment: thm;
+}
+
+/* Tiêu đề chung */
+.env::before {
+    display: block;
+    margin: 0.5rem 0 0.2rem;
+    font-weight: 700;
+    font-style: normal !important;
+    color: var(--navy);
 }
 
 .env-theorem::before {
@@ -127,65 +134,100 @@
     content: "Định nghĩa " counter(thm) ".";
 }
 
+.env-example::before {
+    content: "Ví dụ.";
+    font-weight: 600;
+    font-style: normal !important;
+}
+
+.env-remark::before {
+    content: "Nhận xét.";
+    font-weight: 600;
+    font-style: normal !important;
+}
+
+.env-proof::before {
+    content: "Chứng minh.";
+    font-weight: 600;
+    font-style: normal !important;
+}
 
 
 /* =========================================
-   KIỂU CHỮ CỦA CÁC MÔI TRƯỜNG
+   3. QUY ĐỊNH KIỂU CHỮ
    ========================================= */
 
-/* Mặc định: định lý, bổ đề, mệnh đề, hệ quả chữ nghiêng */
-.env-theorem,
-.env-lemma,
-.env-proposition,
-.env-corollary {
-    font-style: italic;
+/* Chữ nghiêng: định lý, bổ đề, mệnh đề, hệ quả */
+.post-content .env-theorem,
+.post-content .env-lemma,
+.post-content .env-proposition,
+.post-content .env-corollary {
+    font-style: italic !important;
 }
 
-/* Định nghĩa, ví dụ, nhận xét, chứng minh chữ thẳng */
-.env-definition,
+/* Chữ thẳng: định nghĩa, ví dụ, nhận xét, chứng minh */
+.post-content .env-definition,
+.post-content .env-example,
+.post-content .env-remark,
+.post-content .env-proof {
+    font-style: normal !important;
+}
+
+/* Các phần tử con trực tiếp kế thừa kiểu chữ của môi trường */
+.post-content .env-theorem > *,
+.post-content .env-lemma > *,
+.post-content .env-proposition > *,
+.post-content .env-corollary > * {
+    font-style: inherit;
+}
+
+.post-content .env-definition > *,
+.post-content .env-example > *,
+.post-content .env-remark > *,
+.post-content .env-proof > * {
+    font-style: inherit;
+}
+
+/* Tiêu đề luôn chữ đứng */
+.post-content .env::before {
+    font-style: normal !important;
+}
+
+
+/* =========================================
+   4. ĐƯỜNG VIỀN VÍ DỤ, NHẬN XÉT, CHỨNG MINH
+   ========================================= */
+
 .env-example,
 .env-remark,
 .env-proof {
-    font-style: normal;
-}
-
-/* Các thẻ em, i bên trong môi trường chữ nghiêng */
-.env-theorem em,
-.env-theorem i,
-.env-lemma em,
-.env-lemma i,
-.env-proposition em,
-.env-proposition i,
-.env-corollary em,
-.env-corollary i {
-    font-style: normal;
-}
-
-/* Các thẻ em, i bên trong môi trường chữ thẳng */
-.env-definition em,
-.env-definition i,
-.env-example em,
-.env-example i,
-.env-remark em,
-.env-remark i,
-.env-proof em,
-.env-proof i {
-    font-style: italic;
+    border-left-color: var(--rule);
 }
 
 
 /* =========================================
-   CHỨNG MINH THU GỌN
+   5. KẾT THÚC CHỨNG MINH
+   ========================================= */
+
+.env-proof > :last-child {
+    overflow: hidden;
+}
+
+.env-proof > :last-child::after {
+    content: "\220E";
+    float: right;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   6. CHỨNG MINH THU GỌN
    ========================================= */
 
 details.env-proof {
     padding-top: 0.35rem;
     padding-bottom: 0.45rem;
-    font-style: normal;
-}
-
-details.env-proof > summary .proof-hint {
-    display: none !important;
+    font-style: normal !important;
 }
 
 details.env-proof::before {
@@ -222,14 +264,11 @@ details.env-proof[open] > summary::before {
 }
 
 details.env-proof > summary .proof-hint {
+    display: none !important;
     font-style: normal;
     font-weight: 400;
     font-size: 0.85rem;
     color: var(--muted);
-}
-
-details.env-proof[open] > summary .proof-hint {
-    display: none;
 }
 
 details.env-proof > :last-child {
@@ -243,8 +282,9 @@ details.env-proof > :last-child::after {
     color: var(--muted);
 }
 
+
 /* =========================================
-   NÚT MỞ / THU GỌN TOÀN BỘ CHỨNG MINH
+   7. NÚT MỞ / THU GỌN CHỨNG MINH
    ========================================= */
 
 .proof-toolbar {
@@ -267,8 +307,9 @@ details.env-proof > :last-child::after {
     border-color: var(--navy);
 }
 
+
 /* =========================================
-   BỐ CỤC BÀI VIẾT + MỤC LỤC TỰ ĐỘNG
+   8. BỐ CỤC BÀI VIẾT VÀ MỤC LỤC
    ========================================= */
 
 .post-layout {
@@ -338,8 +379,9 @@ details.env-proof > :last-child::after {
     scroll-margin-top: 2rem;
 }
 
+
 /* =========================================
-   CHIA SẺ BÀI VIẾT
+   9. CHIA SẺ BÀI VIẾT
    ========================================= */
 
 .share {
@@ -373,8 +415,9 @@ details.env-proof > :last-child::after {
     border-color: var(--navy);
 }
 
+
 /* =========================================
-   TÀI LIỆU THAM KHẢO
+   10. TÀI LIỆU THAM KHẢO
    ========================================= */
 
 .references {
@@ -387,8 +430,9 @@ details.env-proof > :last-child::after {
     font-size: 1.2rem;
 }
 
+
 /* =========================================
-   BÀI VIẾT LIÊN QUAN
+   11. BÀI VIẾT LIÊN QUAN
    ========================================= */
 
 .related {
