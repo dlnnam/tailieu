@@ -411,7 +411,5 @@ Vậy $\text{ir}_R(\mathfrak{q})=\dim\text{Soc}(R/\mathfrak{q})=2$.
 
 </div>
 
-[^1]: Với mỗi $a\in\text{Soc}(0:_{H^{d}_\mathfrak{n}(S)}x) =(0:_{0:_{H^{d}_\mathfrak{n}(S)}x}\mathfrak{n})$, khi đó $a\mathfrak{n}=0$. Lại có $a\in 0:_{H^{d}_\mathfrak{n}(S)}x$ và $x\in\mathfrak{n}$ nên $a\in H^{d}_\mathfrak{n}(S)$ và $a\mathfrak{n}=0$. Do đó $a\in\text{Soc}(H^d_\mathfrak{n}(S))$, tức $\text{Soc}(0:_{H^{d}_\mathfrak{n}(S)}x)\subseteq\text{Soc}(H^{d}_\mathfrak{n}(S))$. Ngược lại, với mỗi $a\in H^{d}_\mathfrak{n}(S)$ sao cho $a\mathfrak{n}=0$, vì $x\in\mathfrak{n}$ nên ta được $ax=0$, tức $a\in0:_{H^{d}_\mathfrak{n}(S)}x$ và $a\mathfrak{n}=0$. Vậy $\text{Soc}(H^d_\mathfrak{n}(S))\subseteq\text{Soc}(0:_{H^{d}_\mathfrak{n}(S)}x)$.
-[^2]: Trong vành Buchsbaum (luôn Cohen-Macaulay), chỉ số khả quy $\text{ir}_R(q)=\dim_k(R/\mathfrak{q})=\text{type}(R)=\dim_k\text{Ext}^d_R(R)=\dim_k\text{Soc}(H^d_\mathfrak{m}(R))=1$.
-```[cite: 1]
+
 
