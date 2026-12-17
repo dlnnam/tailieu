@@ -4,7 +4,7 @@ date: 2026-12-17
 category: "Commutative Algebra"
 tags: ["commutative algebra","Chỉ số khả quy","vành tích thớ"]
 excerpt: "Vành tích thớ, định lý chẻ ra của Socle trong vành Cohen-Macaulay suy rộng và một số áp dụng cho vành tích thớ chiều 3."
-featured: false
+featured: true
 ---
 
 ## Vành tích thớ
