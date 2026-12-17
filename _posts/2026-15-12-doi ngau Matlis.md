@@ -306,3 +306,106 @@ Cho $(R,\mathfrak{m},k)$ là vành Noether địa phương, $E=E_R(k)$ là bao n
    Ngược lại, mọi $R-$module hữu hạn trung thành loại 1 đều đẳng cấu với $E$.
 
 </div>
+<details class="env env-proof" data-collapsible-proof markdown="1">
+<summary>Chứng minh <span class="proof-hint"></span></summary>
+
+1. Với $E_R(k)$ là bao nội xạ của $k=R/\mathfrak{m}$, khi đó $E$ là module nội xạ, điều này kéo theo $\text{\rm Ext}^i_R(k,E)=0$ với mọi $i>0$. Ta có
+
+$$\text{\rm Ext}^0_R(k,E)=\text{Hom}_R(k,E)=0:_E\mathfrak{m}.$$
+
+Ta chứng minh $k=0:_E\mathfrak{m}$. Thật vậy, vì $k\subseteq E$ nên $k\subseteq0:_E\mathfrak{m}$. Ngược lại, giả sử $0:_E\mathfrak{m}\neq k$, vì $0:_E\mathfrak{m}$ là $k-$không gian vectơ và $k\neq0:_E\mathfrak{m}$, do đó tồn tại không gian con $V$ thỏa mãn $0:_E\mathfrak{m}=V\oplus k$, điều này mâu thuẫn với $E$ là bao nội xạ của $k$ (vì $V$ là $R-$module con của $E$). Vậy
+
+$$\text{\rm Ext}^i_R(k,E)\cong\begin{cases}
+	k&\text{nếu}~i=0;\\0&\text{nếu}~i>0.
+\end{cases}$$
+
+2. Ta chứng minh mệnh đề bằng quy nạp theo $\ell_R(N)$.
+
+   - Nếu $\ell_R(N)=0$, khi đó $N=0$, điều này kéo theo $N'=\text{Hom}_R(N,E)=0$. Vậy $\ell_R(N)=\ell_R(N')=0$.
+   - Nếu $\ell_R(N)=1$ thì $N\cong k$, áp dụng kết quả $(1)$ ta được
+
+   $$N'=\text{Hom}_R(N,E)\cong\text{Hom}_R(k,E)\cong k.$$
+
+   Vậy $\ell_R(N)=\ell_R(N')=1$.
+   - Giả sử $\ell_R(N)>1$ và mệnh đề đúng với $\ell_R(N)-1$. Vì $\ell_R(N)>1$ nên tồn tại module con thực sự của $N$, giả sử là $W$. Xét dãy khớp ngắn
+
+   $$0\to W\to N\to \dfrac{N}{W}=U\to0$$
+
+   với $\ell_R(N)>\ell_R(W),\ell_R(N)>\ell_R(U)$ và $\ell_R(N)=\ell_R(W)+\ell_R(U)$. Tác động hàm tử $\text{Hom}_R(-,E)$ với $E$ là module nội xạ, ta thu được dãy khớp ngắn
+
+   $$0\to\text{Hom}_R(U,E)\to\text{Hom}_R(N,E)\to \text{Hom}_R(W,E)\to0.$$
+
+   Từ tính cộng tính của dãy khớp ngắn, ta được
+
+   $$\ell_R(N')=\ell_R(U')+\ell_R(W').$$
+
+   Áp dụng giả thiết quy nạp cho $U$ và $W$ ta được điều cần chứng minh.
+
+3. Ta chứng minh bằng quy nạp theo $\ell_R(N)$.
+
+   - Với $\ell_R(N)=1$, $N\cong k$, từ $(1)$ ta được $N'=\text{Hom}_R(k,E)\cong k$, do đó
+
+   $$N"=\text{Hom}_R(\text{Hom}_R(k,E),E)\cong\text{Hom}_R(k,E)\cong k.$$
+
+   Vậy $N"\cong N$. Ta chứng minh đồng cấu chính tắc
+
+   $$\psi:k\to\text{Hom}_R(\text{Hom}_R(k,E),E),x\mapsto(f\mapsto f(x))$$
+
+   khác không. Thật vậy, với mỗi $0\neq x\in E$, chọn $f:k\to E$ thỏa mãn $f(1)=x\neq0$, điều này kéo theo $\psi(1)(f)=f(1)=x\neq0$, hay $\psi$ khác 0. Vậy $N\cong N"$.
+   - Với $\ell_R(N)>1$, giả sử mệnh đề đúng với $\ell_R(N)-1$. Vì $\ell_R(N)>1$ nên tồn tại module con thực sự của $N$, giả sử là $W$. Xét dãy khớp ngắn
+
+   $$0\to W\to N\to \dfrac{N}{W}=U\to0$$
+
+   với $\ell_R(N)>\ell_R(W),\ell_R(N)>\ell_R(U)$ và $\ell_R(N)=\ell_R(W)+\ell_R(U)$. Vì $W\cong W"$ và $U\cong U"$. Áp dụng hàm tử $\text{Hom}_R(-,E)$ vào dãy khớp, ta có biểu đồ giao hoán
+
+   $$
+   \begin{CD}
+   0 @>>> U @>>> N @>>> W @>>> 0\\
+   @. @VVV @VVV @VVV @.\\
+   0 @>>> U" @>>> N" @>>> W" @>>> 0
+   \end{CD}
+   $$
+
+   Áp dụng Bổ đề con rắn, với $\text{Ker}(U\to U")=\text{Coker}(U\to U")=\text{Ker}(W\to W")=\text{Coker}(W\to W")=0$ ta được $N\cong N"$.
+
+4. Với $A$ là module có độ dài hữu hạn, $\dim A=\text{depth}_R(A)=0$, do đó
+
+$$r(A)=\dim_k\text{Ext}^{\text{depth}(A)}_R(k,A)=\dim_k\text{Hom}_R(k,A).$$
+
+Từ $(2)$, khi đó $\ell_R(N)=\ell_R(N')<\infty$, do đó
+
+$$r(N')=\dim_k\text{Hom}_R(k,\text{Hom}_R(N,E))\cong\dim_k\text{Hom}_R(k\otimes N,E)=\dim_k\text{Hom}_R(N/\mathfrak{m}N,E)=\dim_k(N/\mathfrak{m}N)'.$$
+
+Rõ ràng $\ell_R(N/\mathfrak{m}N)'=\ell_R(N/\mathfrak{m}N)<\infty$ và $N/\mathfrak{m}N$ là $k-$không gian vectơ, do đó
+
+$$r(N')=\dim_k(N/\mathfrak{m}N)'=\dim_k(N/\mathfrak{m}N)=\mu(N).$$
+
+Vì $N\cong N"$, áp dụng đẳng thức trên cho $N'$ ta được
+
+$$\mu(N')=r((N')')=r(N")=r(N).$$
+
+5. Vì $R$ vừa Noether, vừa Artin nên $\ell_R(R)<\infty$, lại từ $\text{Hom}_R(R,E)\cong E$, áp dụng $(2)$ ta được
+
+$$\ell_R(R)=\ell_R(R')=\ell_R(\text{Hom}_R(R,E))=\ell_R(E).$$
+
+Vậy $E$ là module hữu hạn sinh.
+
+Áp dụng $(3)$ ta được
+
+$$R"=\text{Hom}_R(\text{Hom}_R(R,E),E)=\text{Hom}_R(E,E)=\text{End}_R(E)\cong R$$
+
+Ta chứng minh ánh xạ $\varphi:R\to\text{End}_R(E),a\mapsto\varphi_a(x)=ax$ là đẳng cấu. Theo $(3)$, vì đồng cấu chính tắc $\Phi:R\to \text{Hom}_R(\text{Hom}_R(R,E),E),r\mapsto\Phi(r)$ là đẳng cấu và đồng cấu $\gamma:\text{Hom}_R(R,E)\to E,\gamma(f)=f(1)$ là đẳng cấu, ta được $\varphi=\Phi\circ\gamma^{-1}$ là đẳng cấu, xác định
+
+$$\varphi(a)(x)=(\Phi\circ\gamma^{-1}(a))(x)=(\Phi(a))\gamma^{-1}(x)=\Phi(a)(f_x)=f_x(a)=ax.$$
+
+Vậy $\varphi:R\to\text{End}_R(E)$ là đẳng cấu.
+
+Ta có
+
+$$r(E)=\dim_k(\text{Hom}_R(k,E))=\dim_r(0:_E\mathfrak{k})=\dim_k(k)=1$$
+
+Từ $(4)$,
+
+$$r(R)=\mu(R')=\mu(\text{Hom}_R(R,E))=\mu(E).$$
+
+</details>
