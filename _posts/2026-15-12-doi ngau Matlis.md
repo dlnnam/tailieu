@@ -409,3 +409,17 @@ Từ $(4)$,
 $$r(R)=\mu(R')=\mu(\text{Hom}_R(R,E))=\mu(E).$$
 
 </details>
+
+Mệnh đề trên được xem là định lý Đối ngẫu Matlis cho module Artinian hữu hạn sinh. Định lý sau cho ta trường hợp tổng quát.
+
+Cho $(R,\mathfrak{m},k)$ là vành địa phương đầy đủ, ký hiệu $\mathcal{R}$ là phạm trù các $R-$module, $\mathcal{A}(R)$ là phạp trù các $R-$module Artin và $\mathcal{F}(R)$ là phạm trù các $R-$module hữu hạn sinh. Ký hiệu $D(-)=\text{Hom}_R(-,E)$. Ta kết thúc bởi Định lý sau đây.
+
+<div class="env env-theorem" markdown="1">
+
+Cho $(R,\mathfrak{m},k)$ là vành Noether địa phương đầy đủ, $N\in\mathcal{A}(R)$ và $M\in\mathcal{F}(R)$. Khi đó, hàm tử $D(-)$ là hàm tử phản tương đương giữa hai phạm trù $\mathcal{A}(R)$ và $\mathcal{F}(R)$, tức
+
+1. $D(R)\cong E$ và $T(E)\cong R$.
+2. $D(M)\in\mathcal{A}(R)$ và $D(N)\in\mathcal{F}(R)$.
+3. $D(D(N))\cong N$ và $D(D(M))\cong M$.
+
+</div>
