@@ -7,79 +7,9 @@ excerpt: "Vành tích thớ, định lý chẻ ra của Socle trong vành Cohen-
 featured: true
 ---
 
-## Vành tích thớ
+## Định lý chẻ ra của Socle trong vành Cohen-Macaulay suy rộng
 
-Cho $k$ là một trường, ký hiệu
-
-$$A=k[[z,w,t]],\enspace B=k[[x,y,t]],\enspace D=k[[t]]$$
-
-lần lượt là các vành chuỗi lũy thừa hình thức có chiều $3$, $3$ và $1$ (đều là vành chính quy và $D$ là vành định giá).
-Ta xác định các đồng cấu $k-$đại số
-
-$$\begin{aligned}
-	&\pi _ A:A\to D,z\to0,w\to0,t\to t,\cr
-	&\pi _ B:B\to D,x\to0,y\to0,t\to t.
-\end{aligned}$$
-
-Hạt nhân của các đồng cấu này lần lượt là $\text{ker}\pi _ A=(z,w)A$ và $\text{ker}\pi _ B=(x,y)B$.
-
-<div class="env env-definition" markdown="1">
-
-*Vành tích thớ* $R=A\times _ DB$ là vành con của vành $A\times B$ và được xác định bởi
-
-$$R=\left\lbrace (a,b)\in A\times B\mid \pi _ A(a)=\pi _ B(b)\right\rbrace .$$
-
-</div>
-
-<div class="env env-remark" markdown="1">
-
-1. Xét đồng cấu vành $\varphi:k[[x,y,z,w,t]]\to A\times _ DB$ xác định bởi
-
-   $$\varphi(f(x,y,z,w,t))=(f(0,0,z,w,t),f(x,y,0,0,t)).$$
-
-   Với mỗi $(a,b)\in R$, khi đó $\pi _ A(a)=a(0,0,t)=b(0,0,t)=\pi _ B(b)$. Đặt $f(x,y,z,w,t)=a+b-a(0,0,t)$, dễ dàng kiểm tra được
-
-   $$\varphi(f(x,y,z,w,t))=(a,b).$$
-
-   Mặt khác $\text{ker}\varphi=(xz,xw,yz,yw)=(x,y)\cap(z,w),$ điều này kéo theo
-
-   $$R\cong \dfrac{k[[x,y,z,w,t]]}{(xz,xw,yz,yw)}$$
-
-   là vành Nother địa phương, có chiều 3, ideal tối đại $\mathfrak{m}=(x,y,z,w,t)R$.
-2. Tập ideal nguyên tố liên kết của $R$ là $\text{Ass}R=\lbrace (x,y)R,(z,w)R\rbrace $ và
-
-   $$\begin{aligned}
-   	&\dfrac{R}{(x,y)R}\cong\dfrac{k[[x,y,z,w,t]]}{(x,y)}\cong k[[z,w,t]]=A,\cr
-   	&\dfrac{R}{(z,w)R}\cong\dfrac{k[[x,y,z,w,t]]}{(z,w)}\cong k[[x,y,t]]=B.
-   \end{aligned}$$
-
-3. Xét dãy khớp ngắn
-
-   $$0\to R\xrightarrow{\Phi} A\oplus B\xrightarrow{\Psi}D\to0$$
-
-   trong đó $\Phi:R\to A\oplus B,(a,b)\mapsto(a,b)$ và $\Psi:A\oplus B\to D,(a,b)\mapsto\pi _ A(a)-\pi _ B(b)$. Áp dụng hàm tử $H^i _ \mathfrak{m}(-)$ vào dãy khớp ngắn ta thu được dãy khớp dài
-
-   $$\begin{aligned}
-   	0\to H^0 _ \mathfrak{m}(R)\to H^0 _ \mathfrak{m}(A\oplus B)\to H^0 _ \mathfrak{m}(D)\to H^1 _ \mathfrak{m}(R)&\to H^1 _ \mathfrak{m}(A\oplus B)\cr&\to H^1 _ \mathfrak{m}(D) \to H^2 _ \mathfrak{m}(R)\to H^2 _ \mathfrak{m}(A\oplus B)\to\cdots
-   \end{aligned}$$
-
-   Vì $A,B$ là các vành chính quy chiều $3$, $D$ là vành chính quy chiều $1$, do đó
-
-   $$H^0 _ \mathfrak{m}(A\oplus B)=H^1 _ \mathfrak{m}(A\oplus B)=H^2 _ \mathfrak{m}(A\oplus B)=0,\enspace H^0 _ \mathfrak{m}(D)=0.$$
-
-   Điều này kéo theo $H^0 _ \mathfrak{m}(R)=H^1 _ \mathfrak{m}(R)=0,$ $H^2 _ \mathfrak{m}(R)\cong H^1 _ \mathfrak{m}(D)$. Lại có $\mathfrak{m}D=(t)$, từ phức Cech
-
-   $$0\to k[[t]]\to k[[t]] _ t\to0$$
-
-   ta được
-
-   $$H^2 _ \mathfrak{m}(R)\cong H^1 _ \mathfrak{m}(D)=\dfrac{k[[t]] _ t}{k[[t]]}\cong t^{-1}k[t^{-1}].$$
-
-4. Với mỗi $f\in(x,y,z,w)R$ thì $\overline{f}=0$ trong $D$, tức $(x,y,z,w)R\subseteq\text{Ann}(H^2 _ \mathfrak{m}(R))$. Ngược lại, với mỗi $f\notin(x,y,z,w)R$, khi đó $\overline{f}\neq0$ trong $D$, hay $\overline{f}=at^e$ với $e\geq0$, $a$ khả nghịch trong $k[[t]]$, và $\overline{f}.\overline{\dfrac{1}{t^{e+1}}}\neq0$, do đó $(x,y,z,w)R\supseteq\text{Ann}(H^2 _ \mathfrak{m}(R))$. Vậy
-
-   $$\text{Ann}(H^2 _ \mathfrak{m}(R))=(x,y,z,w)R.$$
-
-</div>
+Trong mục này, ta luôn xét $(S,\mathfrak{n},k)$ là vành Cohen-Macaulay suy rộng chiều $d$, ký hiệu $\mathfrak{a}=\prod\limits _ {i=0}^{d-1}\text{Ann} _ S(H^i _ \mathfrak{n}(S))$ là ideal xác định quỹ tích không Cohen-Macaulay.
 
 Cho $S$ là vành Noether địa phương chiều $d$ với ideal cực đại $\mathfrak{n}$, *quỹ tích không Cohen-Macaulay* của $S$ là tập
 
@@ -95,14 +25,6 @@ $$\text{nCM}(S)=\left\lbrace \mathfrak{p}\in\text{Spec}S\mid S _ \mathfrak{p}\en
   $$\mathfrak{a}(S)\subseteq\mathfrak{b}(S)\subseteq\bigcap\limits _ {i=0}^{d-1}\text{Ann} _ S(H^i _ \mathfrak{n}(S)),$$
 
   do đó $\sqrt{\mathfrak{a}(S)}=\sqrt{\mathfrak{b}(S)}$.
-
-Áp dụng với vành tích thớ $A\times _ DB$ chiều $3$, khi đó
-
-$$\mathfrak{a}(R)=\mathfrak{b}(R)=\text{Ann} _ R(H^0 _ \mathfrak{m}(R)).\text{Ann} _ R(H^1 _ \mathfrak{m}(R)).\text{Ann} _ R(H^2 _ \mathfrak{m}(R))=(x,y,z,w)R.$$
-
-## Định lý chẻ ra của Socle trong vành Cohen-Macaulay suy rộng
-
-Trong mục này, ta luôn xét $(S,\mathfrak{n},k)$ là vành Cohen-Macaulay suy rộng chiều $d$, ký hiệu $\mathfrak{a}=\prod\limits _ {i=0}^{d-1}\text{Ann} _ S(H^i _ \mathfrak{n}(S))$ là ideal xác định quỹ tích không Cohen-Macaulay.
 
 <div class="env env-lemma" markdown="1">
 
@@ -322,6 +244,84 @@ Tổng quát, công thức trên hoàn toàn đúng với $d\geq1$ và $q _ i\in
   Xét $\mathfrak{q}=(q _ 1,...,q _ d)\subseteq\mathfrak{a}\mathfrak{n}$ là hệ tham số của $S$, từ giả thiết, khi đó $\overline{\mathfrak{q}}=(\overline{q _ 2},...,\overline{q _ d})\subseteq\mathfrak{a}(S _ 1)\mathfrak{n} _ {S _ 1}$ là hệ tham số của $S _ 1=S/q _ 1S$, áp dụng giả thiết quy nạp và [Định lý](#maintheorem) ta có điều cần chứng minh.
 
 </details>
+
+## Vành tích thớ
+
+Cho $k$ là một trường, ký hiệu
+
+$$A=k[[z,w,t]],\enspace B=k[[x,y,t]],\enspace D=k[[t]]$$
+
+lần lượt là các vành chuỗi lũy thừa hình thức có chiều $3$, $3$ và $1$ (đều là vành chính quy và $D$ là vành định giá).
+Ta xác định các đồng cấu $k-$đại số
+
+$$\begin{aligned}
+	&\pi _ A:A\to D,z\to0,w\to0,t\to t,\cr
+	&\pi _ B:B\to D,x\to0,y\to0,t\to t.
+\end{aligned}$$
+
+Hạt nhân của các đồng cấu này lần lượt là $\text{ker}\pi _ A=(z,w)A$ và $\text{ker}\pi _ B=(x,y)B$.
+
+<div class="env env-definition" markdown="1">
+
+*Vành tích thớ* $R=A\times _ DB$ là vành con của vành $A\times B$ và được xác định bởi
+
+$$R=\left\lbrace (a,b)\in A\times B\mid \pi _ A(a)=\pi _ B(b)\right\rbrace .$$
+
+</div>
+
+<div class="env env-remark" markdown="1">
+
+1. Xét đồng cấu vành $\varphi:k[[x,y,z,w,t]]\to A\times _ DB$ xác định bởi
+
+   $$\varphi(f(x,y,z,w,t))=(f(0,0,z,w,t),f(x,y,0,0,t)).$$
+
+   Với mỗi $(a,b)\in R$, khi đó $\pi _ A(a)=a(0,0,t)=b(0,0,t)=\pi _ B(b)$. Đặt $f(x,y,z,w,t)=a+b-a(0,0,t)$, dễ dàng kiểm tra được
+
+   $$\varphi(f(x,y,z,w,t))=(a,b).$$
+
+   Mặt khác $\text{ker}\varphi=(xz,xw,yz,yw)=(x,y)\cap(z,w),$ điều này kéo theo
+
+   $$R\cong \dfrac{k[[x,y,z,w,t]]}{(xz,xw,yz,yw)}$$
+
+   là vành Nother địa phương, có chiều 3, ideal tối đại $\mathfrak{m}=(x,y,z,w,t)R$.
+2. Tập ideal nguyên tố liên kết của $R$ là $\text{Ass}R=\lbrace (x,y)R,(z,w)R\rbrace $ và
+
+   $$\begin{aligned}
+   	&\dfrac{R}{(x,y)R}\cong\dfrac{k[[x,y,z,w,t]]}{(x,y)}\cong k[[z,w,t]]=A,\cr
+   	&\dfrac{R}{(z,w)R}\cong\dfrac{k[[x,y,z,w,t]]}{(z,w)}\cong k[[x,y,t]]=B.
+   \end{aligned}$$
+
+3. Xét dãy khớp ngắn
+
+   $$0\to R\xrightarrow{\Phi} A\oplus B\xrightarrow{\Psi}D\to0$$
+
+   trong đó $\Phi:R\to A\oplus B,(a,b)\mapsto(a,b)$ và $\Psi:A\oplus B\to D,(a,b)\mapsto\pi _ A(a)-\pi _ B(b)$. Áp dụng hàm tử $H^i _ \mathfrak{m}(-)$ vào dãy khớp ngắn ta thu được dãy khớp dài
+
+   $$\begin{aligned}
+   	0\to H^0 _ \mathfrak{m}(R)\to H^0 _ \mathfrak{m}(A\oplus B)\to H^0 _ \mathfrak{m}(D)\to H^1 _ \mathfrak{m}(R)&\to H^1 _ \mathfrak{m}(A\oplus B)\cr&\to H^1 _ \mathfrak{m}(D) \to H^2 _ \mathfrak{m}(R)\to H^2 _ \mathfrak{m}(A\oplus B)\to\cdots
+   \end{aligned}$$
+
+   Vì $A,B$ là các vành chính quy chiều $3$, $D$ là vành chính quy chiều $1$, do đó
+
+   $$H^0 _ \mathfrak{m}(A\oplus B)=H^1 _ \mathfrak{m}(A\oplus B)=H^2 _ \mathfrak{m}(A\oplus B)=0,\enspace H^0 _ \mathfrak{m}(D)=0.$$
+
+   Điều này kéo theo $H^0 _ \mathfrak{m}(R)=H^1 _ \mathfrak{m}(R)=0,$ $H^2 _ \mathfrak{m}(R)\cong H^1 _ \mathfrak{m}(D)$. Lại có $\mathfrak{m}D=(t)$, từ phức Cech
+
+   $$0\to k[[t]]\to k[[t]] _ t\to0$$
+
+   ta được
+
+   $$H^2 _ \mathfrak{m}(R)\cong H^1 _ \mathfrak{m}(D)=\dfrac{k[[t]] _ t}{k[[t]]}\cong t^{-1}k[t^{-1}].$$
+
+4. Với mỗi $f\in(x,y,z,w)R$ thì $\overline{f}=0$ trong $D$, tức $(x,y,z,w)R\subseteq\text{Ann}(H^2 _ \mathfrak{m}(R))$. Ngược lại, với mỗi $f\notin(x,y,z,w)R$, khi đó $\overline{f}\neq0$ trong $D$, hay $\overline{f}=at^e$ với $e\geq0$, $a$ khả nghịch trong $k[[t]]$, và $\overline{f}.\overline{\dfrac{1}{t^{e+1}}}\neq0$, do đó $(x,y,z,w)R\supseteq\text{Ann}(H^2 _ \mathfrak{m}(R))$. Vậy
+
+   $$\text{Ann}(H^2 _ \mathfrak{m}(R))=(x,y,z,w)R.$$
+
+5. Với $R=A\times _ D B$, khi đó
+
+ $$\mathfrak{a}(R)=\mathfrak{b}(R)=\text{Ann} _ R(H^0 _ \mathfrak{m}(R)).\text{Ann} _ R(H^1 _ \mathfrak{m}(R)).\text{Ann} _ R(H^2 _ \mathfrak{m}(R))=(x,y,z,w)R.$$
+
+</div>
 
 ## Một số áp dụng cho vành tích thớ
 
