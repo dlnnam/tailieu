@@ -1,5 +1,67 @@
 document.addEventListener("DOMContentLoaded", () => {
   const layout = document.querySelector("[data-post-layout]");
+  
+  // =========================================
+  // DARK MODE - CHUYỂN ĐỔI GIAO DIỆN
+  // =========================================
+
+  const themeToggle = document.querySelector("[data-theme-toggle]");
+  const root = document.documentElement;
+
+  function updateThemeButton(theme) {
+    if (!themeToggle) return;
+
+    if (theme === "dark") {
+      // Biểu tượng mặt trời
+      themeToggle.innerHTML = `
+        <svg viewBox="0 0 24 24" width="18" height="18"
+             aria-hidden="true">
+          <circle cx="12" cy="12" r="4" fill="none"
+                  stroke="currentColor" stroke-width="2"/>
+          <path d="M12 2v2 M12 20v2 M4.93 4.93l1.42 1.42
+                   M17.65 17.65l1.42 1.42 M2 12h2 M20 12h2
+                   M4.93 19.07l1.42-1.42
+                   M17.65 6.35l1.42-1.42"
+                fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+      themeToggle.setAttribute("aria-label", "Chuyển sang giao diện sáng");
+    } else {
+      // Biểu tượng mặt trăng
+      themeToggle.innerHTML = `
+        <svg viewBox="0 0 24 24" width="18" height="18"
+             aria-hidden="true">
+          <path fill="currentColor"
+                d="M12 3a9 9 0 1 0 9 9
+                   c0-.5 0-.9-.1-1.4
+                   A5.5 5.5 0 0 1 13.4 3.1
+                   9 9 0 0 0 12 3z"/>
+        </svg>`;
+      themeToggle.setAttribute("aria-label", "Chuyển sang giao diện tối");
+    }
+  }
+
+  // Cập nhật biểu tượng theo giao diện hiện tại
+  updateThemeButton(root.getAttribute("data-theme") || "light");
+
+  // Xử lý khi nhấn nút
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const currentTheme = root.getAttribute("data-theme") || "light";
+      const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+      root.setAttribute("data-theme", newTheme);
+
+      try {
+        localStorage.setItem("theme", newTheme);
+      } catch (e) {
+        // Vẫn chuyển giao diện nếu trình duyệt chặn localStorage
+      }
+
+      updateThemeButton(newTheme);
+    });
+  }
+
   const content = document.querySelector("[data-post-content]");
   const toc = document.querySelector("[data-post-toc]");
   const tocNav = document.querySelector("[data-toc-nav]");
