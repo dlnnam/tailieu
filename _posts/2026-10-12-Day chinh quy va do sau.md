@@ -84,11 +84,11 @@ Cho $(R,\mathfrak{m},k)$ là vành Noether địa phương với ideal cực đ�
 
 Cho $R$ là một vành, $M$ là $R-$module và $\underline{x}$ là một $M-$dãy yếu. Dãy khớp các $R-$module
 
-$$N _ 2\xrightarrow{f _ 2}N _ 1\xrightarrow{f _ 1}N _ 0\xrightarrow{f _ 0}M\to 0$$
+$$0\to N\xrightarrow{f}L\xrightarrow{g}M\to 0$$
 
 cảm sinh dãy khớp 
 
-$$\dfrac{N _ 2}{\underline{x}N _ 2}\to\dfrac{N _ 1}{\underline{x}N _ 1}\to\dfrac{N _ 0}{\underline{x}N _ 0}\to\dfrac{M}{\underline{x}M}\to0.$$
+$$0\to\dfrac{N}{\underline{x}N}\to\dfrac{L}{\underline{x}L}\to\dfrac{M}{\underline{x}M}\to0.$$
 
 </div>
 
@@ -98,8 +98,13 @@ $$\dfrac{N _ 2}{\underline{x}N _ 2}\to\dfrac{N _ 1}{\underline{x}N _ 1}\to\dfrac
 Bằng quy nạp, ta chỉ cần chứng minh mệnh đề cho trường hợp 1 phần tử $x$.
 Tác động hàm tử $-\times\dfrac{R}{(x)}$, chú ý rằng với $A$ là module bất kỳ thì $A\times\dfrac{R}{x}\cong \dfrac{A}{xA}$ và hàm tử tensor khớp phải, do đó ta thu được phức
 
-$$\dfrac{N _ 2}{xN _ 2}\xrightarrow{\overline{f _ 2}}\dfrac{N _ 1}{xN _ 1}\xrightarrow{\overline{f _ 1}}\dfrac{N _ 0}{xN _ 0}\xrightarrow{\overline{f _ 0}}\dfrac{M}{xM}\to0.$$
+$$\dfrac{N}{xN}\xrightarrow{\overline{f}}\dfrac{L}{xL}\xrightarrow{\overline{g}}\dfrac{M}{xM}\to0.$$
 
-Trong đó phức khớp tại $\dfrac{N _ 0}{xN _ 0}$ và $\dfrac{M}{xM}$. Ta chứng minh dãy khớp tại $\dfrac{N _ 1}{xN _ 1}$. Giả sử $\overline{y}\in\text{Ker}\overline{f _ 1}$, tức tồn tại $y\in N _ 1$ sao cho $f _ 1(y)\in xN _ 0$, hay tồn tại $n\in N _ 0$ sao cho $f _ 1(y)=xn$. Lại có $f _ 0(xn)=xf _ 0(n)=0$, do đó $f _ 0(n)=0$, tức $n\in\text{Im}f _ 1$. Gọi $y'\in N _ 1$ sao cho $f _ 1(y')=n$. Vậy $f _ 1(y-xy')=0$, điều này kéo theo $y-xy'\in\text{Im}f _ 2$, hay $\overline{y}\in\text{Im}\overline{f _ 2}$. 
+Ta chứng minh dãy khớp tại $\dfrac{N _ 1}{xN _ 1}$, hay $\overline{f}$ là đơn cấu. Thật vậy, giả sử $\overline{n}=n+xN\in N/xN$ thỏa mãn $\overline{f}(\overline{n})=f(n)+xL=\overline{0}$, hay tồn tại $l\in L$ sao cho $f(n)=xl$. Lại có $g(xl)=xg(l)=0$ kéo theo $g(l)=0$, tức $l\in\text{Ker}g=\text{Im}f$, do đó tồn tại $n'\in N$ sao cho $f(n')=l$. Vậy
+
+$$f(n)-xl=f(n)-xf(n')=f(n-xn')=0,$$
+
+điều này kéo theo $n-xn'\in\text{Ker}f=0$, hay $\overline{n}=0$.
 
 </details>
+
