@@ -107,6 +107,7 @@ $$f(n)-xl=f(n)-xf(n')=f(n-xn')=0,$$
 điều này kéo theo $n-xn'\in\text{Ker}f=0$, hay $\overline{n}=0$.
 
 </details>
+
 <div class="env env-proposition" markdown="1">
 
 Cho $R$ là vành và
@@ -232,19 +233,21 @@ Vì $x$ là phần tử $M-$chính quy trong $\text{Ann} _ R(N)$ nên $\text{Hom
 
 $$\text{Hom}(N,M/xM)\cong\text{Ext}^1 _ R(N,M).$$
 
-Với $n>1$, giả sử bổ đề đúng với $n-1$. Đặt $M _ n=\dfrac{M}{(x _ 1,...,x _ {n-1})M}$, vì $x _ n$ là phần tử $M _ n-$chính quy, áp dụng giả thiết quy nạp cho $M _ n$, khi đó
+Với $n>1$, giả sử bổ đề đúng với $n-1$. Vì $x _ 1,...,x _ {n-1}$ là $M-$dãy có độ dài $n-1$, áp dụng giả thiết quy nạp, khi đó
 
-$$\text{Ext}^{n-1} _ R(N,M)\cong\text{Hom} _ R(N,M/(x _ 1,...,x _ {n-1})M).$$
+$$\text{Hom} _ R(N,M/(x _ 1,...,x _ {n-1})M)\cong\text{Ext}^{n-1} _ R(N,M).$$
 
-Vì $x _ n\in\text{Ann} _ R(N)$ là phần tử $M _ n$-chính quy, do đó $\text{Ext}^{n-1} _ R(N,M)=0$. Từ dãy khớp dài ta thu đực
+Vì $x _ n$ là phần tử $M/(x _ 1,...,x _ {n-1})M-$chính quy, do đó $\text{Ext}^{n-1} _ R(N,M)=0$. Từ dãy khớp dài trên, ta thu được
 
-$$0\to\text{Ext}^{n-1} _ R(N,M/x _ 1M)\to\text{Ext}^{n} _ R(N,M)\xrightarrow{x _ 1}\text{Ext}^{n} _ R(N,M)\to\cdots$$
+$$0\to\text{Ext}^{n-1} _ R(N,M/x _ 1M)\to\text{Ext}^n _ R(N,M)\xrightarrow{x _ 1}\text{Ext}^n _ R(N,M)\to\cdots$$
 
-Từ $x _ 1\in\text{Ann} _ R(N)$, đồng cấu $\text{Ext}^{n} _ R(N,M)\xrightarrow{x _ 1}\text{Ext}^{n} _ R(N,M)$ là đồng cấu không. Do đó
+Vì $x _ 1\in\text{Ann} _ R(N)$ nên $\text{Ext}^n _ R(N,M)\xrightarrow{x _ 1}\text{Ext}^n _ R(N,M)$ là đồng cấu $0$, do đó
 
-$$\text{Ext}^{n-1} _ R(N,M/x _ 1M)\cong\text{Ext}^{n} _ R(N,M).$$
+$$\text{Ext}^{n-1} _ R(N,M/x _ 1M)\cong\text{Ext}^n _ R(N,M).$$
 
-Cuối cùng áp dụng giả thiết quy nạp cho $M/x _ 1M$, $\text{Hom}(N,M/\underline{x}M)\cong\text{Ext}^{n-1} _ R(N,M/x _ 1M)$, ta có điều cần chứng minh.
+Cuối cùng, vì $x _ 1,...,x _ n$ là $M/x _ 1M-$dãy có độ dài $n-1$, áp dụng giả thiết quy nạp cho $M/x _ 1M$, ta được
+
+$$\text{Ext}^{n-1} _ R(N,M/x _ 1M)\cong\text{Hom} _ R\left(N,\dfrac{M/x _ 1M}{(x _ 2,...,x _ n)(M/x _ 1M)}\right)=\text{Hom} _ R(N,M/\underline{x}M)\cong\text{Ext}^n _ R(N,M).$$
 
 </details>
 
@@ -266,4 +269,143 @@ Cho $R$ là vành Noether, $M$ là $R-$module hữu hạn sinh và $I$ là ideal
 $$n=\min\lbrace i\mid\text{Ext}^i _ R(R/I,M)\neq0\rbrace .$$
 
 </div>
+
+Chú ý rằng điều kiện $IM\neq M$ trong định lý nhằm đảm bảo điều kiện $n\lt \infty$. Thật vậy, nếu $IM=M$, với mỗi $\mathfrak{p}\supseteq I$, ta có $I _ \mathfrak{p}M _ \mathfrak{p}=M _ \mathfrak{p}$, áp dụng Bổ đề Nakayama ta được $M _ \mathfrak{p}=0$, tức $\text{Supp}(M)\cap\text{V}(I)=\emptyset$. Với mỗi $\mathfrak{p}\in\text{Spec}(R)$, nếu $I\subseteq\mathfrak{p}$ thì $M _ \mathfrak{p}=0$, điều này kéo theo $\left(\text{Ext}^i _ R(R/I,M)\right) _ \mathfrak{p}\cong\text{Ext}^i _ {R _ \mathfrak{p}}\left((R/I) _ \mathfrak{p},M _ \mathfrak{p}\right)=0$. Ngược lại, nếu $I\not\subseteq\mathfrak{p}$, ta được $(R/I) _ \mathfrak{p}=0$. Vậy $\text{Ext}^i _ R(R/I,M)=0$ $\forall\enspace i$.
+
+<div class="env env-definition" markdown="1">
+
+Cho $R$ là vành Noether, $M$ là $R-$module hữu hạn sinh và $I$ là ideal thỏa mãn $IM\neq M$. Độ dài của một $M-$dãy tối đại trong $I$ được gọi là *bậc của $I$ trên $M$*, ký hiệu $\text{grade}(I,M)$. Nếu $IM=M$, ta quy ước $\text{grade}(I,M)=\infty$.
+
+</div>
+
+<div class="env env-definition" markdown="1">
+
+Cho $(R,\mathfrak{m},k)$ là vành Noether địa phương với ideal tối đại $\mathfrak{m}$, $M$ là $R-$module hữu hạn sinh. Khi đó, bậc của $\mathfrak{m}$ trên $M$ được gọi là *độ sâu* của $M$, ký hiệu $\text{depth}M$.
+
+</div>
+
+Vì $M$ hữu hạn sinh và $R$ là vành Noether địa phương, do đó $\mathfrak{m}M\neq M$, hay độ sâu của $M$ luôn hữu hạn. Áp dụng Định lý Rees, ta có định lý sau.
+
+<div class="env env-theorem" markdown="1">
+
+Cho $(R,\mathfrak{m},k)$ là vành Noether địa phương, $M$ là $R-$module hữu hạn sinh khác $0$. Khi đó
+
+$$\text{depth} _ R(M)=\min\left\lbrace n\mid\text{Ext}^n _ R(k,M)\neq0\right\rbrace .$$
+
+</div>
+
+<div class="env env-proposition" markdown="1">
+
+Cho $R$ là vành Noether, $I\subseteq R$ là một ideal và $0\to U\to M\to N\to 0$ là một dãy khớp các $R-$module. Khi đó
+
+$$\begin{aligned}
+&\text{grade}(I,M)\geq\min\lbrace \text{grade}(I,U),\text{grade}(I,N)\rbrace ,\cr 
+&\text{grade}(I,U)\geq\min\lbrace \text{grade}(I,M),\text{grade}(I,N)+1\rbrace ,\cr 
+&\text{grade}(I,N)\geq\min\lbrace \text{grade}(I,U)-1,\text{grade}(I,M)\rbrace .
+\end{aligned}$$
+
+</div>
+
+<details class="env env-proof" data-collapsible-proof markdown="1">
+<summary>Chứng minh <span class="proof-hint"></span></summary>
+
+Áp dụng hàm tử $\text{Hom}(I,-)$ vào dãy khớp ngắn, ta thu được dãy khớp dài
+
+$$\cdots\text{Ext}^i _ R(I,U)\to\text{Ext}^i _ R(I,M)\to\text{Ext}^i _ R(I,N)\to\text{Ext}^{i+1} _ R(I,U)\to\cdots$$
+
+Giả sử $\text{grade}(I,M)=n$, và $n\lt  \min\lbrace \text{grade}(I,U),\text{grade}(I,N)\rbrace $, tức $\text{Ext}^n _ R(I,U)=\text{Ext}^i _ R(I,N)=0$, điều này kéo theo $\text{Ext}^n _ R(I,M)=0$, mâu thuẫn với giả thiết. Vậy 
+
+$$\text{grade}(I,M)\geq\min\lbrace \text{grade}(I,U),\text{grade}(I,N)\rbrace .$$
+
+Tương tự ta chứng minh dược 2 bất đẳng thức phía dưới.
+
+</details>
+
+Mệnh đề sau cho ta đẳng thức xác định bậc của ideal $I$ trên $M$ qua địa phương hóa.
+
+<div class="env env-proposition" markdown="1">
+
+Cho $R$ là vành Noether, $M$ là $R-$module hữu hạn sinh và $I$ là ideal của $R$ sao cho $IM\neq M$. Khi đó
+
+$$\text{grade}(I,M)=\inf\lbrace \text{depth} _ {R _ \mathfrak{p}}M _ \mathfrak{p}\mid\mathfrak{p}\in\text{V}(I)\rbrace .$$
+
+</div>
+
+<details class="env env-proof" data-collapsible-proof markdown="1">
+<summary>Chứng minh <span class="proof-hint"></span></summary>
+
+Với mỗi $\mathfrak{p}\in\text{V}(I)$, nếu $\mathfrak{p}\notin\text{Supp} _ R(M)$, khi đó $M _ \mathfrak{p}=0$, điều này kéo theo $\text{depth}M _ \mathfrak{p}=\infty$, do đó 
+
+$$\text{grade}(I,M)\leq\text{grade}(\mathfrak{p},M)\leq\text{depth}M _ \mathfrak{p}.$$
+
+Ta xét trường hợp $\mathfrak{p}\in\text{V}(I)\cap\text{Supp}M$, vì dãy chính quy bảo toàn qua địa phương hóa nên 
+
+$$\text{grade}(I,M)\leq\text{grade}(\mathfrak{p},M)\leq\text{depth}M _ \mathfrak{p}.$$
+
+Vậy 
+
+$$\text{grade}(I,M)\leq\inf\lbrace \text{depth} _ {R _ \mathfrak{p}}M _ \mathfrak{p}\mid\mathfrak{p}\in\text{V}(I)\rbrace .$$
+
+Ngược lại, xét $\underline{x}=x _ 1,...,x _ n$ là $M-$dãy tối đại trong $I$, tức $\text{Hom}(R/I,M/\underline{x}M)\neq0$, hay tồn tại $\mathfrak{p}\in\text{Ass}(M/\underline{x}M)$ sao cho $I\subseteq\mathfrak{p}$. Địa phương hóa tại $\mathfrak{p}$, khi đó $\mathfrak{p}R _ \mathfrak{p}\in\text{Ass} _ {R _ \mathfrak{p}}((M/\underline{x}M) _ \mathfrak{p})$. Vì $(M/\underline{x}M) _ \mathfrak{p}\cong M _ \mathfrak{p}/\underline{x}M _ \mathfrak{p}$, do đó $\mathfrak{p}R _ \mathfrak{p}\in\text{Ass} _ {R _ \mathfrak{p}}M _ \mathfrak{p}/\underline{x}M _ \mathfrak{p}$, tức $I$ chỉ chứa các phần tử là ước của không của $M _ \mathfrak{p}/\underline{x}M _ \mathfrak{p}$. Điều này kéo theo $\underline{x}$ là $M _ \mathfrak{p}-$dãy tối đại, hay 
+
+$$n\geq\text{depth}M _ \mathfrak{p}\geq\inf\lbrace \text{depth} _ {R _ \mathfrak{p}}M _ \mathfrak{p}\mid\mathfrak{p}\in\text{V}(I)\rbrace .$$
+
+Mệnh đề được chứng minh.
+
+</details>
+
+Cho $R$ là vành Noether, $M$ là $R-$module hữu hạn sinh và $I,J$ là các ideal của $R$ sao cho $IM\neq M,JM\neq M$, vì $\text{V}(I)=\text{V}(\sqrt{I})$ và $\text{V}(I\cap J)=V(I)\cup V(J)$, ta thu được hệ quả trực tiếp sau.
+
+<div class="env env-corollary" markdown="1">
+
+Cho $R$ là vành Noether, $M$ là $R-$module hữu hạn sinh và $I,J$ là các ideal của $R$ sao cho $IM\neq M,JM\neq M$. Khi đó
+
+1. $\text{grade}(I,M)=\text{grade}(\sqrt{I},M).$
+2. $\text{grade}(I\cap J,M)=\min\left\lbrace \text{grade}(I,M),\text{grade}(J,M)\right\rbrace $.
+
+</div>
+
+<div class="env env-proposition" markdown="1">
+
+Cho $R$ là vành Noether, $I$ là ideal của $R$ và $M$ là $R-$module hữu hạn sinh thỏa mãn $IM\neq M$. Khi đó nếu $\underline{x}=x _ 1,...,x _ n$ là $M-$dãy trong $I$, khi đó
+
+$$\text{grade}(I/(\underline{x}),M/\underline{x}M)=\text{grade}(I,M/\underline{x}M)=\text{grade}M-n.$$
+
+</div>
+
+<details class="env env-proof" data-collapsible-proof markdown="1">
+<summary>Chứng minh <span class="proof-hint"></span></summary>
+
+Rõ ràng $IM=M\Leftrightarrow\dfrac{I}{(\underline{x})}\dfrac{M}{\underline{x}M}=\dfrac{M}{\underline{x}M}\Leftrightarrow I\dfrac{M}{\underline{x}M}=\dfrac{M}{\underline{x}M}$ và $I$ tác động lên $\dfrac{M}{\underline{x}M}$ tương đương $I/(\underline{x})$ tác động lên $\dfrac{M}{\underline{x}M}$, do đó hiển nhiên ta có
+
+$$\text{grade}(I/(\underline{x}),M/\underline{x}M)=\text{grade}(I,M/\underline{x}M).$$
+
+Bằng cách quy nạp theo $n$ và áp dụng Định lý Rees, ta có điều cần chứng minh.
+
+</details>
+
+## Độ sâu và chiều
+
+Ta nhắc lại một kết quả sau.
+
+<div class="env env-proposition" markdown="1">
+
+Cho $(R,\mathfrak{m})$ là vành Noether địa phương, $M$ là $R-$module hữu hạn sinh và $x$ là phần tử chính quy của $M$, khi đó
+
+$$\dim(M/xM)=\dim M-1.$$
+
+</div>
+
+<details class="env env-proof" data-collapsible-proof markdown="1">
+<summary>Chứng minh <span class="proof-hint"></span></summary>
+
+Vì $x$ là phần tử chính quy của $M$ nên $x\notin\mathfrak{p}$ với mọi $\mathfrak{p}\in\text{Ass}(M)\supseteq\min\text{Supp}M$. Xét 
+
+$$\mathfrak{p} _ 0\subsetneq\mathfrak{p} _ 1\subsetneq...\subsetneq\mathfrak{p} _ d$$
+
+là dãy các ideal nguyên có độ dài lớn nhất trong $\text{Supp}(M/xM)=\text{V}(x)\cap\text{Supp}(M)$. Gọi $\mathfrak{q}$ là ideal trong $\min\text{Supp}M$ sao cho $\mathfrak{q}\subseteq\mathfrak{p} _ 0$. Vì $x\notin\mathfrak{q}$ nên $\mathfrak{q}\subsetneq\mathfrak{p} _ 0$, do đó 
+
+$$\dim(M/xM)\leq\dim M-1.$$
+
+</details>
 
