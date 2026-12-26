@@ -1,5 +1,5 @@
 ---
-title: "Dãy chính quy và độ sâu"
+title: "\Huge Dãy chính quy và độ sâu"
 date: 2026-12-10
 category: "Commutative Algebra"
 tags: ["commutative algebra"]
@@ -384,9 +384,9 @@ Bằng cách quy nạp theo $n$ và áp dụng Định lý Rees, ta có điều 
 
 </details>
 
-## Độ sâu và chiều
+## Độ sâu, chiều và mở rộng phẳng
 
-Ta nhắc lại một kết quả sau.
+Ta nhắc lại một kết quả quen thuộc sau.
 
 <div class="env env-proposition" markdown="1">
 
@@ -407,5 +407,82 @@ là dãy các ideal nguyên có độ dài lớn nhất trong $\text{Supp}(M/xM)
 
 $$\dim(M/xM)\leq\dim M-1.$$
 
+Ngược lại, với mỗi $\mathfrak{q}\in\min\text{Supp}M$ thỏa mãn $\dim(R/\mathfrak{q})=\dim M$, vì $\mathfrak{q}\in\text{Ass}M$ và $x$ là phần tử $M-$chính quy nên $x\notin\mathfrak{q}$. Áp dụng Định lý Krull, khi đó 
+
+$$\dim\dfrac{R}{(x)+\mathfrak{q}}\geq\dim\dfrac{R}{\mathfrak{q}}-1.$$
+
+Lại có $\text{Supp}(M/xM)=\text{Supp}(M)\cap\text{V}(I)$, do đó mọi ideal $\mathfrak{p}\in\text{Supp}(M/xM)$ đều chứa $\mathfrak{q}$, tức
+
+$$\dim(M/xM)\geq\dim(R/\mathfrak{q})-1=d-1.$$
+
 </details>
 
+<div class="env env-corollary" markdown="1">
+
+Cho $(R,\mathfrak{m})$ là vành Noether địa phương, $M$ là $R-$module hữu hạn sinh và $\underline{x}=x _ 1,...,x _ n$ là $M-$dãy, khi đó
+
+$$\dim(M/\underline{x}M)=\dim M-n.$$
+
+</div>
+
+Áp dụng hệ quả trên, ta có trực tiếp mệnh đề dưới đây.
+
+<div class="env env-proposition" markdown="1">
+
+Cho $(R,\mathfrak{m})$ là vành Noether địa phương và $M\neq0$ là $R-$module hữu hạn sinh. Khi đó, mọi $M-$dãy đều là một phần của hệ tham số của $M$, tức $\text{depth}M\leq\dim M$.
+
+</div>
+
+<div class="env env-proposition" markdown="1">
+
+Cho $(R,\mathfrak{m})$ là vành Noether địa phương và $M\neq0$ là $R-$module hữu hạn sinh. Khi đó $\text{depth}M\leq\dim(R/\mathfrak{p})$ với mọi $\mathfrak{p}\in\text{Ass}(M)$.
+
+</div>
+
+<details class="env env-proof" data-collapsible-proof markdown="1">
+<summary>Chứng minh <span class="proof-hint"></span></summary>
+
+Ta chứng minh bằng quy nạp theo $n$. Mệnh đề là tầm thường với $n=0$. Với $n>0$, khi đó tồn tại $x\in\mathfrak{m}$ là phần tử $M-$chính quy. Với mỗi $\mathfrak{p}\in\text{Ass}M$, đặt
+
+$$\Gamma=\lbrace mR\mid m\in M,(0: _ Rm)=\mathfrak{p}\rbrace .$$
+
+Vì $\Gamma\neq0$, $R$ là vành Noether địa phương, tồn tại phần tử tối đại trong $\Gamma$, giả sử là $mR$. Ta chứng minh $\mathfrak{p}$ không chứa phần tử là ước của không trong $M/xM$. Thật vậy, giả sử $m\in xM$, tức tồn tại $m'\in M$ sao cho $m=xm'$. Điều này kéo theo $m'\mathfrak{p}=0$, hay $mR$ là module con thực sự của $m'R$, điều này mâu thuẫn với tính tối đại của $mR$. Vậy $\mathfrak{p}$ chỉ chứa các phần tử là ước của không của $M/xM$, hay tồn tại $\mathfrak{q}\in\text{Ass}(M/xM)$ sao cho $\mathfrak{p}\subseteq\mathfrak{q}$. Vì $x\notin\mathfrak{p}$ và $x\in\mathfrak{q}$, do đó $\mathfrak{p}\subsetneq\mathfrak{q}$. Điều này kéo theo
+
+$$\dim\dfrac{R}{\mathfrak{p}}>\dim\dfrac{R}{\mathfrak{q}}\geq\text{depth}(M/xM)=\text{depth}M-1.$$
+
+Mệnh đề được chứng minh.
+
+</details>
+
+Vì $\text{grade}(I)=\inf\lbrace \text{depth}R _ \mathfrak{p}\mid\mathfrak{p}\in\text{V}(I)\rbrace $ và $\text{height}(I)=\inf\lbrace \dim R _ \mathfrak{p}\mid\mathfrak{p}\in\text{V}(I)\rbrace $, áp dụng Mệnh đề trên, ta có hệ quả lập tức.
+
+<div class="env env-corollary" markdown="1">
+
+Cho $R$ là vành Noether và $I$ là ideal của $R$, khi đó $\text{grade}(I)\leq\text{height}(I)$.
+
+</div>
+
+<div class="env env-definition" markdown="1">
+
+Cho $(R,\mathfrak{m},k)$ là vành Noether địa phương, $M\neq0$ là $R-$module hữu hạn sinh có độ sâu $t$. Số
+
+$$r(M)=\dim _ k\text{Ext}^t _ R(k,M)$$
+
+được gọi là *loại* của $M$.
+
+</div>
+
+Với $\underline{x}=x _ 1,...,x _ t$ là $M-$dãy, ta luôn có đẳng cấu $\text{Ext}^t _ R(k,M)\cong\text{Hom} _ R(k,M)=(0: _ M\mathfrak{m})=\text{Soc} _ R(M)$, điều này kéo theo
+
+$$r(M)=\dim _ k\text{Ext}^t _ R(k,M)=\dim _ k\text{Soc} _ R(M).$$
+
+Định lý sau cho ta công thức về độ sâu và loại của module qua mở rộng phẳng.
+
+<div class="env env-theorem" markdown="1">
+
+Cho $\varphi:(R,\mathfrak{m},k)\to(S,\mathfrak{n},l)$ là một đồng cấu các vành Noether địa phương. Giả sử $M$ là $R-$module hữu hạn sinh, $N$ là một $S-$module hữu hạn sinh và phẳng trên $R$. Khi đó
+
+1. $\text{depth} _ S(M\otimes _ RN)=\text{depth} _ R(M)+\text{depth} _ S(N/\mathfrak{m}N)$.
+2. $r _ S(M\otimes _ RN)=r _ R(M).r _ S(N/\mathfrak{m}N)$.
+
+</div>
