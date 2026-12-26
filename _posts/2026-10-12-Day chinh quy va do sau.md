@@ -1,8 +1,8 @@
 ---
-title: "\Huge Dãy chính quy và độ sâu"
+title: "Dãy chính quy và độ sâu"
 date: 2026-12-10
 category: "Commutative Algebra"
-tags: ["commutative algebra"]
+tags: ["commutative algebra","độ sâu của module", "độ sâu qua phẳng"]
 excerpt: ""
 featured: true
 ---
