@@ -8,6 +8,15 @@
   copy.querySelectorAll('[data-proof-toolbar], script').forEach(function (n) { n.remove(); });
   var title = (document.querySelector('.post-title') || {}).textContent || document.title;
   var article = copy.textContent.replace(/\n{3,}/g, '\n\n').trim();
+  // Tài liệu kèm theo: tên file khai báo ở tai_lieu, đặt trong assets/tai-lieu/
+  var names = (me.getAttribute('data-chat-sources') || '').split('|').filter(Boolean);
+  var sources = Promise.all(names.map(function (name) {
+    return fetch(new URL('../tai-lieu/' + encodeURIComponent(name), me.src)).then(function (r) {
+      if (!r.ok) throw new Error();
+      return r.text();
+    }).then(function (t) { return '\n\n=== Tài liệu: ' + name + ' ===\n' + t; })
+      .catch(function () { console.warn('Không đọc được tài liệu: ' + name); return ''; });
+  }));
   var history = [], quote = '', picked = '', busy = false;
 
   function el(tag, cls, text, parent) {
@@ -49,7 +58,11 @@
         { left: '$$', right: '$$', display: true }, { left: '\\[', right: '\\]', display: true },
         { left: '\\(', right: '\\)', display: false }, { left: '$', right: '$', display: false }
       ],
-      throwOnError: false
+      throwOnError: false,
+      macros: 'Hom Ext Tor Spec Proj Ass Supp Ann Soc depth ht grade coker pd length Min Max Ker Im dim'.split(' ').reduce(function (m, n) {
+        if (n !== 'dim' && n !== 'Ker' && n !== 'Im') m['\\' + n] = '\\operatorname{' + n + '}';
+        return m;
+      }, { '\\R': '\\mathbb{R}', '\\Z': '\\mathbb{Z}', '\\N': '\\mathbb{N}', '\\Q': '\\mathbb{Q}', '\\C': '\\mathbb{C}' })
     });
   }
   function setQuote(q) {
@@ -117,10 +130,12 @@
     setQuote('');
     busy = send.disabled = true;
     var wait = say('bot', 'Đang trả lời…');
-    fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title: title, article: article, messages: history.slice(-9) })
+    sources.then(function (docs) {
+      return fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: title, article: article + docs.join(''), messages: history.slice(-9) })
+      });
     }).then(function (res) {
       return res.json().then(function (data) {
         if (!res.ok) throw new Error(data.error || 'Lỗi ' + res.status);
