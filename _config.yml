@@ -16,7 +16,7 @@ baseurl: "/tailieu"
 github_username: duonglengocnam2001
 
 # ===== Chatbot =====
-chat_endpoint: ""   # dán địa chỉ Cloudflare Worker, xem chat-worker/HUONG-DAN.md
+chat_endpoint: "https://chatbot-tailieu.duonglengocnam2001.workers.dev"   # dán địa chỉ Cloudflare Worker, xem chat-worker/HUONG-DAN.md
 
 # ===== Bài viết =====
 permalink: /notes/:title/
