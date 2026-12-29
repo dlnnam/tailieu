@@ -9,7 +9,7 @@
   width: min(26rem, calc(100vw - 2rem)); height: min(36rem, calc(100dvh - 5rem));
   display: flex; flex-direction: column;
   background: var(--bg); border: 1px solid var(--navy); border-radius: 8px;
-  font: .95rem/1.6 var(--sans);
+  font: .85rem/1.55 var(--sans);
 }
 .chat-box[hidden], .chat-open[hidden], .chat-ask[hidden], .chat-quote[hidden] { display: none; }
 .chat-head, .chat-row, .chat-quote { display: flex; gap: .5rem; align-items: center; padding: .5rem .75rem; }
@@ -28,3 +28,5 @@
 }
 .chat-send:disabled { opacity: .5; }
 @media print { .chat-open, .chat-box, .chat-ask { display: none !important; } }
+.chat-box .katex { font-size: 1.02em; white-space: nowrap; line-height: 1.2; text-indent: 0; }
+.chat-box .katex-display > .katex { display: block; }
