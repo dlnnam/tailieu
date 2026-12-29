@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© {{ 'now' | date: '%Y' }} {{ site.data.author.name }}. {{ site.tagline }}</p>
+    <p class="footer-links">
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      <a href="https://github.com/{{ site.github_username }}" rel="me">GitHub</a>
+      <a href="mailto:{{ site.data.author.email }}">Email</a>
+    </p>
+  </div>
+</footer>

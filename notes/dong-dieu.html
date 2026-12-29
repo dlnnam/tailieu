@@ -1,0 +1,13 @@
+---
+layout: page
+title: Lý thuyết Đồng điều
+permalink: /notes/dong-dieu/
+---
+<div class="entries">
+  {% assign list = site.posts | where: "category", page.title %}
+  {% for post in list %}
+    {% include post-card.html post=post %}
+  {% else %}
+    <p>Chưa có bài viết.</p>
+  {% endfor %}
+</div>

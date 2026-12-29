@@ -1,0 +1,11 @@
+---
+layout: page
+title: Bài viết
+permalink: /notes/
+description: Tất cả các ghi chép về Đại số giao hoán, mới nhất ở trên cùng.
+---
+<div class="entries">
+  {% for post in site.posts %}
+    {% include post-card.html post=post %}
+  {% endfor %}
+</div>

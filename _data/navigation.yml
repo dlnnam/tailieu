@@ -1,0 +1,5 @@
+- { title: "Trang chủ", url: "/" }
+- { title: "Một số kết quả", url: "/notes/ket-qua/" }
+- { title: "Lý thuyết Đại số giao hoán", url: "/notes/dai-so-giao-hoan/" }
+- { title: "Lý thuyết Đồng điều", url: "/notes/dong-dieu/" }
+- { title: "Giới thiệu", url: "/about/" }

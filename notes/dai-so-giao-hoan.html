@@ -1,0 +1,13 @@
+---
+layout: page
+title: Lý thuyết Đại số giao hoán
+permalink: /notes/dai-so-giao-hoan/
+---
+<div class="entries">
+  {% assign list = site.posts | where: "category", page.title %}
+  {% for post in list %}
+    {% include post-card.html post=post %}
+  {% else %}
+    <p>Chưa có bài viết.</p>
+  {% endfor %}
+</div>

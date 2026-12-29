@@ -1,0 +1,14 @@
+---
+layout: page
+title: Một số kết quả
+permalink: /notes/ket-qua/
+---
+{% include muc-nav.html %}
+<div class="entries">
+  {% assign list = site.posts | where: "category", page.title %}
+  {% for post in list %}
+    {% include post-card.html post=post %}
+  {% else %}
+    <p>Chưa có bài viết.</p>
+  {% endfor %}
+</div>

@@ -1,0 +1,28 @@
+
+{%- assign p = include.post -%}
+
+<article class="entry">
+  <time class="entry-date"
+        datetime="{{ p.date | date_to_xmlschema }}">
+    {{ p.date | date: "%d/%m/%Y" }}
+  </time>
+
+  <div class="entry-body">
+    <h3 class="entry-title">
+      <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+    </h3>
+
+    {% if p.excerpt %}
+      <p class="entry-excerpt">
+        {{ p.excerpt | strip_html | strip }}
+      </p>
+    {% endif %}
+
+    <p class="entry-meta">
+      <span>{{ p.category }}</span>
+      {%- for t in p.tags %}
+        <span class="tag">{{ t }}</span>
+      {% endfor %}
+    </p>
+  </div>
+</article>

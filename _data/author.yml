@@ -1,0 +1,20 @@
+# TODO: điền thông tin thật của bạn.
+name: "Dương Lê Ngọc Nam"
+role: "Giảng viên / Nghiên cứu sinh"
+affiliation: "Khoa Toán học, trường Sư phạm, trường Đại học Vinh"
+email: "dlnnam@vinhuni.edu.vn"
+short_bio: "Viết ghi chép hằng tuần về Đại số giao hoán."
+bio: >-
+  Giới thiệu ngắn về bản thân, quá trình học tập và công việc giảng dạy.
+interests:
+  - "Đại số tuyến tính"
+  - "Đại số giao hoán"
+  - "Đối đồng điều địa phương"
+  - "Vành Cohen–Macaulay và Buchsbaum"
+teaching:
+  - "Đại số tuyến tính"
+  - "Đại số giao hoán"
+  - "Đại số đồng điều"
+background:
+  - "Cử nhân Sư phạm Toán học (hệ chất lượng cao) – Trường Đại học Vinh/Năm 2024"
+  - "Thạc sĩ Đại số và Lý thuyết số – – Trường Đại học Vinh/Năm 2026"

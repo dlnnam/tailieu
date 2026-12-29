@@ -1,0 +1,493 @@
+
+/* =========================================
+   1. BỐ CỤC BÀI VIẾT
+   ========================================= */
+
+.post, .page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.post-header {
+    padding-top: 2.5rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.5rem;
+}
+
+.post-title {
+    margin: 0 0 0.6rem;
+}
+
+.post-meta {
+    font: 0.9rem/1.7 var(--sans);
+    color: var(--muted);
+    margin: 0 0 0.4rem;
+}
+
+.post-tags {
+    margin: 0 0 1rem;
+}
+
+.abstract {
+    background: var(--mark);
+    border-left: 3px solid var(--navy);
+    padding: 0.8rem 1rem;
+    margin: 1rem 0 1.5rem;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.prose img {
+    max-width: 100%;
+    height: auto;
+}
+
+.prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.prose th, .prose td {
+    border: 1px solid var(--rule);
+    padding: 0.4rem 0.7rem;
+}
+
+.prose blockquote {
+    margin: 1.2rem 0;
+    padding: 0.1rem 1.1rem;
+    border-left: 3px solid var(--rule);
+    color: var(--muted);
+}
+
+.prose h2 {
+    margin-top: 2.4rem;
+}
+
+.prose ul, .prose ol {
+    padding-left: 1.4rem;
+}
+
+
+/* =========================================
+   2. MÔI TRƯỜNG TOÁN HỌC
+   ========================================= */
+
+.post-content {
+    counter-reset: thm;
+}
+
+.env {
+    margin: 1.4rem 0;
+    padding: 0.2rem 1rem 0.1rem;
+    border-left: 3px solid var(--navy);
+}
+
+/* Nền các môi trường */
+.env-theorem,
+.env-lemma,
+.env-proposition,
+.env-corollary {
+    background: var(--mark);
+}
+
+/* Bộ đếm */
+.env-theorem,
+.env-lemma,
+.env-proposition,
+.env-corollary,
+.env-definition {
+    counter-increment: thm;
+}
+
+/* Tiêu đề chung */
+.env::before {
+    display: block;
+    margin: 0.5rem 0 0.2rem;
+    font-weight: 700;
+    font-style: normal !important;
+    color: var(--navy);
+}
+
+.env-theorem::before {
+    content: "Định lý " counter(thm) ".";
+}
+
+.env-lemma::before {
+    content: "Bổ đề " counter(thm) ".";
+}
+
+.env-proposition::before {
+    content: "Mệnh đề " counter(thm) ".";
+}
+
+.env-corollary::before {
+    content: "Hệ quả " counter(thm) ".";
+}
+
+.env-definition::before {
+    content: "Định nghĩa " counter(thm) ".";
+}
+
+.env-example::before {
+    content: "Ví dụ.";
+    font-weight: 600;
+    font-style: normal !important;
+}
+
+.env-remark::before {
+    content: "Nhận xét.";
+    font-weight: 600;
+    font-style: normal !important;
+}
+
+.env-proof::before {
+    content: "Chứng minh.";
+    font-weight: 600;
+    font-style: normal !important;
+}
+
+
+/* =========================================
+   3. QUY ĐỊNH KIỂU CHỮ
+   ========================================= */
+
+/* Chữ nghiêng: định lý, bổ đề, mệnh đề, hệ quả */
+.post-content .env-theorem,
+.post-content .env-lemma,
+.post-content .env-proposition,
+.post-content .env-corollary {
+    font-style: italic !important;
+}
+
+/* Các phần tử nội dung bên trong cũng nghiêng */
+.post-content .env-theorem p,
+.post-content .env-theorem li,
+.post-content .env-theorem blockquote,
+.post-content .env-lemma p,
+.post-content .env-lemma li,
+.post-content .env-lemma blockquote,
+.post-content .env-proposition p,
+.post-content .env-proposition li,
+.post-content .env-proposition blockquote,
+.post-content .env-corollary p,
+.post-content .env-corollary li,
+.post-content .env-corollary blockquote {
+    font-style: italic !important;
+}
+
+/* Chữ đứng: định nghĩa, ví dụ, nhận xét, chứng minh */
+.post-content .env-definition,
+.post-content .env-example,
+.post-content .env-remark,
+.post-content .env-proof {
+    font-style: normal !important;
+}
+
+/* Nội dung các môi trường chữ đứng */
+.post-content .env-definition p,
+.post-content .env-definition li,
+.post-content .env-example p,
+.post-content .env-example li,
+.post-content .env-remark p,
+.post-content .env-remark li,
+.post-content .env-proof p,
+.post-content .env-proof li {
+    font-style: normal !important;
+}
+
+/* Tiêu đề tất cả môi trường luôn chữ đứng */
+.post-content .env::before {
+    font-style: normal !important;
+    font-weight: 700;
+}
+
+/* Ví dụ, nhận xét, chứng minh có đường viền nhẹ hơn */
+.env-example,
+.env-remark,
+.env-proof {
+    border-left-color: var(--rule);
+}
+
+
+/* =========================================
+   4. ĐỊNH DẠNG CHỮ NHẤN MẠNH
+   ========================================= */
+
+/* Trong môi trường chữ đứng, em và i vẫn được phép nghiêng */
+.env-definition em,
+.env-definition i,
+.env-example em,
+.env-example i,
+.env-remark em,
+.env-remark i,
+.env-proof em,
+.env-proof i {
+    font-style: italic !important;
+}
+
+/* Trong môi trường chữ nghiêng, duy trì kiểu chữ nghiêng */
+.env-theorem em,
+.env-theorem i,
+.env-lemma em,
+.env-lemma i,
+.env-proposition em,
+.env-proposition i,
+.env-corollary em,
+.env-corollary i {
+    font-style: italic !important;
+}
+
+
+/* =========================================
+   5. KẾT THÚC CHỨNG MINH
+   ========================================= */
+
+.env-proof > :last-child {
+    overflow: hidden;
+}
+
+.env-proof > :last-child::after {
+    content: "\220E";
+    float: right;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   6. CHỨNG MINH THU GỌN
+   ========================================= */
+
+details.env-proof {
+    padding-top: 0.35rem;
+    padding-bottom: 0.45rem;
+    font-style: normal !important;
+}
+
+details.env-proof::before {
+    display: none;
+}
+
+details.env-proof > summary {
+    list-style: none;
+    cursor: pointer;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--ink);
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.25rem 0 0.4rem;
+}
+
+details.env-proof > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.env-proof > summary::before {
+    content: "▸";
+    font-style: normal;
+    font-weight: 700;
+    color: var(--navy);
+    transition: transform 0.16s ease;
+}
+
+details.env-proof[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+details.env-proof > summary .proof-hint {
+    display: none !important;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+details.env-proof > :last-child {
+    overflow: hidden;
+    margin-bottom: 0;
+}
+
+details.env-proof > :last-child::after {
+    content: "\220E";
+    float: right;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   7. NÚT MỞ / THU GỌN CHỨNG MINH
+   ========================================= */
+
+.proof-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 1rem;
+}
+
+.proof-toggle-all {
+    font: 0.85rem var(--sans);
+    color: var(--ink);
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.3rem 0.7rem;
+    cursor: pointer;
+}
+
+.proof-toggle-all:hover {
+    border-color: var(--navy);
+}
+
+
+/* =========================================
+   8. BỐ CỤC BÀI VIẾT VÀ MỤC LỤC
+   ========================================= */
+
+.post-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+    .post-layout.has-toc {
+        grid-template-columns: 235px minmax(0, 1fr);
+        align-items: start;
+    }
+}
+
+.post-toc {
+    background: var(--mark);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--navy);
+    padding: 0.85rem 1rem;
+    font: 0.9rem/1.5 var(--sans);
+}
+
+@media (min-width: 1024px) {
+    .post-toc {
+        position: sticky;
+        top: 2rem;
+        max-height: calc(100vh - 4rem);
+        overflow-y: auto;
+    }
+}
+
+.post-toc-title {
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+}
+
+.post-toc ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.post-toc li {
+    margin: 0.25rem 0;
+}
+
+.post-toc li.toc-h3 {
+    padding-left: 0.9rem;
+    font-size: 0.85rem;
+}
+
+.post-toc a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.post-toc a:hover,
+.post-toc a.is-active {
+    color: var(--navy);
+    text-decoration: underline;
+}
+
+.post-content h2[id],
+.post-content h3[id] {
+    scroll-margin-top: 2rem;
+}
+
+
+/* =========================================
+   9. CHIA SẺ BÀI VIẾT
+   ========================================= */
+
+.share {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 2.5rem 0 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font: 0.9rem var(--sans);
+}
+
+.share-label {
+    color: var(--muted);
+    margin-right: 0.3rem;
+}
+
+.share a, .share button {
+    font: 0.85rem var(--sans);
+    color: var(--ink);
+    background: none;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.3rem 0.7rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.share a:hover, .share button:hover {
+    border-color: var(--navy);
+}
+
+
+/* =========================================
+   10. TÀI LIỆU THAM KHẢO
+   ========================================= */
+
+.references {
+    border-top: 1px solid var(--rule);
+    margin-top: 2.5rem;
+    font-size: 0.98rem;
+}
+
+.references h2 {
+    font-size: 1.2rem;
+}
+
+
+/* =========================================
+   11. BÀI VIẾT LIÊN QUAN
+   ========================================= */
+
+.related {
+    margin-top: 2rem;
+}
+
+.related h2 {
+    font-size: 1.2rem;
+}
+
+.related li {
+    padding: 0.3rem 0;
+}
+
+.related time {
+    font: 0.85rem var(--sans);
+    color: var(--muted);
+    margin-left: 0.6rem;
+}

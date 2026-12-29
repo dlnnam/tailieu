@@ -1,0 +1,52 @@
+
+/* =========================================
+   KATEX - THỐNG NHẤT KÍCH THƯỚC TOÁN HỌC
+   ========================================= */
+
+/* Kích thước thống nhất với chữ nội dung */
+.katex,
+.katex-display,
+.katex-display > .katex {
+  font-size: 1.25rem !important;
+}
+
+/* Khung công thức display */
+.katex-display {
+  display: block !important;
+  max-width: 100%;
+  margin: 1rem 0;
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.3rem 0;
+}
+
+/* Giữ nguyên công thức trên một dòng */
+.katex-display > .katex {
+  display: inline-block;
+  white-space: nowrap;
+  max-width: none;
+}
+
+/* Chống tràn màn hình */
+.math-display,
+div.kdmath {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Công thức trong hero */
+.hero-math .katex-display {
+  margin: 0;
+}
+
+/* Trên điện thoại: đồng bộ với cỡ chữ body */
+@media (max-width: 40rem) {
+  .katex,
+  .katex-display,
+  .katex-display > .katex {
+    font-size: 1.15rem !important;
+  }
+}

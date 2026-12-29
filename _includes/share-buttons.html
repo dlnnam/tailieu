@@ -1,0 +1,9 @@
+{%- assign u = page.url | absolute_url | url_encode -%}
+{%- assign t = page.title | url_encode -%}
+<div class="share">
+  <span class="share-label">Chia sẻ</span>
+  <button type="button" data-copy-link>Sao chép liên kết</button>
+  <a href="https://twitter.com/intent/tweet?url={{ u }}&text={{ t }}" target="_blank" rel="noopener">X</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u={{ u }}" target="_blank" rel="noopener">Facebook</a>
+  <a href="mailto:?subject={{ t }}&body={{ u }}">Email</a>
+</div>

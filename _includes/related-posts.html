@@ -1,0 +1,20 @@
+{%- assign shown = 0 -%}
+{%- capture related -%}
+  {%- for other in site.posts -%}
+    {%- if other.url == page.url or shown >= site.related_posts_count -%}{%- continue -%}{%- endif -%}
+    {%- assign match = false -%}
+    {%- if other.category == page.category -%}{%- assign match = true -%}{%- endif -%}
+    {%- for t in page.tags -%}{%- if other.tags contains t -%}{%- assign match = true -%}{%- endif -%}{%- endfor -%}
+    {%- if match -%}
+      {%- assign shown = shown | plus: 1 -%}
+      <li><a href="{{ other.url | relative_url }}">{{ other.title }}</a> <time datetime="{{ other.date | date_to_xmlschema }}">{{ other.date | date: "%d/%m/%Y" }}</time></li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign related = related | strip -%}
+{%- if related != "" -%}
+<aside class="related">
+  <h2>Bài viết liên quan</h2>
+  <ul class="plain-list">{{ related }}</ul>
+</aside>
+{%- endif -%}
