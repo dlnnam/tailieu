@@ -436,3 +436,62 @@ $(3)\Rightarrow(1)$. Ta chứng minh mệnh đề bằng quy nạp theo $n$. V�
    Vì $H _ 1(\underline{x},M)=0$, khi đó $H _ 1(\underline{x'},M)=x _ nH _ 1(\underline{x'},M)$ và $x _ n$ là phần tử $M/\underline{x'}M$ chính quy. Vì $x _ n\in\mathfrak{m}$, áp dụng Bổ đề Nakayama, $H _ 1(\underline{x'},M)=0$. Áp dụng giả thiết quy nạp, $\underline{x'}$ là $M-$dãy. Vậy $\underline{x}$ là $M-$dãy.
 
 </details>
+## Phức Koszul và dãy lọc chính quy
+
+Khái niệm dãy lọc chính quy được giới thiệu lần đầu tiên bởi N.T.Cường, N.V.Trung và P.Schenzel vào năm 1978, đây là khái niệm mở rộng cho dãy chính quy.
+
+<div class="env env-definition" markdown="1">
+
+Cho $(R,\mathfrak{m})$ là vành Noether địa phương, $M$ là $R-$module hữu hạn sinh. Phần tử $x\in R$ được gọi là phần tử *lọc chính quy* nếu $x\notin\mathfrak{p}$ với mọi $\mathfrak{p}\in\text{Ass}(M)\setminus\lbrace \mathfrak{m}\rbrace $. Dãy $\underline{x}=x _ 1,...,x _ n$ được gọi là *dãy lọc chính quy* nếu với mỗi $1\leq i\leq n$, $x _ i\notin\mathfrak{p}$ với mọi $\mathfrak{p}\in\text{Ass}(M/(x _ 1,...,x _ {i-1})M)\setminus\lbrace \mathfrak{m}\rbrace $.
+
+</div>
+
+Chú ý rằng $x$ là phần tử lọc chính quy tương đương với $\text{Supp}(0: _ Mx)\subseteq\lbrace \mathfrak{m}\rbrace $ hoặc $\ell(0: _ Mx)\lt \infty$.
+
+<div class="env env-theorem" markdown="1">
+
+Cho $(R,\mathfrak{m})$ là vành Noether địa phương, $M\neq 0$ là $R-$module hữu hạn sinh và $\underline{x}=x _ 1,...,x _ n$ là dãy các phần tử trong $R$. Nếu $\underline{x}$ là dãy lọc chính quy thì $\ell(H _ i(\underline{x},M))\lt \infty$ với mọi $i\geq 0$.
+
+</div>
+
+<details class="env env-proof" data-collapsible-proof markdown="1">
+<summary>Chứng minh <span class="proof-hint"></span></summary>
+
+Ta chứng minh Định lý bằng quy nạp theo $n$. Với $n=1$, giả sử $x$ là phần tử $M-$lọc chính quy, ta cần chứng minh $\ell(H _ 1(x,M))\lt \infty$. Thật vậy, vì $H _ 1(x,M)=(0: _ Mx)$, do đó $\ell(H _ 1(x,M))\lt \infty$.
+
+Với $n>1$, giả sử $\underline{x}=x _ 1,...,x _ n$ là dãy lọc chính quy của $M$. Đặt $\underline{x'}=x _ 1,...,x _ {n-1}$, với mỗi $i\geq 1$, ta có dãy khớp ngắn
+
+$$0\to\dfrac{H _ i(\underline{x'},M)}{x _ nH _ i(\underline{x'},M)}\to H _ i(K _ \bullet(\underline{x'},M)\otimes K _ \bullet(x _ n))=H _ i(\underline{x},M)\to 0: _ {H _ {i-1}(\underline{x'},M)}x _ n\to 0.$$
+
+Vì $\underline{x'}$ là dãy lọc chính quy của $M$ có độ dài $n-1$, áp dụng giả thiết quy nạp, ta được $\ell(H _ i(\underline{x},M))\lt \infty$ với mọi $i\geq1$. Hơn nữa, vì $x _ n$ là phần tử $M/(x _ 1,...,x _ {n-1})M-$lọc chính quy nên $0: _ {H _ 0(\underline{x'},M)}x _ n=(0:x _ n) _ {M/(x _ 1,...,x _ {n-1})M}$ có độ dài hữu hạn. Vậy $\ell(H _ i(\underline{x},M))\lt \infty$ với mọi $i\geq 0$. 
+
+</details>
+
+Định lý sau cho ta đặc trưng của dãy lọc chính quy với đồng điều Koszul.
+
+<div class="env env-theorem" markdown="1">
+
+Cho $(R,\mathfrak{m})$ là vành Noether địa phương, $M$ là $R-$module hữu hạn sinh và $\underline{x}=x _ 1,...,x _ n$ là dãy các phần tử trong $R$. Các phát biểu sau là tương đương:
+
+1. $\underline{x}$ là dãy lọc chính quy của $M$;
+2. $\ell(H _ i(x _ 1,...,x _ j;M))\lt \infty$ với mọi $i\geq 1$ và mọi $j=1,...,n$;
+3. $\ell(H _ 1(x _ 1,...,x _ j;M))\lt \infty$ với mọi $j=1,...,n$.
+
+</div>
+
+<details class="env env-proof" data-collapsible-proof markdown="1">
+<summary>Chứng minh <span class="proof-hint"></span></summary>
+
+$(1)\Rightarrow(2)$ Với mỗi $j=1,...,n$, vì $\underline{x}$ là dãy lọc chính quy của $M$ nên $x _ 1,...,x _ j$ cũng là dãy lọc chính quy của $M$, do đó $\ell(H _ i(x _ 1,...,x _ j;M))\lt \infty$ với mọi $i\geq 1$ và mọi $j=1,...,n$.
+
+$(2)\Rightarrow(3)$ Điều này là hiển nhiên.
+
+$(3)\Rightarrow(1)$ Để chứng minh $\underline{x}$ là dãy lọc chính quy, ta chứng minh $\ell(0: _ {M _ i}x _ i)\lt \infty$ với mọi $i=1,...,n$, trong đó $M _ i=\dfrac{M}{(x _ 1,...,x _ {i-1})M}$. Thật vậy, Đặt $\underline{x} _ i=x _ 1,...,x _ {i-1}$, từ dãy khớp ngắn
+
+$$0\to\dfrac{H _ 1(\underline{x} _ i,M)}{x _ iH _ 1(\underline{x} _ i,M)}\to H _ 1(K _ \bullet(\underline{x} _ i,M)\otimes K _ \bullet(x _ n))=H _ 1(\underline{x} _ i,M)\to 0: _ {H _ {0}(\underline{x} _ i,M)}x _ i\to 0.$$
+
+ta được  $\ell(H _ 1(\underline{x} _ i,M))\geq\ell(0: _ {H _ {0}(\underline{x} _ i,M)}x _ i)\lt \infty$. Mặt khác 
+$0: _ {H _ {0}(\underline{x} _ i,M)}x _ i=0:{M/(x _ 1,...,x _ {i-1})M}x _ i$. Vậy $\underline{x}$ là dãy lọc chính quy của $M$.
+
+
+</details>
