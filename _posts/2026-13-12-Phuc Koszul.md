@@ -420,7 +420,9 @@ Cho $(R,\mathfrak{m})$ là vành Noether địa phương, $M\neq 0$ và $\underl
 <summary>Chứng minh <span class="proof-hint"></span></summary>
 
 $(1)\Rightarrow(2)$. Đặt $I=(x _ 1,...,x _ n)$, khi đó $\operatorname{grade}(I,M)\geq n$, áp dụng Định lý trên, ta được $H _ i(\underline{x},M)=0$ với mọi $i>0$.
+
 $(2)\Rightarrow(3)$. Hiển nhiên.
+
 $(3)\Rightarrow(1)$. Ta chứng minh mệnh đề bằng quy nạp theo $n$. Với $n=1$, xét $x$ là phần tử trong $\mathfrak{m}$, khi đó
 
    $$H _ 1(x,M)=(0: _ Mx)=0$$
