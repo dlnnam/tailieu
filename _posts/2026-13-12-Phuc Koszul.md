@@ -215,19 +215,43 @@ $$0\to\bigwedge^iL\otimes _ RU\to\bigwedge^iL\otimes _ RM\to\bigwedge^iL\otimes 
 
 Ta xét biểu đồ
 
-$$\begin{tikzcd}
-0\arrow{r}&\bigwedge^iL\otimes _ RU\arrow{r}{\text{id}\otimes _ Rf}\arrow{d}{d^{(n)}\otimes\text{id}}&\bigwedge^iL\otimes _ RM\arrow{r}{\text{id}\otimes _ Rg}\arrow{d}{d^{(n)}\otimes\text{id}}&\bigwedge^iL\otimes _ RN\arrow{r}\arrow{d}{d^{(n)}\otimes\text{id}}& 0\cr 
-0\arrow{r}&\bigwedge^{i-1}L\otimes _ RU\arrow{r}{\text{id}\otimes _ Rf}&\bigwedge^{i-1}L\otimes _ RM\arrow{r}{\text{id}\otimes _ Rg}&\bigwedge^{i-1}L\otimes _ RN\arrow{r}& 0
-\end{tikzcd}$$
+\[
+\begin{array}{ccccccccc}
+0 & \longrightarrow &
+\bigwedge^i L\otimes_R U & \xrightarrow{\mathrm{id}\otimes f} &
+\bigwedge^i L\otimes_R M & \xrightarrow{\mathrm{id}\otimes g} &
+\bigwedge^i L\otimes_R N & \longrightarrow & 0
+\\
+&& \downarrow d^{(i)}\otimes\mathrm{id}
+&& \downarrow d^{(i)}\otimes\mathrm{id}
+&& \downarrow d^{(i)}\otimes\mathrm{id}
+\\
+0 & \longrightarrow &
+\bigwedge^{i-1}L\otimes_R U & \xrightarrow{\mathrm{id}\otimes f} &
+\bigwedge^{i-1}L\otimes_R M & \xrightarrow{\mathrm{id}\otimes g} &
+\bigwedge^{i-1}L\otimes_R N & \longrightarrow & 0
+\end{array}
+\]
 
 Với $e _ 1\wedge\cdots\wedge e _ i\otimes u\in\bigwedge^iL\otimes _ RU$, ta cos
 
-$$\begin{aligned}
-(d^{(n)}\otimes\text{id})((\text{id}\otimes _ Rf)(e _ 1\wedge\cdots\wedge e _ i\otimes u))&=(d^{(n)}\otimes\text{id})(e _ 1\wedge\cdots\wedge e _ i\otimes f(u))\cr 
-&=d^{(n)}(e _ 1\wedge\cdots\wedge e _ i)\otimes f(u)\cr 
-&=(\text{id}\otimes _ Rf)(d^{(n)}\otimes\text{id})(e _ 1\wedge\cdots\wedge e _ i\otimes u)
-\end{aligned}$$
-
+\[
+\begin{aligned}
+& (d^{(i-1)}\otimes\mathrm{id})
+\bigl((\mathrm{id}\otimes f)
+(e_1\wedge\cdots\wedge e_i\otimes u)\bigr)
+\\
+&= (d^{(i-1)}\otimes\mathrm{id})
+(e_1\wedge\cdots\wedge e_i\otimes f(u))
+\\
+&= d^{(i-1)}(e_1\wedge\cdots\wedge e_i)
+\otimes f(u)
+\\
+&= (\mathrm{id}\otimes f)
+\bigl((d^{(i-1)}\otimes\mathrm{id})
+(e_1\wedge\cdots\wedge e_i\otimes u)\bigr).
+\end{aligned}
+\]
 Vậy $(d^{(n)}\otimes\text{id})((\text{id}\otimes _ Rf)=(\text{id}\otimes _ Rf)(d^{(n)}\otimes\text{id})$, tương tự ta được $(d^{(n)}\otimes\text{id})((\text{id}\otimes _ Rg)=(\text{id}\otimes _ Rg)(d^{(n)}\otimes\text{id})$, tức biểu đồ trên giao hoán. Do đó ta có dãy khớp các phức
 
 $$0\to K _ \bullet(\underline{x},U)\to K _ \bullet(\underline{x},M)\to K _ \bullet(\underline{x},N).$$
