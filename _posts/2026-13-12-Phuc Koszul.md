@@ -1,5 +1,5 @@
 ---
-title: "\Huge Phức Koszul"
+title: "Phức Koszul"
 date: 2026-12-31
 category: "Lý thuyết Đại số giao hoán"
 tags: ["commutative algebra", "Koszul complex", "Regular sequence"]
