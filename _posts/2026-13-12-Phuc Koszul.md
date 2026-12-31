@@ -1,8 +1,8 @@
 ---
-title: "Phức Koszul"
-date: 2026-12-26
+title: "\Huge Phức Koszul"
+date: 2026-12-31
 category: "Lý thuyết Đại số giao hoán"
-tags: ["commutative algebra","Phức Koszul"]
+tags: ["commutative algebra", "Koszul complex", "Regular sequence"]
 excerpt: ""
 featured: true
 ---
@@ -189,3 +189,234 @@ $$\begin{tikzcd}
 Từ biểu đồ trên, ta thu được đồng cấu tự nhiên $H _ i(\underline{x},M)\to\text{Tor}^R _ i(R/I,M)$. Tương tự, tác động hàm tử $\text{Hom} _ R(-M)$ ta được điều phải chứng minh.
 
 </details>
+
+<div class="env env-proposition" markdown="1">
+
+Cho $R$ là vành, $\underline{x}=x _ 1,...,x _ n$ là dãy các phần tử trong $R$ và $0\to U\to M\to N\to 0$ là dãy khớp ngắn các $R-$module. Khi đó dãy
+
+$$0\to K _ \bullet(\underline{x},U)\to K _ \bullet(\underline{x},M)\to K _ \bullet(\underline{x},N)$$
+
+là dãy khớp ngắn các phức. Hơn nữa, ta có dãy khớp dài các đồng điều
+
+$$\cdots\to H _ i(\underline{x},U)\to H _ i(\underline{x},M)\to H _ i(\underline{x},N)\to H _ {i-1}(\underline{x},U)\to\cdots$$
+
+</div>
+
+<details class="env env-proof" data-collapsible-proof markdown="1">
+<summary>Chứng minh <span class="proof-hint"></span></summary>
+
+Với $L$ là module tự do với cơ sở $e _ 1,...,e _ n$ và $\underline{x}$ là dãy các phần tử trong $R$, xét
+
+$$K _ \bullet(\underline{x}):0\to\bigwedge^nL\to\bigwedge^{n-1}L\to\cdots\to\bigwedge^2L\to L\to R\to0$$
+
+Vì $\bigwedge^iL$ là $R-$module tự do với mọi $i\geq0$, do đó $\bigwedge^iL$ là $R-$module phẳng, tác động hàm tử $\bigwedge^iL\otimes _ R-$ vào dãy khớp ta thu được các dãy khớp ngắn
+
+$$0\to\bigwedge^iL\otimes _ RU\to\bigwedge^iL\otimes _ RM\to\bigwedge^iL\otimes _ RN\to 0$$
+
+Ta xét biểu đồ
+
+$$\begin{tikzcd}
+0\arrow{r}&\bigwedge^iL\otimes _ RU\arrow{r}{\text{id}\otimes _ Rf}\arrow{d}{d^{(n)}\otimes\text{id}}&\bigwedge^iL\otimes _ RM\arrow{r}{\text{id}\otimes _ Rg}\arrow{d}{d^{(n)}\otimes\text{id}}&\bigwedge^iL\otimes _ RN\arrow{r}\arrow{d}{d^{(n)}\otimes\text{id}}& 0\cr 
+0\arrow{r}&\bigwedge^{i-1}L\otimes _ RU\arrow{r}{\text{id}\otimes _ Rf}&\bigwedge^{i-1}L\otimes _ RM\arrow{r}{\text{id}\otimes _ Rg}&\bigwedge^{i-1}L\otimes _ RN\arrow{r}& 0
+\end{tikzcd}$$
+
+Với $e _ 1\wedge\cdots\wedge e _ i\otimes u\in\bigwedge^iL\otimes _ RU$, ta cos
+
+$$\begin{aligned}
+(d^{(n)}\otimes\text{id})((\text{id}\otimes _ Rf)(e _ 1\wedge\cdots\wedge e _ i\otimes u))&=(d^{(n)}\otimes\text{id})(e _ 1\wedge\cdots\wedge e _ i\otimes f(u))\cr 
+&=d^{(n)}(e _ 1\wedge\cdots\wedge e _ i)\otimes f(u)\cr 
+&=(\text{id}\otimes _ Rf)(d^{(n)}\otimes\text{id})(e _ 1\wedge\cdots\wedge e _ i\otimes u)
+\end{aligned}$$
+
+Vậy $(d^{(n)}\otimes\text{id})((\text{id}\otimes _ Rf)=(\text{id}\otimes _ Rf)(d^{(n)}\otimes\text{id})$, tương tự ta được $(d^{(n)}\otimes\text{id})((\text{id}\otimes _ Rg)=(\text{id}\otimes _ Rg)(d^{(n)}\otimes\text{id})$, tức biểu đồ trên giao hoán. Do đó ta có dãy khớp các phức
+
+$$0\to K _ \bullet(\underline{x},U)\to K _ \bullet(\underline{x},M)\to K _ \bullet(\underline{x},N).$$
+
+Hơn nữa, từ dãy khớp ngắn các phức, ta thu được dãy khớp dài các đồng điều
+
+$$\cdots\to H _ i(\underline{x},U)\to H _ i(\underline{x},M)\to H _ i(\underline{x},N)\to H _ {i-1}(\underline{x},U)\to\cdots$$
+
+</details>
+
+<div class="env env-example" markdown="1">
+
+Cho $R$ là một vành và $\underline{x}=x _ 1,x _ 2$ là dãy các phần tử trong $R$, $L=Re _ 1\oplus Re _ 2$ là một $R-$module tự do, $f:L\to R,e _ i\mapsto x _ i$ và $M$ là $R-$module. Ta có $\bigwedge^2L=R(e _ 1\wedge e _ 2),\bigwedge^1L=L$, do đó ta có phức Koszul của $\underline{x}$
+
+$$0\to\bigwedge^2L\xrightarrow{d^{(2)}}L\xrightarrow{f}R\to0,$$
+
+trong đó 
+
+$$d^2(e _ 1\wedge e _ 2)=f(e _ 1)e _ 2-f(e _ 2)e _ 1=x _ 1e _ 2-x _ 2e _ 1.$$
+
+Tác động hàm tử $-\otimes _ RM$ vào phức trên, ta thu được phức
+
+$$0\to\bigwedge^2L\otimes _ RM\xrightarrow{d^{(2)}\otimes _ RM}L\otimes _ RM\xrightarrow{f}M\to0$$
+
+Vì $L\cong R^2$ và $\bigwedge^2L\cong R$, do đó từ phức trên, ta thu được phức
+
+$$0\to M\xrightarrow{d^{(2)}}M^2\xrightarrow{d^{(1)}}M\to 0,$$
+
+trong đó $d^{(2)}(m)=(-x _ 2m,x _ 1m)$ và $d^{(1)}(m _ 1,m _ 2)=x _ 1m _ 1+x _ 2m _ 2$. Đặt $I=(x _ 1,x _ 2)$, khi đó
+
+$$\begin{aligned}
+&H _ 0(\underline{x},M)=\dfrac{\text{Ker}(M\to 0)}{\text{Im}d^{(1)}}=\dfrac{M}{\lbrace x _ 1m _ 1+x _ 2m _ 2\mid m _ 1,m _ 2\in M\rbrace }=\dfrac{M}{IM},\cr 
+&H _ 1(\underline{x},M)=\dfrac{\text{Ker}d^{(1)}}{\text{Im}d _ 2}=\dfrac{\lbrace (m _ 1,m _ 2)\in M^2\mid x _ 1m _ 1+x _ 2m _ 2=0\rbrace }{\lbrace (-x _ 2m,x _ 1m)\in M^2\mid m\in M\rbrace },\cr 
+&H _ 2(\underline{x},M)=\dfrac{\text{Ker}d^{(2)}}{\text{Im}(0,M)}=\text{Ker}d^{(2)}=\lbrace m\in M\mid(-x _ 2m,x _ 1m)=(0,0)\rbrace .
+\end{aligned}$$
+
+- Với $a=x _ 1r _ 1+x _ 2r _ 2\in I$, rõ ràng $aH _ 0(\underline{x},M)=0$. Với mỗi $\overline{(m _ 1,m _ 2)}\in H _ 1(\underline{x},M)$, ta có
+
+   $$a\overline{(m _ 1,m _ 2)}=\overline{(am _ 1,am _ 2)}$$
+
+   Vì $(m _ 1,m _ 2)\in\text{Ker}d^{(1)}$ nên $x _ 1m _ 1=-x _ 2m _ 2$. Do đó
+
+   $$\begin{aligned}
+   am _ 1&=r _ 1x _ 1m _ 1+r _ 2x _ 2m _ 1=-x _ 2r _ 1m _ 2+x _ 2r _ 2m _ 1=-x _ 2(r _ 1m _ 2-r _ 2m _ 1),\cr 
+   am _ 2&=r _ 1x _ 1m _ 2+r _ 2x _ 2m _ 2=x _ 1r _ 1m _ 2-x _ 1r _ 2m _ 1=x _ 1(r _ 1m _ 2-r _ 2m _ 1).
+   \end{aligned}$$
+
+   Đặt $m=r _ 1m _ 2-r _ 2m _ 1\in M$, ta được
+
+   $$(am _ 1,am _ 2)=(-x _ 2m,x _ 1m)=d^{(2)}(m)\in\text{Im}d^{(2)},$$
+
+   suy ra $a\overline{(m _ 1,m _ 2)}=0$. Vậy $aH _ 1(\underline{x},M)=0$. Cuối cùng, với $m\in H _ 2(\underline{x},M)$, ta có $x _ 1m=x _ 2m=0$, do đó
+
+   $$am=r _ 1x _ 1m+r _ 2x _ 2m=0.$$
+
+   Vậy $aH _ 2(\underline{x},M)=0$, điều này kéo theo $IH _ i(\underline{x},M)=0$ với mọi $i=1,2$.
+- Nếu $\underline{x}=x _ 1,x _ 2$ là $M-$dãy, khi đó $(-x _ 2m,x _ 1m)=(0,0)$ kéo theo $m=0$, hay $H _ 2(\underline{x},M)=0$. Hơn nữa, từ 
+
+   $$x _ 1m _ 1+x _ 2m _ 2=0\Rightarrow x _ 2m _ 2\in(x _ 1)M\Rightarrow m _ 2\in x _ 1M\Rightarrow m _ 1=-x _ 2m _ 1',m _ 2=x _ 1m _ 1'$$
+
+   Do đó $H _ 1(\underline{x},M)=0$. Điều này kéo theo nếu $x _ 1,x _ 2$ là $M-$dãy thì $H _ i(\underline{x},M)=0$ với mọi $i=1,2$.
+
+</div>
+
+## Đồng điều Koszul và bậc
+
+Trong mục này, ta xét $R$ là vành Noether, $I$ là ideal của $R$ sinh bởi dãy $\underline{x}=x _ 1,...,x _ n$ và $M$ là $R-$module hữu hạn sinh. Phức Koszul đóng vai trò quan trọng, là công cụ giúp đo bậc của $I$ trên $M$. 
+
+<div class="env env-proposition" markdown="1">
+
+Cho $R$ là vành và $I$ là ideal sinh bởi dãy $\underline{x}=x _ 1,...,x _ n$. Khi đó $IH _ i(\underline{x},M)=0$ với mọi $i$.
+
+</div>
+
+<details class="env env-proof" data-collapsible-proof markdown="1">
+<summary>Chứng minh <span class="proof-hint"></span></summary>
+
+Giả sử $L$ là $R-$module tự do với cơ sở $e _ 1,...,e _ n$ và $f:L\to R$ là $R-$đồng cấu xác định bởi $f(e _ i)=x _ i$. Phức Koszul của $\underline{x}$ với hệ số trên $M$ có dạng
+
+$$K _ \bullet(f)\otimes _ RM:0\to\bigwedge^nL\otimes _ RM\to\cdots\to\bigwedge^2L\otimes _ RM\xrightarrow{d^{(2)} _ f}L\otimes _ RM\xrightarrow{f} M\to 0.$$
+
+Xét $H _ i(\underline{x},M)=\dfrac{\text{Ker}(d^{i}\otimes _ RM)}{\text{Im}(d^{i+1}\otimes _ RM)}$, để chứng minh $IH _ i(\underline{x},M)=0$, ta chứng minh $x _ jH _ i(\underline{x},M)=0$ với mọi $j=1,...,n$. Thật vậy, với mỗi $\overline{z}=z+\text{Im}(d^{i+1}\otimes _ RM)$ trong đó $z\in\text{Ker}(d^{i}\otimes _ RM)\subseteq\bigwedge^iL\otimes _ RM$. Vì $z\otimes _ RM\in\bigwedge^iL\otimes _ RM$, do đó $e _ j\wedge z\in\bigwedge^{i+1}L$. Hơn nữa
+
+$$\begin{aligned}
+(d^{(i+1)}\otimes _ RM)((e _ j\wedge z)\otimes _ RM)&=d^{(i+1)}(e _ j\wedge z)\otimes _ Rm\cr 
+&=(x _ jz-e _ jd^{(i)}(z))\otimes _ Rm=x _ j(z\otimes _ Rm)\in\text{Im}(d^{i+1}\otimes _ RM).
+\end{aligned}$$
+
+Điều này kéo theo $x _ j(z\otimes _ Rm)=0$, hay $IH _ i(\underline{x},M)=0$ với mọi $I$.
+
+</details>
+
+Cho $R$ là một vành, $x\in R$ là một phần tử của $R$, ta có phức Koszul của $x$ dạng
+
+$$0\to R\xrightarrow{f}R\to0$$
+
+trong đó $f(r)=xr$. Giả sử 
+
+$$C _ \bullet:\cdots\to C _ n\xrightarrow{d _ n}C _ {n-1}\to\cdots\to C _ 2\xrightarrow{d _ 2}C _ 1\xrightarrow{d _ 1}C _ 0\to0$$
+
+là một phức. Xét tích $C _ \bullet\otimes K _ \bullet(\underline{x})$, với mỗi $n$, khi đó
+
+$$(C _ \bullet\otimes K _ \bullet(\underline{x})) _ n=(C _ n\otimes R)\oplus(C _ {n-1}\otimes R)=C _ n\oplus C _ {n-1}.$$
+
+Vậy với mỗi $n$, ta có dãy khớp ngắn
+
+$$0\to C _ n\to C _ n\otimes C _ {n-1}\to C _ {n-1}\to0,$$
+
+điều này kéo theo ta có dãy khớp các phức
+
+$$0\to C _ \bullet\to(C _ \bullet\otimes K _ \bullet(x))\to C _ \bullet(-1)\to 0$$
+
+Dãy khớp ngắn các phức cho ta dãy khớp dài các đồng điều
+
+$$\cdots\to H _ i(C _ \bullet)\to H _ i(C _ \bullet\otimes K _ \bullet(x))\to H _ {i-1}(C _ \bullet)\xrightarrow{\pm x}H _ {i-1}(C _ \bullet)\to\cdots$$
+
+Từ đó ta có mệnh đề sau.
+
+<div class="env env-proposition" markdown="1">
+
+Cho $R$ là một vành, $x\in R$ là một phần tử của $R$ và $C _ \bullet$ là một phức. Khi đó, với mỗi $i$, ta có dãy khớp ngắn các đồng điều
+
+$$0\to\dfrac{H _ i(C _ \bullet)}{xH _ i(C _ \bullet)}\to H _ i(C _ \bullet\otimes K _ \bullet(x))\to 0: _ {H _ {i-1}(C _ \bullet)}x\to 0.$$
+
+</div>
+
+<div class="env env-theorem" markdown="1">
+
+Cho $R$ là vành Noether, $I$ là ideal sinh bởi $\underline{x}=x _ 1,...,x _ n$, $M\neq0$ là $R-$module thỏa mãn $IM\neq M$. Giả sử $k=\text{grade}(I,M)$. Khi đó $H _ i(\underline{x},M)=0$ với mọi $i>n-k$ và 
+
+$$H _ {n-k}(\underline{x},M)\cong\text{Ext}^k _ R(R/I,M).$$
+
+</div>
+
+<details class="env env-proof" data-collapsible-proof markdown="1">
+<summary>Chứng minh <span class="proof-hint"></span></summary>
+
+Ta chứng minh định lý bằng quy nạp theo $k$. Với $k=0$, khi đó $H _ i(\underline{x},M)=0$ với mọi $i>n$ là tầm thường. Với $k>0$, gọi $y$ là phần tử $M-$chính quy, từ dãy khớp ngắn
+
+$$0\to M\xrightarrow{y}M\to M/xM\to 0$$
+
+ta có dãy khớp dài các đồng điều Koszul
+
+$$\cdots H _ i(\underline{x},M)\to H _ i(\underline{x},M)\to H _ i(\underline{x},M/xM)\to H _ {i-1}(\underline{x},M)\xrightarrow{y} H _ {i-1}(\underline{x},M)\to\cdots$$
+
+Vì $y\in I$ nên $yH _ i(\underline{x},M)=0$ với mọi $i$. Do đó với mỗi $i$, ta thu được dãy khớp ngắn
+
+$$0\to H _ i(\underline{x},M)\to H _ i(\underline{x},M/xM)\to H _ {i-1}(\underline{x},M)\to 0.$$
+
+Vì $\text{grade}(I,M/yM)=\text{grade}(I,M)-1$, áp dụng giả thiết quy nạp cho $M/yM$, ta được $H _ {n-k+1}(\underline{x},M/yM)=0$ với mọi $i>n-k+1$ và 
+
+$$H _ {n-k+1}(\underline{x},M/yM)\cong\text{Ext}^{k-1} _ R(R/I,M/yM).$$
+
+Vậy $H _ i(\underline{x},M)=0$ với mọi $i>n-k$. Hơn nữa
+
+$$H _ {n-k}(\underline{x},M)\cong H _ {n-k+1}(\underline{x},M/yM)\cong\text{Ext}^{k-1} _ R(R/I,M/yM)\cong\text{Ext}^k _ R(\underline{x},M).$$
+
+</details>
+
+<div class="env env-corollary" markdown="1">
+
+Cho $(R,\mathfrak{m})$ là vành Noether địa phương, $M\neq 0$ và $\underline{x}=x _ 1,...,x _ n\in\mathfrak{m}$. Các phát biểu sau đây là tương đương nhau:
+
+1. $\underline{x}$ là $M-$dãy;
+2. $H _ i(\underline{x},M)=0$ với mọi $i\geq1$;
+3. $H _ 1(\underline{x},M)=0$.
+
+<details class="env env-proof" data-collapsible-proof markdown="1">
+<summary>Chứng minh <span class="proof-hint"></span></summary>
+
+\begin{description}
+
+- Đặt $I=(x _ 1,...,x _ n)$, khi đó $\text{grade}(I,M)\geq n$, áp dụng Định lý trên, ta được $H _ i(\underline{x},M)=0$ với mọi $i>0$.
+
+- Hiển nhiên.
+
+- Ta chứng minh mệnh đề bằng quy nạp theo $n$. Với $n=1$, xét $x$ là phần tử trong $\mathfrak{m}$, khi đó
+
+$$H _ 1(x,M)=(0: _ Mx)=0$$
+
+Điều này kéo theo $x$ là phần tử $M-$chính quy.
+
+Với $n>1$, giả sử mệnh đề đúng với $n-1$. Xét $\underline{x}=x _ 1,...,x _ n$ là $M-$dãy, đặt $\underline{x'}=x _ 1,...,x _ {n-1}$. Áp dụng Mệnh đề, $C _ \bullet$ là phức Koszul của $\underline{x'}$, ta có dãy khớp
+
+$$0\to\dfrac{H _ 1(\underline{x'},M)}{x _ nH _ 1(\underline{x'},M)}\to H _ 1(K _ \bullet(\underline{x'},M)\otimes K _ \bullet(x _ n))=H _ 1(\underline{x},M)\to 0: _ {H _ {0}(\underline{x'},M)}x _ n\to 0.$$
+
+Vì $H _ 1(\underline{x},M)=0$, khi đó $H _ 1(\underline{x'},M)=x _ nH _ 1(\underline{x'},M)$ và $x _ n$ là phần tử $M/\underline{x'}M$ chính quy. Vì $x _ n\in\mathfrak{m}$, áp dụng Bổ đề Nakayama, $H _ 1(\underline{x'},M)=0$. Áp dụng giả thiết quy nạp, $\underline{x'}$ là $M-$dãy. Vậy $\underline{x}$ là $M-$dãy.
+\end{description}
+
+</details>
+
+</div>
