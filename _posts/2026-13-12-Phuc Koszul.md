@@ -65,22 +65,22 @@ $$d^{(n)} _ f(x _ 1\wedge...\wedge x _ n)=\sum\limits _ {i=1}^n(-1)^{i+1}f(x _ i
 trong đó $\hat{x _ i}$ là bỏ phần tử $x _ i$ ra tích ngoài, xác định một đồng cấu $R-$đồng cấu. Hơn nữa
 
 $$\begin{aligned}
-(d^{(n-1)} _ f\circ d^{(n)} _ f)(x _ 1\wedge...\wedge x _ n)&=\sum\limits _ {i=1}^n(-1)^{i+1}f(x _ i)d^{(n-1)} _ f(x _ 1\wedge\cdots\wedge\hat{x _ i}\wedge\cdots\wedge x _ n)\cr 
+(d^{(n-1)} _ f\circ d^{(n)} _ f)(x _ 1\wedge...\wedge x _ n)&=\sum\limits _ {i=1}^n(-1)^{i+1}f(x _ i)d^{(n-1)} _ f(x _ 1\wedge\cdots\wedge\hat{x _ i}\wedge\cdots\wedge x _ n)\\ 
 &=\sum _ {1\le i\lt j\le n}
 \left[(-1)^{i+j+1}f(x _ i)f(x _ j)
 +(-1)^{i+j+2}f(x _ j)f(x _ i)\right]
 x _ 1\wedge\cdots\widehat{x _ i}
-\cdots\widehat{x _ j}\cdots\wedge x _ n\cr 
+\cdots\widehat{x _ j}\cdots\wedge x _ n\\ 
 &=0.
 \end{aligned}$$
 
 và
 
 $$\begin{aligned}
-&d^{(n+m)} _ f(x _ 1\wedge\cdots\wedge x _ n\wedge y _ 1\wedge\cdots\wedge y _ m)\cr 
-=&\sum\limits _ {i=1}(-1)^{i+1}f(x _ i)x _ 1\wedge\cdots\wedge\hat{x _ i}\wedge\cdots\wedge x _ n\wedge y _ 1\wedge\cdots\wedge y _ m+\sum\limits _ {j=1}(-1)^{j+1}f(y _ j)x _ 1\wedge\cdots\wedge x _ n\wedge y _ 1\wedge\cdots\wedge\hat{y _ j}\wedge\cdots\wedge y _ m\cr 
-=&d^{ {(n)}} _ f(x _ 1\wedge\cdots\wedge x _ n)\wedge y _ 1\wedge\cdots\wedge y _ m+(-1)^{\deg x}\sum\limits _ {j=1}(-1)^{j+1}f(y _ j)y _ 1\wedge\cdots\wedge\hat{y _ j}\wedge\cdots\wedge y _ m\wedge x _ 1\wedge\cdots\wedge x _ n\cr 
-=& d^{ {(n)}} _ f(x _ 1\wedge\cdots\wedge x _ n)\wedge y _ 1\wedge\cdots\wedge y _ m+(-1)^{\deg x}x _ 1\wedge\cdots\wedge x _ n\wedge d^{(m)} _ f(y _ 1\wedge\cdots\wedge y _ m)
+&d^{(n+m)} _ f(x _ 1\wedge\cdots\wedge x _ n\wedge y _ 1\wedge\cdots\wedge y _ m)\\ 
+=&\sum\limits _ {i=1}(-1)^{i+1}f(x _ i)x _ 1\wedge\cdots\wedge\hat{x _ i}\wedge\cdots\wedge x _ n\wedge y _ 1\wedge\cdots\wedge y _ m+\sum\limits _ {j=1}(-1)^{j+1}f(y _ j)x _ 1\wedge\cdots\wedge x _ n\wedge y _ 1\wedge\cdots\wedge\hat{y _ j}\wedge\cdots\wedge y _ m\\ 
+=&d^{(n)} _ f(x _ 1\wedge\cdots\wedge x _ n)\wedge y _ 1\wedge\cdots\wedge y _ m+(-1)^{\deg x}\sum\limits _ {j=1}(-1)^{j+1}f(y _ j)y _ 1\wedge\cdots\wedge\hat{y _ j}\wedge\cdots\wedge y _ m\wedge x _ 1\wedge\cdots\wedge x _ n\\ 
+=& d^{(n)} _ f(x _ 1\wedge\cdots\wedge x _ n)\wedge y _ 1\wedge\cdots\wedge y _ m+(-1)^{\deg x}x _ 1\wedge\cdots\wedge x _ n\wedge d^{(m)} _ f(y _ 1\wedge\cdots\wedge y _ m)
 \end{aligned}$$
 
 Vậy ta thu được phức
@@ -111,12 +111,12 @@ Cho $K _ \bullet(f)$ là phức Koszul của $f$ và $K _ \bullet(f)\otimes _ RM
 
 1. Đồng điều 
 
-   $$H _ n(f)=\dfrac{\text{Ker}d^{(n)} _ f}{\text{Im}d^{(n+1)} _ f}$$
+   $$H _ n(f)=\dfrac{\operatorname{Ker}d^{(n)} _ f}{\operatorname{Im}d^{(n+1)} _ f}$$
 
    được gọi là *đồng điều Koszul thứ $n$ của $f$*.
 2. Đồng điều 
 
-   $$H _ n(f,M)=\dfrac{\text{Ker}d^{(n)} _ {f,M}}{\text{Im}d^{(n+1)} _ {f,M}}$$
+   $$H _ n(f,M)=\dfrac{\operatorname{Ker}d^{(n)} _ {f,M}}{\operatorname{Im}d^{(n+1)} _ {f,M}}$$
 
    được gọi là *đồng điều Koszul thứ $n$ của $f$ với hệ số trên $M$*.
 
@@ -158,9 +158,9 @@ $$K _ \bullet(\underline{x})\cong K _ \bullet(x _ 1)\otimes\cdots\otimes K _ \bu
 
 Cho $R$ là vành và $\underline{x}=x _ 1,...,x _ n$ là dãy các phần tử trong $R$. Đặt $I=(x _ 1,...,x _ n)$, khi đó tồn tại các đồng cấu tự nhiên
 
-$$H _ i(\underline{x},M)\to\text{Tor}^R _ i(R/I,M)\quad\text{và}\quad\text{Ext}^i _ R(R/I,M)\to H^i(\underline{x},M),$$
+$$H _ i(\underline{x},M)\to\operatorname{Tor}^R _ i(R/I,M)\quad\text{và}\quad\operatorname{Ext}^i _ R(R/I,M)\to H^i(\underline{x},M),$$
 
-trong đó $H^i(\underline{x},M)$ là đối đồng điều bậc $i$ của $\text{Hom} _ R(K _ \bullet(\underline{x}),M)$.
+trong đó $H^i(\underline{x},M)$ là đối đồng điều bậc $i$ của $\operatorname{Hom} _ R(K _ \bullet(\underline{x}),M)$.
 
 </div>
 
@@ -171,22 +171,27 @@ Với $L$ là module tự do với cơ sở $e _ 1,...,e _ n$ và $\underline{x}
 
 $$K _ \bullet(\underline{x}):0\to\bigwedge^nL\to\bigwedge^{n-1}L\to\cdots\to\bigwedge^2L\to L\to R\to0$$
 
-là phức Koszul của $\underline{x}$. Lấy $F _ \bullet$ là một giải xạ ảnh của $R/I$, vì $\bigwedge^iL$ là các $R-$module tự do và $H^0(\underline{x})=R/\text{Im}(L\to R)=R/I$, do đó tồn tại một đồng cấu phức
-$\varphi:K _ \bullet(\underline{x})\to F _ \bullet$
+là phức Koszul của $\underline{x}$. Lấy $F _ \bullet$ là một giải xạ ảnh của $R/I$, vì $\bigwedge^iL$ là các $R-$module tự do và $H^0(\underline{x})=R/\operatorname{Im}(L\to R)=R/I$, do đó tồn tại một đồng cấu phức $\varphi:K _ \bullet(\underline{x})\to F _ \bullet$
 
-$$\begin{tikzcd}
-\cdots \arrow[r] &\bigwedge^2L\arrow[r, "d^{(2)}"] \arrow[d, "\varphi _ 2"'] & L \arrow[r, "d^{(1)}"] \arrow[d, "\varphi _ 1"'] & R \arrow[r, "\varepsilon"] \arrow[d, "\varphi _ 0"'] & R/I \arrow[r] \arrow[d, "\operatorname{id} _ {R/I}"] & 0 \cr 
-\cdots \arrow[r] & F _ 2 \arrow[r, "\partial _ 2"'] & F _ 1 \arrow[r, "\partial _ 1"'] & F _ 0 \arrow[r, "\eta"'] & R/I \arrow[r] & 0
-\end{tikzcd}$$
+$$
+\begin{array}{ccccccccccc}
+\cdots & \xrightarrow{\;} & \bigwedge^2 L & \xrightarrow{d^{(2)}} & L & \xrightarrow{d^{(1)}} & R & \xrightarrow{\varepsilon} & R/I & \xrightarrow{\;} & 0 \\
+& & \downarrow \varphi_2 & & \downarrow \varphi_1 & & \downarrow \varphi_0 & & \downarrow \operatorname{id}_{R/I} & & \\
+\cdots & \xrightarrow{\;} & F_2 & \xrightarrow{\partial_2} & F_1 & \xrightarrow{\partial_1} & F_0 & \xrightarrow{\eta} & R/I & \xrightarrow{\;} & 0
+\end{array}
+$$
 
 là ánh xạ nâng của $R/I$. Tác động hàm tử $-\otimes _ RM$ vào biểu đồ trên, ta thu được biểu đồ giao hoán:
 
-$$\begin{tikzcd}
-\cdots \arrow[r] &\bigwedge^2L\otimes _ RM\arrow[r, "d^{(2)}\otimes _ RM"] \arrow[d, "\varphi _ 2\otimes _ RM"'] & L\otimes _ RM \arrow[r, "d^{(1)}\otimes _ RM"] \arrow[d, "\varphi _ 1\otimes _ RM"'] & M \arrow[r, "\varepsilon\otimes _ RM"] \arrow[d, "\varphi _ 0"'] & M/IM \arrow[r] \arrow[d, "\operatorname{id} _ {M/IM}"] & 0 \cr 
-\cdots \arrow[r] & F _ 2\otimes _ RM \arrow[r, "\partial _ 2\otimes _ RM"'] & F _ 1\otimes _ RM \arrow[r, "\partial _ 1\otimes _ RM"'] & F _ 0\otimes _ RM \arrow[r, "\eta"'] & M/IM \arrow[r] & 0
-\end{tikzcd}$$
+$$
+\begin{array}{ccccccccccc}
+\cdots & \xrightarrow{\;} & \bigwedge^2 L\otimes_R M & \xrightarrow{d^{(2)}\otimes_R M} & L\otimes_R M & \xrightarrow{d^{(1)}\otimes_R M} & M & \xrightarrow{\varepsilon\otimes_R M} & M/IM & \xrightarrow{\;} & 0 \\
+& & \downarrow \varphi_2\otimes_R M & & \downarrow \varphi_1\otimes_R M & & \downarrow \varphi_0 & & \downarrow \operatorname{id}_{M/IM} & & \\
+\cdots & \xrightarrow{\;} & F_2\otimes_R M & \xrightarrow{\partial_2\otimes_R M} & F_1\otimes_R M & \xrightarrow{\partial_1\otimes_R M} & F_0\otimes_R M & \xrightarrow{\eta} & M/IM & \xrightarrow{\;} & 0
+\end{array}
+$$
 
-Từ biểu đồ trên, ta thu được đồng cấu tự nhiên $H _ i(\underline{x},M)\to\text{Tor}^R _ i(R/I,M)$. Tương tự, tác động hàm tử $\text{Hom} _ R(-M)$ ta được điều phải chứng minh.
+Từ biểu đồ trên, ta thu được đồng cấu tự nhiên $H _ i(\underline{x},M)\to\operatorname{Tor}^R _ i(R/I,M)$. Tương tự, tác động hàm tử $\operatorname{Hom} _ R(-,M)$ ta được điều phải chứng minh.
 
 </details>
 
@@ -215,27 +220,17 @@ $$0\to\bigwedge^iL\otimes _ RU\to\bigwedge^iL\otimes _ RM\to\bigwedge^iL\otimes 
 
 Ta xét biểu đồ
 
-\[
+$$
 \begin{array}{ccccccccc}
-0 & \longrightarrow &
-\bigwedge^i L\otimes_R U & \xrightarrow{\mathrm{id}\otimes f} &
-\bigwedge^i L\otimes_R M & \xrightarrow{\mathrm{id}\otimes g} &
-\bigwedge^i L\otimes_R N & \longrightarrow & 0
-\\
-&& \downarrow d^{(i)}\otimes\mathrm{id}
-&& \downarrow d^{(i)}\otimes\mathrm{id}
-&& \downarrow d^{(i)}\otimes\mathrm{id}
-\\
-0 & \longrightarrow &
-\bigwedge^{i-1}L\otimes_R U & \xrightarrow{\mathrm{id}\otimes f} &
-\bigwedge^{i-1}L\otimes_R M & \xrightarrow{\mathrm{id}\otimes g} &
-\bigwedge^{i-1}L\otimes_R N & \longrightarrow & 0
+0 & \xrightarrow{\;} & \bigwedge^i L\otimes_R U & \xrightarrow{\mathrm{id}\otimes_R f} & \bigwedge^i L\otimes_R M & \xrightarrow{\mathrm{id}\otimes_R g} & \bigwedge^i L\otimes_R N & \xrightarrow{\;} & 0 \\
+& & \downarrow d^{(n)}\otimes\mathrm{id} & & \downarrow d^{(n)}\otimes\mathrm{id} & & \downarrow d^{(n)}\otimes\mathrm{id} & & \\
+0 & \xrightarrow{\;} & \bigwedge^{i-1}L\otimes_R U & \xrightarrow{\mathrm{id}\otimes_R f} & \bigwedge^{i-1}L\otimes_R M & \xrightarrow{\mathrm{id}\otimes_R g} & \bigwedge^{i-1}L\otimes_R N & \xrightarrow{\;} & 0
 \end{array}
-\]
+$$
 
-Với $e _ 1\wedge\cdots\wedge e _ i\otimes u\in\bigwedge^iL\otimes _ RU$, ta cos
+Với $e _ 1\wedge\cdots\wedge e _ i\otimes u\in\bigwedge^iL\otimes _ RU$, ta có
 
-\[
+$$
 \begin{aligned}
 & (d^{(i-1)}\otimes\mathrm{id})
 \bigl((\mathrm{id}\otimes f)
@@ -251,8 +246,9 @@ Với $e _ 1\wedge\cdots\wedge e _ i\otimes u\in\bigwedge^iL\otimes _ RU$, ta co
 \bigl((d^{(i-1)}\otimes\mathrm{id})
 (e_1\wedge\cdots\wedge e_i\otimes u)\bigr).
 \end{aligned}
-\]
-Vậy $(d^{(n)}\otimes\text{id})((\text{id}\otimes _ Rf)=(\text{id}\otimes _ Rf)(d^{(n)}\otimes\text{id})$, tương tự ta được $(d^{(n)}\otimes\text{id})((\text{id}\otimes _ Rg)=(\text{id}\otimes _ Rg)(d^{(n)}\otimes\text{id})$, tức biểu đồ trên giao hoán. Do đó ta có dãy khớp các phức
+$$
+
+Vậy $(d^{(n)}\otimes\operatorname{id})(\operatorname{id}\otimes _ Rf)=(\operatorname{id}\otimes _ Rf)(d^{(n)}\otimes\operatorname{id})$, tương tự ta được $(d^{(n)}\otimes\operatorname{id})(\operatorname{id}\otimes _ Rg)=(\operatorname{id}\otimes _ Rg)(d^{(n)}\otimes\operatorname{id})$, tức biểu đồ trên giao hoán. Do đó ta có dãy khớp các phức
 
 $$0\to K _ \bullet(\underline{x},U)\to K _ \bullet(\underline{x},M)\to K _ \bullet(\underline{x},N).$$
 
@@ -283,25 +279,25 @@ $$0\to M\xrightarrow{d^{(2)}}M^2\xrightarrow{d^{(1)}}M\to 0,$$
 trong đó $d^{(2)}(m)=(-x _ 2m,x _ 1m)$ và $d^{(1)}(m _ 1,m _ 2)=x _ 1m _ 1+x _ 2m _ 2$. Đặt $I=(x _ 1,x _ 2)$, khi đó
 
 $$\begin{aligned}
-&H _ 0(\underline{x},M)=\dfrac{\text{Ker}(M\to 0)}{\text{Im}d^{(1)}}=\dfrac{M}{\lbrace x _ 1m _ 1+x _ 2m _ 2\mid m _ 1,m _ 2\in M\rbrace }=\dfrac{M}{IM},\cr 
-&H _ 1(\underline{x},M)=\dfrac{\text{Ker}d^{(1)}}{\text{Im}d _ 2}=\dfrac{\lbrace (m _ 1,m _ 2)\in M^2\mid x _ 1m _ 1+x _ 2m _ 2=0\rbrace }{\lbrace (-x _ 2m,x _ 1m)\in M^2\mid m\in M\rbrace },\cr 
-&H _ 2(\underline{x},M)=\dfrac{\text{Ker}d^{(2)}}{\text{Im}(0,M)}=\text{Ker}d^{(2)}=\lbrace m\in M\mid(-x _ 2m,x _ 1m)=(0,0)\rbrace .
+&H _ 0(\underline{x},M)=\dfrac{\operatorname{Ker}(M\to 0)}{\operatorname{Im}d^{(1)}}=\dfrac{M}{\lbrace x _ 1m _ 1+x _ 2m _ 2\mid m _ 1,m _ 2\in M\rbrace }=\dfrac{M}{IM},\\ 
+&H _ 1(\underline{x},M)=\dfrac{\operatorname{Ker}d^{(1)}}{\operatorname{Im}d _ 2}=\dfrac{\lbrace (m _ 1,m _ 2)\in M^2\mid x _ 1m _ 1+x _ 2m _ 2=0\rbrace }{\lbrace (-x _ 2m,x _ 1m)\in M^2\mid m\in M\rbrace },\\ 
+&H _ 2(\underline{x},M)=\dfrac{\operatorname{Ker}d^{(2)}}{\operatorname{Im}(0,M)}=\operatorname{Ker}d^{(2)}=\lbrace m\in M\mid(-x _ 2m,x _ 1m)=(0,0)\rbrace .
 \end{aligned}$$
 
 - Với $a=x _ 1r _ 1+x _ 2r _ 2\in I$, rõ ràng $aH _ 0(\underline{x},M)=0$. Với mỗi $\overline{(m _ 1,m _ 2)}\in H _ 1(\underline{x},M)$, ta có
 
    $$a\overline{(m _ 1,m _ 2)}=\overline{(am _ 1,am _ 2)}$$
 
-   Vì $(m _ 1,m _ 2)\in\text{Ker}d^{(1)}$ nên $x _ 1m _ 1=-x _ 2m _ 2$. Do đó
+   Vì $(m _ 1,m _ 2)\in\operatorname{Ker}d^{(1)}$ nên $x _ 1m _ 1=-x _ 2m _ 2$. Do đó
 
    $$\begin{aligned}
-   am _ 1&=r _ 1x _ 1m _ 1+r _ 2x _ 2m _ 1=-x _ 2r _ 1m _ 2+x _ 2r _ 2m _ 1=-x _ 2(r _ 1m _ 2-r _ 2m _ 1),\cr 
+   am _ 1&=r _ 1x _ 1m _ 1+r _ 2x _ 2m _ 1=-x _ 2r _ 1m _ 2+x _ 2r _ 2m _ 1=-x _ 2(r _ 1m _ 2-r _ 2m _ 1),\\ 
    am _ 2&=r _ 1x _ 1m _ 2+r _ 2x _ 2m _ 2=x _ 1r _ 1m _ 2-x _ 1r _ 2m _ 1=x _ 1(r _ 1m _ 2-r _ 2m _ 1).
    \end{aligned}$$
 
    Đặt $m=r _ 1m _ 2-r _ 2m _ 1\in M$, ta được
 
-   $$(am _ 1,am _ 2)=(-x _ 2m,x _ 1m)=d^{(2)}(m)\in\text{Im}d^{(2)},$$
+   $$(am _ 1,am _ 2)=(-x _ 2m,x _ 1m)=d^{(2)}(m)\in\operatorname{Im}d^{(2)},$$
 
    suy ra $a\overline{(m _ 1,m _ 2)}=0$. Vậy $aH _ 1(\underline{x},M)=0$. Cuối cùng, với $m\in H _ 2(\underline{x},M)$, ta có $x _ 1m=x _ 2m=0$, do đó
 
@@ -333,11 +329,11 @@ Giả sử $L$ là $R-$module tự do với cơ sở $e _ 1,...,e _ n$ và $f:L\
 
 $$K _ \bullet(f)\otimes _ RM:0\to\bigwedge^nL\otimes _ RM\to\cdots\to\bigwedge^2L\otimes _ RM\xrightarrow{d^{(2)} _ f}L\otimes _ RM\xrightarrow{f} M\to 0.$$
 
-Xét $H _ i(\underline{x},M)=\dfrac{\text{Ker}(d^{i}\otimes _ RM)}{\text{Im}(d^{i+1}\otimes _ RM)}$, để chứng minh $IH _ i(\underline{x},M)=0$, ta chứng minh $x _ jH _ i(\underline{x},M)=0$ với mọi $j=1,...,n$. Thật vậy, với mỗi $\overline{z}=z+\text{Im}(d^{i+1}\otimes _ RM)$ trong đó $z\in\text{Ker}(d^{i}\otimes _ RM)\subseteq\bigwedge^iL\otimes _ RM$. Vì $z\otimes _ RM\in\bigwedge^iL\otimes _ RM$, do đó $e _ j\wedge z\in\bigwedge^{i+1}L$. Hơn nữa
+Xét $H _ i(\underline{x},M)=\dfrac{\operatorname{Ker}(d^{i}\otimes _ RM)}{\operatorname{Im}(d^{i+1}\otimes _ RM)}$, để chứng minh $IH _ i(\underline{x},M)=0$, ta chứng minh $x _ jH _ i(\underline{x},M)=0$ với mọi $j=1,...,n$. Thật vậy, với mỗi $\overline{z}=z+\operatorname{Im}(d^{i+1}\otimes _ RM)$ trong đó $z\in\operatorname{Ker}(d^{i}\otimes _ RM)\subseteq\bigwedge^iL\otimes _ RM$. Vì $z\otimes _ RM\in\bigwedge^iL\otimes _ RM$, do đó $e _ j\wedge z\in\bigwedge^{i+1}L$. Hơn nữa
 
 $$\begin{aligned}
-(d^{(i+1)}\otimes _ RM)((e _ j\wedge z)\otimes _ RM)&=d^{(i+1)}(e _ j\wedge z)\otimes _ Rm\cr 
-&=(x _ jz-e _ jd^{(i)}(z))\otimes _ Rm=x _ j(z\otimes _ Rm)\in\text{Im}(d^{i+1}\otimes _ RM).
+(d^{(i+1)}\otimes _ RM)((e _ j\wedge z)\otimes _ RM)&=d^{(i+1)}(e _ j\wedge z)\otimes _ Rm\\ 
+&=(x _ jz-e _ jd^{(i)}(z))\otimes _ Rm=x _ j(z\otimes _ Rm)\in\operatorname{Im}(d^{i+1}\otimes _ RM).
 \end{aligned}$$
 
 Điều này kéo theo $x _ j(z\otimes _ Rm)=0$, hay $IH _ i(\underline{x},M)=0$ với mọi $I$.
@@ -380,9 +376,9 @@ $$0\to\dfrac{H _ i(C _ \bullet)}{xH _ i(C _ \bullet)}\to H _ i(C _ \bullet\otime
 
 <div class="env env-theorem" markdown="1">
 
-Cho $R$ là vành Noether, $I$ là ideal sinh bởi $\underline{x}=x _ 1,...,x _ n$, $M\neq0$ là $R-$module thỏa mãn $IM\neq M$. Giả sử $k=\text{grade}(I,M)$. Khi đó $H _ i(\underline{x},M)=0$ với mọi $i>n-k$ và 
+Cho $R$ là vành Noether, $I$ là ideal sinh bởi $\underline{x}=x _ 1,...,x _ n$, $M\neq0$ là $R-$module thỏa mãn $IM\neq M$. Giả sử $k=\operatorname{grade}(I,M)$. Khi đó $H _ i(\underline{x},M)=0$ với mọi $i>n-k$ và 
 
-$$H _ {n-k}(\underline{x},M)\cong\text{Ext}^k _ R(R/I,M).$$
+$$H _ {n-k}(\underline{x},M)\cong\operatorname{Ext}^k _ R(R/I,M).$$
 
 </div>
 
@@ -401,13 +397,13 @@ Vì $y\in I$ nên $yH _ i(\underline{x},M)=0$ với mọi $i$. Do đó với m�
 
 $$0\to H _ i(\underline{x},M)\to H _ i(\underline{x},M/xM)\to H _ {i-1}(\underline{x},M)\to 0.$$
 
-Vì $\text{grade}(I,M/yM)=\text{grade}(I,M)-1$, áp dụng giả thiết quy nạp cho $M/yM$, ta được $H _ {n-k+1}(\underline{x},M/yM)=0$ với mọi $i>n-k+1$ và 
+Vì $\operatorname{grade}(I,M/yM)=\operatorname{grade}(I,M)-1$, áp dụng giả thiết quy nạp cho $M/yM$, ta được $H _ {n-k+1}(\underline{x},M/yM)=0$ với mọi $i>n-k+1$ và 
 
-$$H _ {n-k+1}(\underline{x},M/yM)\cong\text{Ext}^{k-1} _ R(R/I,M/yM).$$
+$$H _ {n-k+1}(\underline{x},M/yM)\cong\operatorname{Ext}^{k-1} _ R(R/I,M/yM).$$
 
 Vậy $H _ i(\underline{x},M)=0$ với mọi $i>n-k$. Hơn nữa
 
-$$H _ {n-k}(\underline{x},M)\cong H _ {n-k+1}(\underline{x},M/yM)\cong\text{Ext}^{k-1} _ R(R/I,M/yM)\cong\text{Ext}^k _ R(\underline{x},M).$$
+$$H _ {n-k}(\underline{x},M)\cong H _ {n-k+1}(\underline{x},M/yM)\cong\operatorname{Ext}^{k-1} _ R(R/I,M/yM)\cong\operatorname{Ext}^k _ R(\underline{x},M).$$
 
 </details>
 
@@ -422,24 +418,19 @@ Cho $(R,\mathfrak{m})$ là vành Noether địa phương, $M\neq 0$ và $\underl
 <details class="env env-proof" data-collapsible-proof markdown="1">
 <summary>Chứng minh <span class="proof-hint"></span></summary>
 
-\begin{description}
+1. Đặt $I=(x _ 1,...,x _ n)$, khi đó $\operatorname{grade}(I,M)\geq n$, áp dụng Định lý trên, ta được $H _ i(\underline{x},M)=0$ với mọi $i>0$.
+2. Hiển nhiên.
+3. Ta chứng minh mệnh đề bằng quy nạp theo $n$. Với $n=1$, xét $x$ là phần tử trong $\mathfrak{m}$, khi đó
 
-- Đặt $I=(x _ 1,...,x _ n)$, khi đó $\text{grade}(I,M)\geq n$, áp dụng Định lý trên, ta được $H _ i(\underline{x},M)=0$ với mọi $i>0$.
+   $$H _ 1(x,M)=(0: _ Mx)=0$$
 
-- Hiển nhiên.
+   Điều này kéo theo $x$ là phần tử $M-$chính quy.
 
-- Ta chứng minh mệnh đề bằng quy nạp theo $n$. Với $n=1$, xét $x$ là phần tử trong $\mathfrak{m}$, khi đó
+   Với $n>1$, giả sử mệnh đề đúng với $n-1$. Xét $\underline{x}=x _ 1,...,x _ n$ là $M-$dãy, đặt $\underline{x'}=x _ 1,...,x _ {n-1}$. Áp dụng Mệnh đề, $C _ \bullet$ là phức Koszul của $\underline{x'}$, ta có dãy khớp
 
-$$H _ 1(x,M)=(0: _ Mx)=0$$
+   $$0\to\dfrac{H _ 1(\underline{x'},M)}{x _ nH _ 1(\underline{x'},M)}\to H _ 1(K _ \bullet(\underline{x'},M)\otimes K _ \bullet(x _ n))=H _ 1(\underline{x},M)\to 0: _ {H _ {0}(\underline{x'},M)}x _ n\to 0.$$
 
-Điều này kéo theo $x$ là phần tử $M-$chính quy.
-
-Với $n>1$, giả sử mệnh đề đúng với $n-1$. Xét $\underline{x}=x _ 1,...,x _ n$ là $M-$dãy, đặt $\underline{x'}=x _ 1,...,x _ {n-1}$. Áp dụng Mệnh đề, $C _ \bullet$ là phức Koszul của $\underline{x'}$, ta có dãy khớp
-
-$$0\to\dfrac{H _ 1(\underline{x'},M)}{x _ nH _ 1(\underline{x'},M)}\to H _ 1(K _ \bullet(\underline{x'},M)\otimes K _ \bullet(x _ n))=H _ 1(\underline{x},M)\to 0: _ {H _ {0}(\underline{x'},M)}x _ n\to 0.$$
-
-Vì $H _ 1(\underline{x},M)=0$, khi đó $H _ 1(\underline{x'},M)=x _ nH _ 1(\underline{x'},M)$ và $x _ n$ là phần tử $M/\underline{x'}M$ chính quy. Vì $x _ n\in\mathfrak{m}$, áp dụng Bổ đề Nakayama, $H _ 1(\underline{x'},M)=0$. Áp dụng giả thiết quy nạp, $\underline{x'}$ là $M-$dãy. Vậy $\underline{x}$ là $M-$dãy.
-\end{description}
+   Vì $H _ 1(\underline{x},M)=0$, khi đó $H _ 1(\underline{x'},M)=x _ nH _ 1(\underline{x'},M)$ và $x _ n$ là phần tử $M/\underline{x'}M$ chính quy. Vì $x _ n\in\mathfrak{m}$, áp dụng Bổ đề Nakayama, $H _ 1(\underline{x'},M)=0$. Áp dụng giả thiết quy nạp, $\underline{x'}$ là $M-$dãy. Vậy $\underline{x}$ là $M-$dãy.
 
 </details>
 
