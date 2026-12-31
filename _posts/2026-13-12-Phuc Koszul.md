@@ -415,12 +415,13 @@ Cho $(R,\mathfrak{m})$ là vành Noether địa phương, $M\neq 0$ và $\underl
 2. $H _ i(\underline{x},M)=0$ với mọi $i\geq1$;
 3. $H _ 1(\underline{x},M)=0$.
 
+</div>
 <details class="env env-proof" data-collapsible-proof markdown="1">
 <summary>Chứng minh <span class="proof-hint"></span></summary>
 
-1. Đặt $I=(x _ 1,...,x _ n)$, khi đó $\operatorname{grade}(I,M)\geq n$, áp dụng Định lý trên, ta được $H _ i(\underline{x},M)=0$ với mọi $i>0$.
-2. Hiển nhiên.
-3. Ta chứng minh mệnh đề bằng quy nạp theo $n$. Với $n=1$, xét $x$ là phần tử trong $\mathfrak{m}$, khi đó
+$(1)\Rightarrow(2)$. Đặt $I=(x _ 1,...,x _ n)$, khi đó $\operatorname{grade}(I,M)\geq n$, áp dụng Định lý trên, ta được $H _ i(\underline{x},M)=0$ với mọi $i>0$.
+$(2)\Rightarrow(3)$. Hiển nhiên.
+$(3)\Rightarrow(1)$. Ta chứng minh mệnh đề bằng quy nạp theo $n$. Với $n=1$, xét $x$ là phần tử trong $\mathfrak{m}$, khi đó
 
    $$H _ 1(x,M)=(0: _ Mx)=0$$
 
@@ -433,5 +434,3 @@ Cho $(R,\mathfrak{m})$ là vành Noether địa phương, $M\neq 0$ và $\underl
    Vì $H _ 1(\underline{x},M)=0$, khi đó $H _ 1(\underline{x'},M)=x _ nH _ 1(\underline{x'},M)$ và $x _ n$ là phần tử $M/\underline{x'}M$ chính quy. Vì $x _ n\in\mathfrak{m}$, áp dụng Bổ đề Nakayama, $H _ 1(\underline{x'},M)=0$. Áp dụng giả thiết quy nạp, $\underline{x'}$ là $M-$dãy. Vậy $\underline{x}$ là $M-$dãy.
 
 </details>
-
-</div>
